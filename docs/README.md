@@ -1,0 +1,84 @@
+# EvoDSH documentation
+
+This directory is the entry point for EvoDSH design and development documentation.
+
+## Current truth
+
+EvoDSH has completed G1 compatibility and the fixture-only G2 observer-to-candidate slice. The L1 MVP spec remains partially implemented: there is still no supported installation, stable public API, fair paired-evaluation flow, or measured benchmark result.
+
+Document language must preserve that distinction:
+
+- **accepted** means intended behavior is approved;
+- **implemented** requires satisfied acceptance criteria and recorded verification;
+- **measured** requires a reproducible evaluation artifact.
+
+## Read by task
+
+| If you are... | Read |
+|---|---|
+| Understanding the project | [`../README.md`](../README.md), [`architecture.md`](architecture.md) |
+| Starting implementation | [`../AGENTS.md`](../AGENTS.md), [`development.md`](development.md), active spec |
+| Changing DSH integration | [`upstream.md`](upstream.md), [`architecture.md`](architecture.md), active spec |
+| Changing benchmark/evaluation | [`evaluation.md`](evaluation.md), active spec |
+| Changing mutation or promotion safety | [`safety.md`](safety.md), active spec |
+| Designing a feature | [`specs/README.md`](specs/README.md), [`specs/TEMPLATE.md`](specs/TEMPLATE.md) |
+| Recording durable rationale | [`../.agents/notes/README.md`](../.agents/notes/README.md) |
+
+## Document ownership
+
+Each durable fact has one primary home:
+
+- `README.md`: public positioning, current status, visible scope and roadmap.
+- `AGENTS.md`: concise standing orders for contributors and coding agents.
+- `architecture.md`: system boundary, components, data flow, runtime/control-plane split.
+- `development.md`: delivery gates, contributor workflow, verification and release readiness.
+- `evaluation.md`: Task Capsules, fairness, graders, metrics, reports and claim rules.
+- `safety.md`: trust domains, mutation/protected surfaces, capability and data safety.
+- `upstream.md`: DSH identity, APIs, adapter contract and core-patch policy.
+- `specs/`: intended feature behavior, acceptance criteria and test plans.
+- `.agents/notes/`: durable rationale, alternatives and consequences.
+
+Do not copy detailed rules into several documents. Put the contract in its owner and link to it elsewhere.
+
+## Current implementation target
+
+The active target is [`Spec 0001 — L1 Composite Tool Evolution MVP`](specs/0001-l1-composite-tool-evolution.md).
+
+Its implementation state is **In progress (G2 complete)**. Until the complete MVP is implemented:
+
+- L2/L3/L4 remain labels for possible future work;
+- README examples are illustrative;
+- no performance or safety result should be claimed;
+- no installation command should be invented.
+
+## Foundational decisions
+
+The current foundation records three durable decisions:
+
+1. [`EvoDSH is a downstream extension plus external trusted control plane`](../.agents/notes/0001-downstream-extension-and-control-plane.md).
+2. [`L1 uses static composites validated against a trusted Primitive Catalog`](../.agents/notes/0002-static-composites-and-primitive-catalog.md).
+3. [`G2 uses a fixture-only reference Catalog and does not auto-admit production filesystem tools`](../.agents/notes/0003-g2-reference-catalog.md).
+
+Changing either decision requires an accepted spec and a new or superseding Agent Note.
+
+## Terminology
+
+- **Primitive**: an existing DSH tool explicitly admitted by the trusted Primitive Catalog.
+- **Composite**: an EvoDSH-owned model-visible tool that sequentially dispatches primitives through DSH ToolRuntime.
+- **Candidate**: one immutable proposed composite artifact under evaluation.
+- **Baseline**: the exact harness extension set against which a candidate is compared.
+- **Task Capsule**: a versioned definition of equivalent task starting conditions and graders.
+- **Eligible**: passed the configured curator policy; not yet promoted.
+- **Promotion**: manual change of the active EvoDSH baseline.
+- **Trajectory**: normalized observations used for discovery, not performance proof.
+
+## Documentation quality checks
+
+Before calling a documentation change complete:
+
+- all relative links resolve;
+- accepted/implemented/measured states are not conflated;
+- examples are labeled and contain no fabricated result;
+- the English and Chinese public README tell the same material story;
+- a detailed fact has one owner;
+- the active spec, architecture, safety, evaluation, and upstream contracts do not contradict one another.
