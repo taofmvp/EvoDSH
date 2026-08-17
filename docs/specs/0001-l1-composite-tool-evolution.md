@@ -599,9 +599,7 @@ Implementation updates, as applicable:
 
 ## Open questions
 
-None block G2. The initial fixture-only Catalog entries, capability vocabulary, argument policies, and mapper bounds are fixed by the G2 reference profile above.
-
-Before G3, the serialized Task Capsule/Evaluation Report schemas and demo curator thresholds must be reviewed as part of this spec or a narrowly scoped follow-up spec.
+None block the accepted work. The initial fixture-only Catalog entries, capability vocabulary, argument policies, and mapper bounds are fixed by the G2 reference profile above. The serialized Task Capsule/Evaluation Report schemas, demo curator thresholds, and lineage behavior are fixed by accepted [`Spec 0002`](0002-g3-paired-evaluation-and-lineage.md).
 
 ## Revision history
 
@@ -611,3 +609,4 @@ Before G3, the serialized Task Capsule/Evaluation Report schemas and demo curato
 - 2026-08-17 — Completed G1 with a keyless public-API compatibility spike, real rc.6 event-shape fixtures, and explicit scope limits; G2–G4 remain unimplemented.
 - 2026-08-17 — Accepted the fixture-only G2 reference Catalog, capability vocabulary, path policy, mapper bounds, and synthetic consented discovery-corpus status before implementation.
 - 2026-08-17 — Completed G2 observer-to-candidate implementation and negative validation/lifecycle coverage; retained nested cancellation as an explicit unfinished full-MVP criterion.
+- 2026-08-17 — Accepted Spec 0002 as the exact fixture-only G3 evaluation, curator, promotion, and rollback contract.

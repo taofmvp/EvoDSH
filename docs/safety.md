@@ -209,6 +209,8 @@ Isolation must prevent:
 
 Containers are one possible mechanism, not the contract itself. The contract is equivalent isolated starting state and restricted control-plane visibility.
 
+The accepted G3 reference profile uses a fresh content-verified in-memory workspace per run and a deterministic fixture actor. This establishes logical starting-state equivalence and protected-control separation for the bounded fixture candidate; it is not a malicious-code sandbox or authorization for production host filesystem/process access. See [`Spec 0002`](specs/0002-g3-paired-evaluation-and-lineage.md).
+
 ## Credential and network policy
 
 The default v0 demo should require no maintainer production credentials beyond the separately configured model provider needed for an actual agent run.

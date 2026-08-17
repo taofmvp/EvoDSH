@@ -13,7 +13,7 @@ The active implementation contract is [`Spec 0001`](specs/0001-l1-composite-tool
 | G0 documentation foundation | Complete |
 | G1 keyless DSH compatibility spike | Complete |
 | G2 bounded observer-to-candidate slice | Complete |
-| G3 fair paired evaluation | Not started (next) |
+| G3 fair paired evaluation | Accepted; implementation not started (next) |
 | G4 public MVP | Not started |
 
 ## Development principles
@@ -79,6 +79,8 @@ Final G2 verification ran `pnpm install --frozen-lockfile` and `pnpm check` with
 This evidence proves the bounded control path only. The corpus is synthetic, the read primitive is an in-memory fixture, and no task-success or efficiency claim is permitted. G3 must provide isolated baseline/candidate comparison before a candidate can be considered useful or eligible.
 
 ### G3 — Fair paired evaluation
+
+The exact fixture-only implementation contract, serialized artifacts, fairness fingerprint, curator thresholds, and lineage state machine are accepted in [`Spec 0002`](specs/0002-g3-paired-evaluation-and-lineage.md).
 
 Prove:
 

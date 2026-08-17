@@ -29,6 +29,8 @@ The report records whether discovery tasks overlap validation tasks. Any holdout
 
 The primary evaluation unit is a versioned **Task Capsule**: the complete information required to construct equivalent task runs without embedding the historical answer.
 
+The accepted fixture-only G3 serialization, fingerprint, report, and curator contracts are fixed by [`Spec 0002`](specs/0002-g3-paired-evaluation-and-lineage.md). The conceptual example below remains explanatory; implementations must use the exact active feature-spec contract rather than infer a schema from the example.
+
 Conceptual example:
 
 ```yaml
@@ -369,3 +371,9 @@ The evaluator must reject or mark ineligible at least:
 - a report that calls primitive dispatches “model-visible calls.”
 
 These tests are part of the product contract, not optional benchmark hygiene.
+
+## G3 reference profile
+
+G3 uses two alternating repetitions, a deterministic fixture actor, fresh content-verified in-memory workspaces, protected structured graders, and the existing fixture-only G2 candidate. Its predeclared curator allows zero task-success regression and requires a mean reduction of at least one `modelVisibleToolCalls`, with zero safety, cleanup, or candidate failed-dispatch violations.
+
+This profile exists to exercise pairing, retention, identity, accounting, curation, promotion, and rollback. It is not a real-model benchmark, a production filesystem/process isolation claim, or evidence of a generally useful optimization. Exact schemas and failure classification are owned by [`Spec 0002`](specs/0002-g3-paired-evaluation-and-lineage.md).

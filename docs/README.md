@@ -42,7 +42,7 @@ Do not copy detailed rules into several documents. Put the contract in its owner
 
 ## Current implementation target
 
-The active target is [`Spec 0001 — L1 Composite Tool Evolution MVP`](specs/0001-l1-composite-tool-evolution.md).
+The umbrella target is [`Spec 0001 — L1 Composite Tool Evolution MVP`](specs/0001-l1-composite-tool-evolution.md). The next implementation gate is governed by the accepted [`Spec 0002 — G3 Paired Evaluation and Lineage`](specs/0002-g3-paired-evaluation-and-lineage.md).
 
 Its implementation state is **In progress (G2 complete)**. Until the complete MVP is implemented:
 
@@ -53,11 +53,12 @@ Its implementation state is **In progress (G2 complete)**. Until the complete MV
 
 ## Foundational decisions
 
-The current foundation records three durable decisions:
+The current foundation records four durable decisions:
 
 1. [`EvoDSH is a downstream extension plus external trusted control plane`](../.agents/notes/0001-downstream-extension-and-control-plane.md).
 2. [`L1 uses static composites validated against a trusted Primitive Catalog`](../.agents/notes/0002-static-composites-and-primitive-catalog.md).
 3. [`G2 uses a fixture-only reference Catalog and does not auto-admit production filesystem tools`](../.agents/notes/0003-g2-reference-catalog.md).
+4. [`G3 uses a keyless deterministic reference evaluator without claiming production sandboxing or model performance`](../.agents/notes/0004-g3-reference-evaluation-boundary.md).
 
 Changing either decision requires an accepted spec and a new or superseding Agent Note.
 
