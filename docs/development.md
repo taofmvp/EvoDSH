@@ -4,9 +4,9 @@ This document owns the contributor workflow, project gates, and verification exp
 
 ## Current state
 
-EvoDSH has a private experimental package covering G1, G2, and the completed fixture-only G3 paired-evaluation/lineage slice. There is no supported installation, complete public MVP, production isolation claim, or real-model benchmark result yet.
+EvoDSH has a private experimental package covering G1, G2, and the completed fixture-only G3 paired-evaluation/lineage slice. The G4 public reference MVP contract is accepted but not yet implemented. There is no supported installation, complete public MVP, production isolation claim, or real-model benchmark result yet.
 
-The active implementation contract is [`Spec 0001`](specs/0001-l1-composite-tool-evolution.md). “Accepted” means its intended behavior is approved; it does not mean the implementation exists.
+The umbrella implementation contract is [`Spec 0001`](specs/0001-l1-composite-tool-evolution.md), and the active gate contract is [`Spec 0003`](specs/0003-g4-public-reference-mvp.md). “Accepted” means intended behavior is approved; it does not mean the implementation exists.
 
 | Gate | Status |
 |---|---|
@@ -14,7 +14,7 @@ The active implementation contract is [`Spec 0001`](specs/0001-l1-composite-tool
 | G1 keyless DSH compatibility spike | Complete |
 | G2 bounded observer-to-candidate slice | Complete |
 | G3 fair paired evaluation | Complete |
-| G4 public MVP | Not started (next; spec required) |
+| G4 public reference MVP | Accepted; implementation not started |
 
 ## Development principles
 
@@ -102,6 +102,8 @@ If the candidate produces no predeclared benefit, report the negative result and
 The reference candidate is `eligible` only under the deterministic fixture policy. This is pipeline evidence, not evidence of real-model usefulness, production safety, or general performance.
 
 ### G4 — Public MVP
+
+The accepted implementation contract is [`Spec 0003`](specs/0003-g4-public-reference-mvp.md). G4 is a source-distributed public reference milestone: it must make the existing deterministic slice installable, runnable, verifiable, and governable without presenting fixture evidence as a real-model benchmark or stable npm package.
 
 Release readiness requires:
 

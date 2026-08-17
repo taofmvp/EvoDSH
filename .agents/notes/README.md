@@ -45,3 +45,4 @@ Notes are append-oriented. If the decision changes materially, add a new note an
 | [`0002`](0002-static-composites-and-primitive-catalog.md) | Accepted | Keep L1 composite semantics static and validate them against a trusted Primitive Catalog |
 | [`0003`](0003-g2-reference-catalog.md) | Accepted | Use a fixture-only Catalog for G2 rather than silently admitting production filesystem providers |
 | [`0004`](0004-g3-reference-evaluation-boundary.md) | Accepted | Keep the G3 reference evaluator keyless, deterministic, and fixture-bounded without claiming production isolation or model performance |
+| [`0005`](0005-g4-public-source-and-license.md) | Accepted | Release G4 as an MIT-licensed public source reference, not a registry package or benchmark claim |
