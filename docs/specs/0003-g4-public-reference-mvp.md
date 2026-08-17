@@ -2,7 +2,7 @@
 
 Status: Accepted
 
-Implementation: In progress (demo and freshness slice complete)
+Implementation: In progress (demo, governance, and release checks complete)
 
 Owners: EvoDSH maintainers
 
@@ -175,8 +175,8 @@ There is no artifact schema migration. A later report schema or broader release 
 - [x] The demo reconstructs the source-owned candidate, executes the full G3 reference plan, verifies both committed artifacts, and prints the scoped result.
 - [x] The demo makes no tracked-file change, and a stale report or summary causes a non-zero exit.
 - [x] The generation command and demo share the same source-owned reconstruction/evaluation path and import no modules under `tests/`.
-- [ ] `pnpm release:check` covers typecheck, focused behavioral tests, artifact freshness, required public files, Markdown links, pinned metadata, and leak checks.
-- [ ] Negative tests reject stale evidence, a user-specific absolute path, and credential-shaped committed content.
+- [x] `pnpm release:check` covers typecheck, focused behavioral tests, artifact freshness, required public files, Markdown links, pinned metadata, and leak checks.
+- [x] Negative tests reject stale evidence, a user-specific absolute path, and credential-shaped committed content.
 - [ ] CI runs the frozen install and release check on both declared Node.js release lines.
 - [ ] English and Chinese READMEs agree on install/demo commands, current evidence, and limitations.
 - [ ] Installation, troubleshooting, uninstallation, security, limitations, contribution, conduct, changelog, compatibility, and MIT license information are present and linked.
@@ -232,3 +232,4 @@ None.
 
 - 2026-08-18 — Accepted the source-distributed public reference MVP, read-only demo, release checks, governance, and claim boundary.
 - 2026-08-18 — Implemented the source-owned candidate/runtime reconstruction, shared artifact generation, read-only demo, and stale report/summary rejection.
+- 2026-08-18 — Added the MIT license, source setup/removal and limitation contracts, public governance, CI configuration, and fail-closed release-readiness checks.

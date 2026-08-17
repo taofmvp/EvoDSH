@@ -4,7 +4,7 @@ This directory is the entry point for EvoDSH design and development documentatio
 
 ## Current truth
 
-EvoDSH has completed G1 compatibility, the fixture-only G2 observer-to-candidate slice, and the fixture-only G3 paired-evaluation/lineage slice. G4 is in progress: the source-owned read-only demo and artifact-freshness checks are implemented, while supported installation and public governance remain incomplete. There is still no stable public API, production isolation claim, or real-model benchmark result.
+EvoDSH has completed G1 compatibility, the fixture-only G2 observer-to-candidate slice, and the fixture-only G3 paired-evaluation/lineage slice. G4 is in progress: the source demo, artifact freshness, source setup/removal, governance, CI configuration, and release-readiness checks are implemented; clean-clone verification and public README synchronization remain. There is still no stable public API, production isolation claim, or real-model benchmark result.
 
 Document language must preserve that distinction:
 
@@ -18,6 +18,7 @@ Document language must preserve that distinction:
 |---|---|
 | Understanding the project | [`../README.md`](../README.md), [`architecture.md`](architecture.md) |
 | Starting implementation | [`../AGENTS.md`](../AGENTS.md), [`development.md`](development.md), active spec |
+| Installing or running the demo | [`getting-started.md`](getting-started.md), [`limitations.md`](limitations.md) |
 | Changing DSH integration | [`upstream.md`](upstream.md), [`architecture.md`](architecture.md), active spec |
 | Changing benchmark/evaluation | [`evaluation.md`](evaluation.md), active spec |
 | Changing mutation or promotion safety | [`safety.md`](safety.md), active spec |
@@ -32,6 +33,8 @@ Each durable fact has one primary home:
 - `AGENTS.md`: concise standing orders for contributors and coding agents.
 - `architecture.md`: system boundary, components, data flow, runtime/control-plane split.
 - `development.md`: delivery gates, contributor workflow, verification and release readiness.
+- `getting-started.md`: supported source installation, demo, troubleshooting and uninstallation.
+- `limitations.md`: public evidence, safety, integration, distribution and support non-claims.
 - `evaluation.md`: Task Capsules, fairness, graders, metrics, reports and claim rules.
 - `safety.md`: trust domains, mutation/protected surfaces, capability and data safety.
 - `upstream.md`: DSH identity, APIs, adapter contract and core-patch policy.

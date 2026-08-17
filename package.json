@@ -1,17 +1,19 @@
 {
   "name": "@evodsh/core",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "Evaluation-gated composite-tool evolution for DeepSeek Harness",
   "type": "module",
+  "license": "MIT",
   "packageManager": "pnpm@11.19.0",
   "engines": {
-    "node": "^22.19.0 || >=24.0.0"
+    "node": "^22.19.0 || ^24.0.0"
   },
   "scripts": {
     "build:scripts": "tsc --noEmit false --outDir dist/script-build",
     "demo": "pnpm run build:scripts && node dist/script-build/scripts/run-g4-demo.js",
     "generate:g3-reference": "pnpm run build:scripts && node dist/script-build/scripts/generate-g3-reference-artifacts.js",
+    "release:check": "pnpm run check && pnpm run demo && node dist/script-build/scripts/check-release-readiness.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "check": "pnpm run typecheck && pnpm run test"

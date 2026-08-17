@@ -4,7 +4,7 @@ This document owns the contributor workflow, project gates, and verification exp
 
 ## Current state
 
-EvoDSH has a private experimental package covering G1, G2, and the completed fixture-only G3 paired-evaluation/lineage slice. G4 is in progress: the source-owned read-only demo and artifact-freshness checks are implemented, while supported installation and public governance remain incomplete. There is no complete public MVP, production isolation claim, or real-model benchmark result yet.
+EvoDSH has a private source package covering G1, G2, and the completed fixture-only G3 paired-evaluation/lineage slice. G4 is in progress: the demo, artifact freshness, source setup/removal, governance, CI configuration, and release-readiness checks are implemented; clean-clone verification and public README synchronization remain. There is no production isolation claim or real-model benchmark result.
 
 The umbrella implementation contract is [`Spec 0001`](specs/0001-l1-composite-tool-evolution.md), and the active gate contract is [`Spec 0003`](specs/0003-g4-public-reference-mvp.md). “Accepted” means intended behavior is approved; it does not mean the implementation exists.
 
@@ -14,7 +14,7 @@ The umbrella implementation contract is [`Spec 0001`](specs/0001-l1-composite-to
 | G1 keyless DSH compatibility spike | Complete |
 | G2 bounded observer-to-candidate slice | Complete |
 | G3 fair paired evaluation | Complete |
-| G4 public reference MVP | In progress; demo and freshness checks complete |
+| G4 public reference MVP | In progress; closure verification pending |
 
 ## Development principles
 
@@ -106,6 +106,8 @@ The reference candidate is `eligible` only under the deterministic fixture polic
 The accepted implementation contract is [`Spec 0003`](specs/0003-g4-public-reference-mvp.md). G4 is a source-distributed public reference milestone: it must make the existing deterministic slice installable, runnable, verifiable, and governable without presenting fixture evidence as a real-model benchmark or stable npm package.
 
 The implemented read-only path is `pnpm demo`. It reconstructs the candidate from source-owned reference definitions, executes the complete deterministic G3 suite, validates both committed artifacts, and exits non-zero on stale evidence. `pnpm generate:g3-reference` is the separate explicit maintainer path that may rewrite those artifacts. Neither command imports test helpers.
+
+The supported source setup and removal path is documented in [`getting-started.md`](getting-started.md), and public claims are bounded by [`limitations.md`](limitations.md). `pnpm release:check` composes type checking, behavioral tests, the demo, and deterministic repository-readiness checks. Repository CI is configured to run the frozen install and release check on Node.js `22.19.0` and `24.19.0`; workflow configuration is not a passing remote-run claim.
 
 Release readiness requires:
 

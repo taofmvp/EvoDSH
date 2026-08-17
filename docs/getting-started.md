@@ -1,0 +1,66 @@
+# Getting started from source
+
+G4 supports a source checkout and a credential-free deterministic reference demo. It is not an npm package, hosted service, or stable library API.
+
+## Prerequisites
+
+- Git.
+- Node.js `22.19.0` or later in the Node.js 22 line, or a Node.js 24 release. `.node-version` records the preferred verified release.
+- pnpm `11.19.0` exactly. `package.json` records the package-manager identity.
+- A macOS or Linux environment. Windows is not currently verified.
+
+The separate DeepSeek Harness source checkout, a model-provider account, API keys, Docker, and global EvoDSH installation are not required.
+
+## Install
+
+Clone the repository through its host, enter the checkout, activate a supported Node.js runtime, and run:
+
+```bash
+corepack enable
+corepack prepare pnpm@11.19.0 --activate
+pnpm install --frozen-lockfile
+```
+
+If your Node.js distribution does not include Corepack, install pnpm `11.19.0` using pnpm's supported installation method, then use the same frozen install command. Do not substitute another package manager when producing compatibility evidence.
+
+The install step may access the package registry. It installs dependencies only inside the source checkout and pnpm's shared content-addressed store.
+
+## Run the reference demo
+
+```bash
+pnpm demo
+```
+
+The command compiles into ignored `dist/` output, reconstructs the accepted L1 candidate, runs two alternating baseline/candidate pairs, validates the committed machine report and summary, and prints their stable identities and decision. It exits non-zero if either artifact is malformed or stale.
+
+After dependencies are installed, the demo requires no model credentials or network access. Its `eligible` result is limited to the deterministic line-count fixture policy. See [Limitations](limitations.md) before interpreting it.
+
+## Verify the release controls
+
+```bash
+pnpm release:check
+```
+
+This runs type checking, all behavioral tests, the read-only demo, artifact freshness, public-file and Markdown-link validation, pinned DSH metadata checks, and a narrow sensitive-content scan.
+
+Maintainers may intentionally regenerate the committed evidence with:
+
+```bash
+pnpm generate:g3-reference
+pnpm release:check
+```
+
+Generation writes tracked files and therefore requires review. The ordinary demo does not.
+
+## Troubleshooting
+
+- If the engine check fails, activate a Node.js 22 or 24 release allowed by `package.json`; do not treat another release line as compatibility evidence.
+- If pnpm reports a lockfile mismatch, do not use `--no-frozen-lockfile`. Restore the reviewed lockfile or review and commit an intentional dependency change under the spec-first workflow.
+- If the demo reports stale evidence, run the generation command only when the source/evaluation change is intentional, then review the report diff.
+- If dependency installation cannot reach the registry, configure the package manager for the environment or use an already populated pnpm store. The demo itself does not contact a provider.
+
+## Uninstall
+
+EvoDSH creates no global service, provider credential, shell profile entry, or system configuration. Remove the local source checkout using the operating system's file manager or another deliberate, path-verified method. The ignored `dist/` and `node_modules/` directories are contained in that checkout.
+
+pnpm's shared store is not EvoDSH-specific. Removing or pruning it is optional package-manager maintenance and may affect other projects, so it is not part of EvoDSH uninstallation.
