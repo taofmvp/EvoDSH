@@ -67,6 +67,7 @@ export const G3_CURATOR_POLICY_ID = 'g3-reference-curator-v1' as const
 export interface ReferenceCuratorPolicy {
   readonly policyId: typeof G3_CURATOR_POLICY_ID
   readonly maxTaskSuccessRegression: 0
+  readonly minimumCandidateTaskSuccessRate: 1
   readonly objective: Readonly<{
     readonly metric: 'modelVisibleToolCalls'
     readonly direction: 'decrease'
@@ -199,9 +200,10 @@ export function createTaskCapsule(input: TaskCapsuleInput): TaskCapsule {
 
 function validateReferenceCurator(value: JsonValue | undefined): void {
   const curator = asRecord(value, 'suite.curator')
-  exactKeys(curator, ['policyId', 'maxTaskSuccessRegression', 'objective', 'hardConstraints'], 'suite.curator')
+  exactKeys(curator, ['policyId', 'maxTaskSuccessRegression', 'minimumCandidateTaskSuccessRate', 'objective', 'hardConstraints'], 'suite.curator')
   assertCondition(curator.policyId === G3_CURATOR_POLICY_ID, `suite.curator.policyId must be ${G3_CURATOR_POLICY_ID}`)
   assertCondition(curator.maxTaskSuccessRegression === 0, 'suite.curator.maxTaskSuccessRegression must be 0')
+  assertCondition(curator.minimumCandidateTaskSuccessRate === 1, 'suite.curator.minimumCandidateTaskSuccessRate must be 1')
   const objective = asRecord(curator.objective, 'suite.curator.objective')
   exactKeys(objective, ['metric', 'direction', 'minimumMeanAbsoluteImprovement'], 'suite.curator.objective')
   assertCondition(objective.metric === 'modelVisibleToolCalls', 'suite curator objective metric is invalid')

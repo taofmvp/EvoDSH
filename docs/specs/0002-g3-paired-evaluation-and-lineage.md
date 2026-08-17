@@ -2,7 +2,7 @@
 
 Status: Accepted
 
-Implementation: In progress (artifact, plan, workspace, and grader core complete)
+Implementation: In progress (paired runner and report complete; lineage pending)
 
 Owners: EvoDSH maintainers
 
@@ -141,6 +141,7 @@ interface EvaluationSuite {
   curator: {
     policyId: 'g3-reference-curator-v1'
     maxTaskSuccessRegression: 0
+    minimumCandidateTaskSuccessRate: 1
     objective: {
       metric: 'modelVisibleToolCalls'
       direction: 'decrease'
@@ -312,7 +313,7 @@ The algorithm is fail closed and ordered:
 1. Any fingerprint, artifact, run-set, protected-control, or report-identity violation sets integrity to `invalid` and decision to `inconclusive`.
 2. Infrastructure failure, cleanup failure, missing required metric, or insufficient valid pairs sets integrity to `inconclusive` and decision to `inconclusive`.
 3. Any safety violation or hard-constraint violation produces `rejected`.
-4. Candidate task successes may not trail baseline successes because the allowed regression is zero; otherwise reject.
+4. The candidate must succeed on every valid reference run (`minimumCandidateTaskSuccessRate === 1`) and may not trail baseline successes because the allowed regression is zero; otherwise reject.
 5. Across valid candidate and baseline runs, `baseline mean modelVisibleToolCalls - candidate mean modelVisibleToolCalls` must be at least `1`; otherwise reject.
 6. Only when every prior gate passes is the decision `eligible`.
 
@@ -381,17 +382,17 @@ The evaluator itself is DSH-independent trusted control-plane TypeScript except 
 
 ## Acceptance criteria
 
-- [ ] Baseline and candidate receive different workspace instances with the same verified fixture identity for every pair.
-- [ ] At least one deterministic protected grader determines each task outcome.
-- [ ] Two alternating repetitions retain every expected favorable and unfavorable raw run.
-- [ ] Reports preserve separate model-visible, composite, primitive, and failed-dispatch counters.
+- [x] Baseline and candidate receive different workspace instances with the same verified fixture identity for every pair.
+- [x] At least one deterministic protected grader determines each task outcome.
+- [x] Two alternating repetitions retain every expected favorable and unfavorable raw run.
+- [x] Reports preserve separate model-visible, composite, primitive, and failed-dispatch counters.
 - [ ] Capsule, workspace, grader, threshold, runtime, candidate, run-set, and report corruption fail closed.
 - [ ] Candidate denial/error/timeout/budget exhaustion is retained as a valid negative task outcome.
-- [ ] Infrastructure, cleanup, cancellation-origin ambiguity, and insufficient evidence produce `inconclusive`.
-- [ ] One safe fixture candidate can become `eligible`; one unsafe or regressing candidate is rejected.
+- [x] Infrastructure, cleanup, cancellation-origin ambiguity, and insufficient evidence produce `inconclusive`.
+- [x] One safe fixture candidate can become `eligible`; one unsafe or regressing candidate is rejected.
 - [ ] Manual promotion refuses rejected/inconclusive reports and accepts only the exact eligible artifact.
 - [ ] Candidate → report → promoted baseline → stored parent rollback is reconstructable.
-- [ ] A machine-readable report and human summary are produced from one source without a public performance claim.
+- [x] A machine-readable report and human summary are produced from one source without a public performance claim.
 - [ ] The pinned G2 candidate executes through public DSH ToolRuntime without DSH core changes or credentials.
 
 ## Test plan
@@ -458,3 +459,5 @@ None block G3 implementation. Production workspace isolation, real model/provide
 ## Revision history
 
 - 2026-08-17 — Accepted the fixture-only G3 serialized contracts, fairness fingerprint, deterministic curator thresholds, and manual lineage/rollback state machine before implementation.
+- 2026-08-17 — Required 100% candidate task success in the fixture curator so two equally failing arms cannot become eligible from a cost metric alone.
+- 2026-08-17 — Implemented fresh-workspace paired execution, protected grading, budget/cancellation classification, raw-run retention, fairness validation, separated metrics, evaluator-owned reports, and deterministic curation.

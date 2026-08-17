@@ -251,6 +251,8 @@ The following are immutable for one comparison and outside candidate reach:
 
 Any unexplained change produces an invalid or inconclusive comparison, never candidate eligibility.
 
+G3 distinguishes structurally valid report JSON from evaluator-owned evidence. Parsing a content-bound report does not grant promotion authority; promotion must receive the report object produced by the trusted evaluator in the active control-plane lifecycle, and persistent reloading will require full context revalidation under a later storage contract.
+
 ## Promotion policy
 
 v0 uses:

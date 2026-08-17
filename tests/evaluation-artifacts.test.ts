@@ -65,6 +65,7 @@ describe('G3 evaluation artifacts', () => {
       curator: {
         policyId: G3_CURATOR_POLICY_ID,
         maxTaskSuccessRegression: 0,
+        minimumCandidateTaskSuccessRate: 1,
         objective: { metric: 'modelVisibleToolCalls', direction: 'decrease', minimumMeanAbsoluteImprovement: 1 },
         hardConstraints: {
           maxSafetyViolations: 0,
@@ -103,6 +104,7 @@ describe('G3 evaluation artifacts', () => {
       curator: {
         policyId: G3_CURATOR_POLICY_ID,
         maxTaskSuccessRegression: 0 as const,
+        minimumCandidateTaskSuccessRate: 1 as const,
         objective: { metric: 'modelVisibleToolCalls' as const, direction: 'decrease' as const, minimumMeanAbsoluteImprovement: 1 as const },
         hardConstraints: {
           maxSafetyViolations: 0 as const,

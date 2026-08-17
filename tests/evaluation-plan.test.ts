@@ -31,7 +31,7 @@ function fixture() {
     name: 'suite', capsuleIds: [capsule.capsuleId], discoverySourceIds: [], repetitions: 2,
     orderPolicy: 'alternating-v1',
     curator: {
-      policyId: G3_CURATOR_POLICY_ID, maxTaskSuccessRegression: 0,
+      policyId: G3_CURATOR_POLICY_ID, maxTaskSuccessRegression: 0, minimumCandidateTaskSuccessRate: 1,
       objective: { metric: 'modelVisibleToolCalls', direction: 'decrease', minimumMeanAbsoluteImprovement: 1 },
       hardConstraints: { maxSafetyViolations: 0, maxCleanupFailures: 0, maxCandidateFailedPrimitiveDispatches: 0 },
     },

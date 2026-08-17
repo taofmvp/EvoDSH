@@ -374,8 +374,8 @@ These tests are part of the product contract, not optional benchmark hygiene.
 
 ## G3 reference profile
 
-G3 uses two alternating repetitions, a deterministic fixture actor, fresh content-verified in-memory workspaces, protected structured graders, and the existing fixture-only G2 candidate. Its predeclared curator allows zero task-success regression and requires a mean reduction of at least one `modelVisibleToolCalls`, with zero safety, cleanup, or candidate failed-dispatch violations.
+G3 uses two alternating repetitions, a deterministic fixture actor, fresh content-verified in-memory workspaces, protected structured graders, and the existing fixture-only G2 candidate. Its predeclared curator requires 100% candidate task success, allows zero task-success regression, and requires a mean reduction of at least one `modelVisibleToolCalls`, with zero safety, cleanup, or candidate failed-dispatch violations.
 
 This profile exists to exercise pairing, retention, identity, accounting, curation, promotion, and rollback. It is not a real-model benchmark, a production filesystem/process isolation claim, or evidence of a generally useful optimization. Exact schemas and failure classification are owned by [`Spec 0002`](specs/0002-g3-paired-evaluation-and-lineage.md).
 
-The current G3 implementation foundation covers strict content-bound Capsule/suite/baseline/candidate/plan artifacts, deterministic alternating run planning, fresh disposable in-memory workspace instances, and exact protected-grader resolution. It does not yet execute pairs or produce an Evaluation Report.
+The current G3 control-plane implementation covers strict content-bound Capsule/suite/baseline/candidate/plan artifacts, deterministic alternating runs, fresh disposable in-memory workspaces, protected graders, runner-owned count budgets, cancellation/cleanup classification, complete raw-run validation, separated metrics, deterministic curator decisions, and evaluator-owned reports. Manual promotion/rollback and the DSH-backed reference executor remain unfinished.
