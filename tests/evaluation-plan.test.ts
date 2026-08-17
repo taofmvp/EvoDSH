@@ -19,6 +19,7 @@ function fixture() {
       runnerIdentity: 'runner-v1', environmentPolicyId: 'memory-v1', networkPolicy: 'deny',
       dshIdentity: 'dsh-package-family:0.1.0-rc.6', adapterIdentity: 'adapter-v1',
       compilerIdentity: 'l1-composite-compiler-v1', catalogId, primitiveSetDigest: digest('primitives'),
+      dependencyLockDigest: digest('dependency-lock'), sourceReferenceIdentity: 'deepseek-harness-source-reference:test',
     },
     model: { providerIdentity: 'fixture-v1', modelIdentity: 'actor-v1', configDigest: digest('model') },
     budgets: {

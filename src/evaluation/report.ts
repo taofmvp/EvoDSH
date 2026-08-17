@@ -1,9 +1,12 @@
 import { jsonDigest, materializeJson, type JsonValue } from '../core/json.js'
 import {
   G3_CURATOR_POLICY_ID,
+  parseReferenceCuratorPolicy,
   type BaselineArtifact,
   type CandidateArtifactDescriptor,
   type EvaluationSuite,
+  type EvaluationSplit,
+  type ReferenceCuratorPolicy,
   type TaskCapsule,
 } from './artifacts.js'
 import { METRIC_NAMES, type MetricName } from './metrics.js'
@@ -41,6 +44,30 @@ export interface MetricAggregate {
   readonly meanDifference: number | null
 }
 
+export interface ComparisonManifest {
+  readonly capsuleIds: readonly string[]
+  readonly workspaceFixtureIds: readonly string[]
+  readonly splits: readonly EvaluationSplit[]
+  readonly discoverySourceIds: readonly string[]
+  readonly repetitions: 2
+  readonly orderPolicy: 'alternating-v1'
+  readonly curator: ReferenceCuratorPolicy
+  readonly runnerIdentities: readonly string[]
+  readonly environmentPolicyIds: readonly string[]
+  readonly networkPolicies: readonly ['deny']
+  readonly dshIdentities: readonly string[]
+  readonly adapterIdentities: readonly string[]
+  readonly compilerIdentities: readonly string[]
+  readonly catalogIds: readonly string[]
+  readonly primitiveSetDigests: readonly string[]
+  readonly dependencyLockDigests: readonly string[]
+  readonly sourceReferenceIdentities: readonly string[]
+  readonly modelProviderIdentities: readonly string[]
+  readonly modelIdentities: readonly string[]
+  readonly modelConfigDigests: readonly string[]
+  readonly graderPolicyDigests: readonly string[]
+}
+
 export interface EvaluationReport {
   readonly schemaVersion: 1
   readonly reportId: string
@@ -52,6 +79,7 @@ export interface EvaluationReport {
   readonly candidateId: string
   readonly candidateArtifactDigest: string
   readonly commonFingerprint: string
+  readonly comparisonManifest: ComparisonManifest
   readonly runIds: readonly string[]
   readonly runs: readonly EvaluationRunRecord[]
   readonly integrity: Readonly<{
@@ -89,6 +117,36 @@ export interface EvaluationReportInputs {
 function mean(values: readonly number[]): number | null {
   if (values.length === 0) return null
   return values.reduce((total, value) => total + value, 0) / values.length
+}
+
+function uniqueSorted(values: readonly string[]): string[] {
+  return [...new Set(values)].sort()
+}
+
+function createComparisonManifest(suite: EvaluationSuite, capsules: readonly TaskCapsule[]): ComparisonManifest {
+  return materializeJson({
+    capsuleIds: suite.capsuleIds,
+    workspaceFixtureIds: uniqueSorted(capsules.map(capsule => capsule.workspaceFixtureId)),
+    splits: uniqueSorted(capsules.map(capsule => capsule.split)),
+    discoverySourceIds: suite.discoverySourceIds,
+    repetitions: suite.repetitions,
+    orderPolicy: suite.orderPolicy,
+    curator: suite.curator,
+    runnerIdentities: uniqueSorted(capsules.map(capsule => capsule.execution.runnerIdentity)),
+    environmentPolicyIds: uniqueSorted(capsules.map(capsule => capsule.execution.environmentPolicyId)),
+    networkPolicies: uniqueSorted(capsules.map(capsule => capsule.execution.networkPolicy)),
+    dshIdentities: uniqueSorted(capsules.map(capsule => capsule.execution.dshIdentity)),
+    adapterIdentities: uniqueSorted(capsules.map(capsule => capsule.execution.adapterIdentity)),
+    compilerIdentities: uniqueSorted(capsules.map(capsule => capsule.execution.compilerIdentity)),
+    catalogIds: uniqueSorted(capsules.map(capsule => capsule.execution.catalogId)),
+    primitiveSetDigests: uniqueSorted(capsules.map(capsule => capsule.execution.primitiveSetDigest)),
+    dependencyLockDigests: uniqueSorted(capsules.map(capsule => capsule.execution.dependencyLockDigest)),
+    sourceReferenceIdentities: uniqueSorted(capsules.map(capsule => capsule.execution.sourceReferenceIdentity)),
+    modelProviderIdentities: uniqueSorted(capsules.map(capsule => capsule.model.providerIdentity)),
+    modelIdentities: uniqueSorted(capsules.map(capsule => capsule.model.modelIdentity)),
+    modelConfigDigests: uniqueSorted(capsules.map(capsule => capsule.model.configDigest)),
+    graderPolicyDigests: uniqueSorted(capsules.flatMap(capsule => capsule.graders.map(grader => grader.policyDigest))),
+  }).value as unknown as ComparisonManifest
 }
 
 function aggregateMetric(runs: readonly EvaluationRunRecord[], name: MetricName): MetricAggregate {
@@ -258,6 +316,7 @@ export function createEvaluationReport(inputs: EvaluationReportInputs): Evaluati
     candidateId: inputs.candidate.candidateId,
     candidateArtifactDigest: inputs.candidate.artifactDigest,
     commonFingerprint: inputs.plan.commonFingerprint,
+    comparisonManifest: createComparisonManifest(inputs.suite, inputs.capsules),
     runIds: runs.map(run => run.runId),
     runs,
     integrity: evaluated.integrity,
@@ -295,11 +354,44 @@ function validateAggregates(value: JsonValue | undefined): void {
   })
 }
 
+function validateComparisonManifest(value: JsonValue | undefined): ComparisonManifest {
+  const manifest = asRecord(value, 'report.comparisonManifest')
+  exactKeys(manifest, [
+    'capsuleIds', 'workspaceFixtureIds', 'splits', 'discoverySourceIds', 'repetitions',
+    'orderPolicy', 'curator', 'runnerIdentities', 'environmentPolicyIds', 'networkPolicies',
+    'dshIdentities', 'adapterIdentities', 'compilerIdentities', 'catalogIds',
+    'primitiveSetDigests', 'dependencyLockDigests', 'sourceReferenceIdentities',
+    'modelProviderIdentities', 'modelIdentities', 'modelConfigDigests',
+    'graderPolicyDigests',
+  ], 'report.comparisonManifest')
+  asUniqueStringArray(manifest.capsuleIds, 'report.comparisonManifest.capsuleIds', { digest: true })
+  asUniqueStringArray(manifest.workspaceFixtureIds, 'report.comparisonManifest.workspaceFixtureIds', { digest: true, sorted: true })
+  const splits = asUniqueStringArray(manifest.splits, 'report.comparisonManifest.splits', { sorted: true })
+  assertCondition(splits.every(split => split === 'validation' || split === 'holdout'), 'report comparison splits are invalid')
+  asUniqueStringArray(manifest.discoverySourceIds, 'report.comparisonManifest.discoverySourceIds', { digest: true, sorted: true, allowEmpty: true })
+  assertCondition(manifest.repetitions === 2, 'report comparison repetitions must be 2')
+  assertCondition(manifest.orderPolicy === 'alternating-v1', 'report comparison order policy is invalid')
+  parseReferenceCuratorPolicy(manifest.curator)
+  for (const key of [
+    'runnerIdentities', 'environmentPolicyIds', 'networkPolicies', 'dshIdentities',
+    'adapterIdentities', 'compilerIdentities', 'sourceReferenceIdentities',
+    'modelProviderIdentities', 'modelIdentities',
+  ] as const) {
+    asUniqueStringArray(manifest[key], `report.comparisonManifest.${key}`, { sorted: true })
+  }
+  const networkPolicies = manifest.networkPolicies as JsonValue[]
+  assertCondition(networkPolicies.length === 1 && networkPolicies[0] === 'deny', 'report comparison network policy must be deny')
+  for (const key of ['catalogIds', 'primitiveSetDigests', 'dependencyLockDigests', 'modelConfigDigests', 'graderPolicyDigests'] as const) {
+    asUniqueStringArray(manifest[key], `report.comparisonManifest.${key}`, { digest: true, sorted: true })
+  }
+  return materializeJson(manifest).value as unknown as ComparisonManifest
+}
+
 export function parseEvaluationReport(raw: unknown): EvaluationReport {
   const record = asJsonRecord(raw, 'report')
   exactKeys(record, [
     'schemaVersion', 'reportId', 'createdAt', 'supersedesReportId', 'planId', 'suiteId',
-    'baselineId', 'candidateId', 'candidateArtifactDigest', 'commonFingerprint', 'runIds',
+    'baselineId', 'candidateId', 'candidateArtifactDigest', 'commonFingerprint', 'comparisonManifest', 'runIds',
     'runs', 'integrity', 'aggregates', 'decision', 'provenance',
   ], 'report')
   assertCondition(record.schemaVersion === 1, 'report.schemaVersion must be 1')
@@ -311,6 +403,7 @@ export function parseEvaluationReport(raw: unknown): EvaluationReport {
   asDigest(record.candidateId, 'report.candidateId')
   asDigest(record.candidateArtifactDigest, 'report.candidateArtifactDigest')
   asDigest(record.commonFingerprint, 'report.commonFingerprint')
+  const comparisonManifest = validateComparisonManifest(record.comparisonManifest)
   const runIds = asUniqueStringArray(record.runIds, 'report.runIds', { digest: true, allowEmpty: true })
   const runs = asArray(record.runs, 'report.runs').map(parseEvaluationRunRecord)
   assertCondition(runIds.length === runs.length && runIds.every((id, index) => id === runs[index]?.runId), 'report.runIds do not exactly match embedded runs')
@@ -330,7 +423,7 @@ export function parseEvaluationReport(raw: unknown): EvaluationReport {
   assertCondition(provenance.evaluatorIdentity === EVALUATOR_IDENTITY, 'report evaluator identity is invalid')
   assertCondition(provenance.reportSchemaIdentity === REPORT_SCHEMA_IDENTITY, 'report schema identity is invalid')
   assertIdentity(record, 'reportId', 'report')
-  return materializeJson({ ...record, runs }).value as unknown as EvaluationReport
+  return materializeJson({ ...record, comparisonManifest, runs }).value as unknown as EvaluationReport
 }
 
 export function renderEvaluationReportSummary(report: EvaluationReport): string {

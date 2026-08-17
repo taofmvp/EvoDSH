@@ -28,6 +28,8 @@ function capsuleInput(): TaskCapsuleInput {
       compilerIdentity: 'l1-composite-compiler-v1',
       catalogId: digest('catalog'),
       primitiveSetDigest: digest('primitive-set'),
+      dependencyLockDigest: digest('dependency-lock'),
+      sourceReferenceIdentity: 'deepseek-harness-source-reference:test',
     },
     model: {
       providerIdentity: 'evodsh-fixture-provider-v1',

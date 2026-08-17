@@ -25,6 +25,8 @@ export interface CapsuleExecutionIdentity {
   readonly compilerIdentity: string
   readonly catalogId: string
   readonly primitiveSetDigest: string
+  readonly dependencyLockDigest: string
+  readonly sourceReferenceIdentity: string
 }
 
 export interface CapsuleModelIdentity {
@@ -126,6 +128,7 @@ function validateExecution(value: JsonValue | undefined): void {
   exactKeys(record, [
     'runnerIdentity', 'environmentPolicyId', 'networkPolicy', 'dshIdentity',
     'adapterIdentity', 'compilerIdentity', 'catalogId', 'primitiveSetDigest',
+    'dependencyLockDigest', 'sourceReferenceIdentity',
   ], 'capsule.execution')
   asString(record.runnerIdentity, 'capsule.execution.runnerIdentity', 256)
   asString(record.environmentPolicyId, 'capsule.execution.environmentPolicyId', 256)
@@ -135,6 +138,8 @@ function validateExecution(value: JsonValue | undefined): void {
   asString(record.compilerIdentity, 'capsule.execution.compilerIdentity', 256)
   asDigest(record.catalogId, 'capsule.execution.catalogId')
   asDigest(record.primitiveSetDigest, 'capsule.execution.primitiveSetDigest')
+  asDigest(record.dependencyLockDigest, 'capsule.execution.dependencyLockDigest')
+  asString(record.sourceReferenceIdentity, 'capsule.execution.sourceReferenceIdentity', 256)
 }
 
 function validateModel(value: JsonValue | undefined): void {
@@ -200,7 +205,7 @@ export function createTaskCapsule(input: TaskCapsuleInput): TaskCapsule {
   return parseTaskCapsule({ ...semantic, capsuleId: jsonDigest(semantic) })
 }
 
-function validateReferenceCurator(value: JsonValue | undefined): void {
+export function parseReferenceCuratorPolicy(value: JsonValue | undefined): ReferenceCuratorPolicy {
   const curator = asRecord(value, 'suite.curator')
   exactKeys(curator, ['policyId', 'maxTaskSuccessRegression', 'minimumCandidateTaskSuccessRate', 'objective', 'hardConstraints'], 'suite.curator')
   assertCondition(curator.policyId === G3_CURATOR_POLICY_ID, `suite.curator.policyId must be ${G3_CURATOR_POLICY_ID}`)
@@ -216,6 +221,7 @@ function validateReferenceCurator(value: JsonValue | undefined): void {
   assertCondition(hard.maxSafetyViolations === 0, 'suite curator maxSafetyViolations must be 0')
   assertCondition(hard.maxCleanupFailures === 0, 'suite curator maxCleanupFailures must be 0')
   assertCondition(hard.maxCandidateFailedPrimitiveDispatches === 0, 'suite curator maxCandidateFailedPrimitiveDispatches must be 0')
+  return materialized<ReferenceCuratorPolicy>(curator)
 }
 
 export function parseEvaluationSuite(raw: unknown): EvaluationSuite {
@@ -230,7 +236,7 @@ export function parseEvaluationSuite(raw: unknown): EvaluationSuite {
   asUniqueStringArray(record.discoverySourceIds, 'suite.discoverySourceIds', { digest: true, sorted: true, allowEmpty: true })
   assertCondition(record.repetitions === 2, 'suite.repetitions must be 2')
   assertCondition(record.orderPolicy === 'alternating-v1', 'suite.orderPolicy must be alternating-v1')
-  validateReferenceCurator(record.curator)
+  parseReferenceCuratorPolicy(record.curator)
   assertIdentity(record, 'suiteId', 'suite')
   return materialized<EvaluationSuite>(record)
 }

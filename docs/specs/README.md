@@ -81,8 +81,8 @@ Material changes to an accepted spec require review and a short revision entry. 
 
 | Spec | Status | Implementation | Scope |
 |---|---|---|---|
-| [`0001`](0001-l1-composite-tool-evolution.md) | Accepted | In progress (G2 complete) | L1 bounded composite-tool evolution MVP |
-| [`0002`](0002-g3-paired-evaluation-and-lineage.md) | Accepted | In progress (DSH reference demo pending) | G3 paired evaluation, curator, lineage, promotion, and rollback |
+| [`0001`](0001-l1-composite-tool-evolution.md) | Accepted | In progress (G3 complete) | L1 bounded composite-tool evolution MVP |
+| [`0002`](0002-g3-paired-evaluation-and-lineage.md) | Implemented | Complete | G3 paired evaluation, curator, lineage, promotion, and rollback |
 
 ## Relationship to other documents
 

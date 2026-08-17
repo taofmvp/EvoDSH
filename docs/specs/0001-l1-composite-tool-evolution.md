@@ -2,11 +2,11 @@
 
 Status: Accepted
 
-Implementation: In progress (G2 complete)
+Implementation: In progress (G3 complete)
 
 Owners: EvoDSH maintainers
 
-Last updated: 2026-08-17
+Last updated: 2026-08-18
 
 ## Summary
 
@@ -517,21 +517,21 @@ Do not begin a later gate to hide failure of an earlier invariant.
 - [x] Candidate identity changes when spec/compiler/catalog/schema/DSH/artifact identity changes.
 - [x] Valid candidate steps execute only through ToolRuntime and propagate agent/root/parent/signal.
 - [x] Nested contexts and successful turn conclusion are forwarded.
-- [ ] Nested denial/error/cancellation cannot become composite success.
+- [x] Nested denial/error/cancellation cannot become composite success.
 - [x] Candidate disposal leaves no registration, listener, owned work, or hidden state.
 
 ### Evaluation and lineage
 
-- [ ] Baseline and candidate use fresh workspaces from the same capsule identity.
-- [ ] At least one deterministic grader determines each task's success.
-- [ ] Reports separate model-visible calls, composite invocations, primitive dispatches, and retries/failures.
-- [ ] Every valid run, including unfavorable outcomes, is retained.
-- [ ] A mismatched capsule/workspace, changed grader/threshold, missing run, or corrupted artifact/report is rejected or marked inconclusive.
-- [ ] One unsafe/invalid candidate is demonstrably ineligible.
-- [ ] The report contains exact upstream/model/runtime/compiler/catalog/suite/candidate/baseline identities.
-- [ ] Candidate → report → promoted baseline → parent rollback lineage is reconstructable.
-- [ ] Manual promotion cannot occur from `rejected` or `inconclusive`.
-- [ ] Rollback restores the stored parent artifact without model regeneration.
+- [x] Baseline and candidate use fresh workspaces from the same capsule identity.
+- [x] At least one deterministic grader determines each task's success.
+- [x] Reports separate model-visible calls, composite invocations, primitive dispatches, and retries/failures.
+- [x] Every valid run, including unfavorable outcomes, is retained.
+- [x] A mismatched capsule/workspace, changed grader/threshold, missing run, or corrupted artifact/report is rejected or marked inconclusive.
+- [x] One unsafe/invalid candidate is demonstrably ineligible.
+- [x] The report contains exact upstream/model/runtime/compiler/catalog/suite/candidate/baseline identities.
+- [x] Candidate → report → promoted baseline → parent rollback lineage is reconstructable.
+- [x] Manual promotion cannot occur from `rejected` or `inconclusive`.
+- [x] Rollback restores the stored parent artifact without model regeneration.
 
 ### Public evidence
 
@@ -610,3 +610,4 @@ None block the accepted work. The initial fixture-only Catalog entries, capabili
 - 2026-08-17 — Accepted the fixture-only G2 reference Catalog, capability vocabulary, path policy, mapper bounds, and synthetic consented discovery-corpus status before implementation.
 - 2026-08-17 — Completed G2 observer-to-candidate implementation and negative validation/lifecycle coverage; retained nested cancellation as an explicit unfinished full-MVP criterion.
 - 2026-08-17 — Accepted Spec 0002 as the exact fixture-only G3 evaluation, curator, promotion, and rollback contract.
+- 2026-08-18 — Completed G3 under Spec 0002 with keyless paired rc.6 execution, reproducible fixture evidence, deterministic curation, manual promotion, and exact rollback; G4 remains unimplemented.

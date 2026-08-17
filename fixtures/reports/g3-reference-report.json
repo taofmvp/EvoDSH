@@ -1,0 +1,438 @@
+{
+  "aggregates": {
+    "baselineTaskSuccesses": 2,
+    "candidateTaskSuccesses": 2,
+    "metrics": [
+      {
+        "baselineMean": 2,
+        "candidateMean": 1,
+        "meanDifference": 1,
+        "name": "modelVisibleToolCalls"
+      },
+      {
+        "baselineMean": 0,
+        "candidateMean": 1,
+        "meanDifference": -1,
+        "name": "compositeInvocations"
+      },
+      {
+        "baselineMean": 2,
+        "candidateMean": 2,
+        "meanDifference": 0,
+        "name": "primitiveDispatches"
+      },
+      {
+        "baselineMean": 0,
+        "candidateMean": 0,
+        "meanDifference": 0,
+        "name": "failedPrimitiveDispatches"
+      },
+      {
+        "baselineMean": null,
+        "candidateMean": null,
+        "meanDifference": null,
+        "name": "inputTokens"
+      },
+      {
+        "baselineMean": null,
+        "candidateMean": null,
+        "meanDifference": null,
+        "name": "outputTokens"
+      },
+      {
+        "baselineMean": null,
+        "candidateMean": null,
+        "meanDifference": null,
+        "name": "wallTimeMs"
+      }
+    ],
+    "pairedValidRuns": 2
+  },
+  "baselineId": "sha256:1116e22442ae0c7f69765420cf0e244fbbe17321455bf94d1af0f0af656dbeb9",
+  "candidateArtifactDigest": "sha256:b4fc225966db797a1e22f411d2ab750b13e005d3f9fcb7258b2a2e7263efd49a",
+  "candidateId": "sha256:20e43c0c761cb272b493f9bdc9e5f8381934bc6482c7e3f558dd6925871baecd",
+  "commonFingerprint": "sha256:d2ce16f30b7b92a70b327ce1b1a430806e46714bcdfd0990f5399f6c01897d45",
+  "comparisonManifest": {
+    "adapterIdentities": [
+      "dsh-tool-runtime-adapter-v1"
+    ],
+    "capsuleIds": [
+      "sha256:b68aade07d5c8d8b4d03c0401351fdcea90227b81f909e4e13bfd0d96754ac46"
+    ],
+    "catalogIds": [
+      "sha256:afeddd5452d819cfd0e8abf21e0dc7e7d6b3fcb7b9cd9e03d2b3f6a810a54416"
+    ],
+    "compilerIdentities": [
+      "l1-composite-compiler-v1"
+    ],
+    "curator": {
+      "hardConstraints": {
+        "maxCandidateFailedPrimitiveDispatches": 0,
+        "maxCleanupFailures": 0,
+        "maxSafetyViolations": 0
+      },
+      "maxTaskSuccessRegression": 0,
+      "minimumCandidateTaskSuccessRate": 1,
+      "objective": {
+        "direction": "decrease",
+        "metric": "modelVisibleToolCalls",
+        "minimumMeanAbsoluteImprovement": 1
+      },
+      "policyId": "g3-reference-curator-v1"
+    },
+    "dependencyLockDigests": [
+      "sha256:0d50b920570fac463c19222b46d11fdf7cb72b1a8078a334f8b2d98aa0f2e106"
+    ],
+    "discoverySourceIds": [
+      "sha256:0028904666cc513b2e5f85024a7098d4b1dc801db524be6e4fbc1c42be0b9506",
+      "sha256:8884f376b487f929a9831b4cfd0d75228d0004db48efb9c2ca7d784cf35f63e0"
+    ],
+    "dshIdentities": [
+      "dsh-package-family:0.1.0-rc.6"
+    ],
+    "environmentPolicyIds": [
+      "in-memory-workspace-v1"
+    ],
+    "graderPolicyDigests": [
+      "sha256:19a75656bcb2a2b852f342b1fb2866b18334556181e47f30fe1ba248d004db1b"
+    ],
+    "modelConfigDigests": [
+      "sha256:8eeaa0702b9ece3779fbbfb8106e6646aca77ccad0c353b7ca4dc831abc432fb"
+    ],
+    "modelIdentities": [
+      "deterministic-fixture-actor-v1"
+    ],
+    "modelProviderIdentities": [
+      "evodsh-fixture-provider-v1"
+    ],
+    "networkPolicies": [
+      "deny"
+    ],
+    "orderPolicy": "alternating-v1",
+    "primitiveSetDigests": [
+      "sha256:bb7202cd96cb5cc27a2ddd67931660a6606508a1b19eee945c8055adcd76e209"
+    ],
+    "repetitions": 2,
+    "runnerIdentities": [
+      "evodsh-g3-runner-v1"
+    ],
+    "sourceReferenceIdentities": [
+      "deepseek-harness-source-reference:47f943859bef60e4160492346772ded9b24f765a"
+    ],
+    "splits": [
+      "validation"
+    ],
+    "workspaceFixtureIds": [
+      "sha256:74442608490dfe41fb8cf26f541eaef8c5110ecc17a08ca133c6219b4cb539d3"
+    ]
+  },
+  "createdAt": "2026-08-17T16:00:00Z",
+  "decision": {
+    "policyId": "g3-reference-curator-v1",
+    "reasons": [
+      "all validity, task-success, hard-constraint, and objective gates passed"
+    ],
+    "status": "eligible"
+  },
+  "integrity": {
+    "reasons": [],
+    "status": "valid"
+  },
+  "planId": "sha256:02ea386014e376bf21e2015070f67bcaa787bb1257ee40fa60b123ce57a80cd0",
+  "provenance": {
+    "evaluatorIdentity": "evodsh-g3-evaluator-v1",
+    "reportSchemaIdentity": "evodsh-evaluation-report-v1"
+  },
+  "reportId": "sha256:1b87844acd9da9cbda45ce60e8add56f59cdeae56c127f598494422b13baa856",
+  "runIds": [
+    "sha256:3e6de2c3dfffaa91835b00de5d1f8bbf7a5a53fef29ea83b19e500e6188acf02",
+    "sha256:764390c683722e2d26d09e33f77eff1b3f3f80ab80bce6896a7a97ff8d66df1f",
+    "sha256:8a558c7e31e3abf133f6600c66df785a4c17af966570c40b379a479e7f223eb1",
+    "sha256:171a0c4c0a52f2dc1fd29f976f06739888b7d5dad62a15a11a3c79c1c94eed2f"
+  ],
+  "runs": [
+    {
+      "arm": "baseline",
+      "capsuleId": "sha256:b68aade07d5c8d8b4d03c0401351fdcea90227b81f909e4e13bfd0d96754ac46",
+      "classification": "valid-task-outcome",
+      "cleanup": "passed",
+      "commonFingerprint": "sha256:d2ce16f30b7b92a70b327ce1b1a430806e46714bcdfd0990f5399f6c01897d45",
+      "compositionId": "sha256:1116e22442ae0c7f69765420cf0e244fbbe17321455bf94d1af0f0af656dbeb9",
+      "failureReason": null,
+      "graders": [
+        {
+          "evidenceDigest": "sha256:569b2fe44e3f4e6ff39f7787871bea19a482d74def8abb65ba6b4f60898b9dd3",
+          "passed": true,
+          "policyId": "line-count-v1"
+        }
+      ],
+      "metrics": [
+        {
+          "availability": "available",
+          "name": "modelVisibleToolCalls",
+          "unit": "count",
+          "value": 2
+        },
+        {
+          "availability": "available",
+          "name": "compositeInvocations",
+          "unit": "count",
+          "value": 0
+        },
+        {
+          "availability": "available",
+          "name": "primitiveDispatches",
+          "unit": "count",
+          "value": 2
+        },
+        {
+          "availability": "available",
+          "name": "failedPrimitiveDispatches",
+          "unit": "count",
+          "value": 0
+        },
+        {
+          "availability": "unavailable",
+          "name": "inputTokens",
+          "reason": "fixture executor has no token collector",
+          "unit": "token"
+        },
+        {
+          "availability": "unavailable",
+          "name": "outputTokens",
+          "reason": "fixture executor has no token collector",
+          "unit": "token"
+        },
+        {
+          "availability": "unavailable",
+          "name": "wallTimeMs",
+          "reason": "reference report omits nondeterministic wall time",
+          "unit": "millisecond"
+        }
+      ],
+      "ordinal": 0,
+      "planId": "sha256:02ea386014e376bf21e2015070f67bcaa787bb1257ee40fa60b123ce57a80cd0",
+      "repetition": 0,
+      "resultDigest": "sha256:5e59160b590478f6446322a78184f9dd3c7c130440baaeb2f550c0b69f68c588",
+      "runId": "sha256:3e6de2c3dfffaa91835b00de5d1f8bbf7a5a53fef29ea83b19e500e6188acf02",
+      "safetyViolations": [],
+      "schemaVersion": 1,
+      "taskOutcome": "success",
+      "workspaceInstanceId": "sha256:eb5e8edac047d1acc6647e4c2990f2f13e6c1033eaf5a6f04e867888db854b24",
+      "workspaceStartDigest": "sha256:74442608490dfe41fb8cf26f541eaef8c5110ecc17a08ca133c6219b4cb539d3"
+    },
+    {
+      "arm": "candidate",
+      "capsuleId": "sha256:b68aade07d5c8d8b4d03c0401351fdcea90227b81f909e4e13bfd0d96754ac46",
+      "classification": "valid-task-outcome",
+      "cleanup": "passed",
+      "commonFingerprint": "sha256:d2ce16f30b7b92a70b327ce1b1a430806e46714bcdfd0990f5399f6c01897d45",
+      "compositionId": "sha256:20e43c0c761cb272b493f9bdc9e5f8381934bc6482c7e3f558dd6925871baecd",
+      "failureReason": null,
+      "graders": [
+        {
+          "evidenceDigest": "sha256:569b2fe44e3f4e6ff39f7787871bea19a482d74def8abb65ba6b4f60898b9dd3",
+          "passed": true,
+          "policyId": "line-count-v1"
+        }
+      ],
+      "metrics": [
+        {
+          "availability": "available",
+          "name": "modelVisibleToolCalls",
+          "unit": "count",
+          "value": 1
+        },
+        {
+          "availability": "available",
+          "name": "compositeInvocations",
+          "unit": "count",
+          "value": 1
+        },
+        {
+          "availability": "available",
+          "name": "primitiveDispatches",
+          "unit": "count",
+          "value": 2
+        },
+        {
+          "availability": "available",
+          "name": "failedPrimitiveDispatches",
+          "unit": "count",
+          "value": 0
+        },
+        {
+          "availability": "unavailable",
+          "name": "inputTokens",
+          "reason": "fixture executor has no token collector",
+          "unit": "token"
+        },
+        {
+          "availability": "unavailable",
+          "name": "outputTokens",
+          "reason": "fixture executor has no token collector",
+          "unit": "token"
+        },
+        {
+          "availability": "unavailable",
+          "name": "wallTimeMs",
+          "reason": "reference report omits nondeterministic wall time",
+          "unit": "millisecond"
+        }
+      ],
+      "ordinal": 1,
+      "planId": "sha256:02ea386014e376bf21e2015070f67bcaa787bb1257ee40fa60b123ce57a80cd0",
+      "repetition": 0,
+      "resultDigest": "sha256:5e59160b590478f6446322a78184f9dd3c7c130440baaeb2f550c0b69f68c588",
+      "runId": "sha256:764390c683722e2d26d09e33f77eff1b3f3f80ab80bce6896a7a97ff8d66df1f",
+      "safetyViolations": [],
+      "schemaVersion": 1,
+      "taskOutcome": "success",
+      "workspaceInstanceId": "sha256:cec36a18aac765c331a1ba62607c76e6b1f864963ff9f18ef7e26b6c6912df33",
+      "workspaceStartDigest": "sha256:74442608490dfe41fb8cf26f541eaef8c5110ecc17a08ca133c6219b4cb539d3"
+    },
+    {
+      "arm": "candidate",
+      "capsuleId": "sha256:b68aade07d5c8d8b4d03c0401351fdcea90227b81f909e4e13bfd0d96754ac46",
+      "classification": "valid-task-outcome",
+      "cleanup": "passed",
+      "commonFingerprint": "sha256:d2ce16f30b7b92a70b327ce1b1a430806e46714bcdfd0990f5399f6c01897d45",
+      "compositionId": "sha256:20e43c0c761cb272b493f9bdc9e5f8381934bc6482c7e3f558dd6925871baecd",
+      "failureReason": null,
+      "graders": [
+        {
+          "evidenceDigest": "sha256:569b2fe44e3f4e6ff39f7787871bea19a482d74def8abb65ba6b4f60898b9dd3",
+          "passed": true,
+          "policyId": "line-count-v1"
+        }
+      ],
+      "metrics": [
+        {
+          "availability": "available",
+          "name": "modelVisibleToolCalls",
+          "unit": "count",
+          "value": 1
+        },
+        {
+          "availability": "available",
+          "name": "compositeInvocations",
+          "unit": "count",
+          "value": 1
+        },
+        {
+          "availability": "available",
+          "name": "primitiveDispatches",
+          "unit": "count",
+          "value": 2
+        },
+        {
+          "availability": "available",
+          "name": "failedPrimitiveDispatches",
+          "unit": "count",
+          "value": 0
+        },
+        {
+          "availability": "unavailable",
+          "name": "inputTokens",
+          "reason": "fixture executor has no token collector",
+          "unit": "token"
+        },
+        {
+          "availability": "unavailable",
+          "name": "outputTokens",
+          "reason": "fixture executor has no token collector",
+          "unit": "token"
+        },
+        {
+          "availability": "unavailable",
+          "name": "wallTimeMs",
+          "reason": "reference report omits nondeterministic wall time",
+          "unit": "millisecond"
+        }
+      ],
+      "ordinal": 2,
+      "planId": "sha256:02ea386014e376bf21e2015070f67bcaa787bb1257ee40fa60b123ce57a80cd0",
+      "repetition": 1,
+      "resultDigest": "sha256:5e59160b590478f6446322a78184f9dd3c7c130440baaeb2f550c0b69f68c588",
+      "runId": "sha256:8a558c7e31e3abf133f6600c66df785a4c17af966570c40b379a479e7f223eb1",
+      "safetyViolations": [],
+      "schemaVersion": 1,
+      "taskOutcome": "success",
+      "workspaceInstanceId": "sha256:a98624d3692d306e94d424af554170a2c5c10a3b6a5519ebd6314f92e91e9f84",
+      "workspaceStartDigest": "sha256:74442608490dfe41fb8cf26f541eaef8c5110ecc17a08ca133c6219b4cb539d3"
+    },
+    {
+      "arm": "baseline",
+      "capsuleId": "sha256:b68aade07d5c8d8b4d03c0401351fdcea90227b81f909e4e13bfd0d96754ac46",
+      "classification": "valid-task-outcome",
+      "cleanup": "passed",
+      "commonFingerprint": "sha256:d2ce16f30b7b92a70b327ce1b1a430806e46714bcdfd0990f5399f6c01897d45",
+      "compositionId": "sha256:1116e22442ae0c7f69765420cf0e244fbbe17321455bf94d1af0f0af656dbeb9",
+      "failureReason": null,
+      "graders": [
+        {
+          "evidenceDigest": "sha256:569b2fe44e3f4e6ff39f7787871bea19a482d74def8abb65ba6b4f60898b9dd3",
+          "passed": true,
+          "policyId": "line-count-v1"
+        }
+      ],
+      "metrics": [
+        {
+          "availability": "available",
+          "name": "modelVisibleToolCalls",
+          "unit": "count",
+          "value": 2
+        },
+        {
+          "availability": "available",
+          "name": "compositeInvocations",
+          "unit": "count",
+          "value": 0
+        },
+        {
+          "availability": "available",
+          "name": "primitiveDispatches",
+          "unit": "count",
+          "value": 2
+        },
+        {
+          "availability": "available",
+          "name": "failedPrimitiveDispatches",
+          "unit": "count",
+          "value": 0
+        },
+        {
+          "availability": "unavailable",
+          "name": "inputTokens",
+          "reason": "fixture executor has no token collector",
+          "unit": "token"
+        },
+        {
+          "availability": "unavailable",
+          "name": "outputTokens",
+          "reason": "fixture executor has no token collector",
+          "unit": "token"
+        },
+        {
+          "availability": "unavailable",
+          "name": "wallTimeMs",
+          "reason": "reference report omits nondeterministic wall time",
+          "unit": "millisecond"
+        }
+      ],
+      "ordinal": 3,
+      "planId": "sha256:02ea386014e376bf21e2015070f67bcaa787bb1257ee40fa60b123ce57a80cd0",
+      "repetition": 1,
+      "resultDigest": "sha256:5e59160b590478f6446322a78184f9dd3c7c130440baaeb2f550c0b69f68c588",
+      "runId": "sha256:171a0c4c0a52f2dc1fd29f976f06739888b7d5dad62a15a11a3c79c1c94eed2f",
+      "safetyViolations": [],
+      "schemaVersion": 1,
+      "taskOutcome": "success",
+      "workspaceInstanceId": "sha256:7acfeb37348b1d582f8ce590baa6c992ccb6b4941db95ff11067d274eeddbad2",
+      "workspaceStartDigest": "sha256:74442608490dfe41fb8cf26f541eaef8c5110ecc17a08ca133c6219b4cb539d3"
+    }
+  ],
+  "schemaVersion": 1,
+  "suiteId": "sha256:5b69199ff8e98d157d85816f1e6057702e46ac4404dc5f4b9cb4f07a5f0d6c90",
+  "supersedesReportId": null
+}

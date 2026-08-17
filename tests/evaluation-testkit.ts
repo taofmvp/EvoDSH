@@ -10,10 +10,11 @@ import {
 } from '../src/evaluation/artifacts.js'
 import { GraderRegistry, createGraderPolicyDigest } from '../src/evaluation/grader.js'
 import { createComparisonPlan } from '../src/evaluation/plan.js'
+import { G3_REFERENCE_RUNNER_IDENTITY } from '../src/evaluation/reference-executor.js'
 import type { EvaluationArmExecutor } from '../src/evaluation/runner.js'
 import { createWorkspaceFixture } from '../src/evaluation/workspace.js'
 
-export const referenceRunnerIdentity = 'evodsh-g3-runner-v1'
+export const referenceRunnerIdentity = G3_REFERENCE_RUNNER_IDENTITY
 export const referenceCatalogId = jsonDigest({ catalog: 'g3-reference' })
 export const referenceDshIdentity = 'dsh-package-family:0.1.0-rc.6'
 
@@ -59,6 +60,8 @@ export function createEvaluationFixture(options: {
       compilerIdentity,
       catalogId,
       primitiveSetDigest: jsonDigest({ tools: ['fixture_count_lines', 'fixture_read_text'] }),
+      dependencyLockDigest: jsonDigest({ lockfile: 'test-fixture' }),
+      sourceReferenceIdentity: 'deepseek-harness-source-reference:test',
     },
     model: {
       providerIdentity: 'evodsh-fixture-provider-v1',

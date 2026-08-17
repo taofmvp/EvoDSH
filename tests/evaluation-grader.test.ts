@@ -12,6 +12,7 @@ function capsule(policyDigest: string) {
       runnerIdentity: 'runner-v1', environmentPolicyId: 'memory-v1', networkPolicy: 'deny',
       dshIdentity: 'dsh-v1', adapterIdentity: 'adapter-v1', compilerIdentity: 'compiler-v1',
       catalogId: digest('catalog'), primitiveSetDigest: digest('primitives'),
+      dependencyLockDigest: digest('dependency-lock'), sourceReferenceIdentity: 'deepseek-harness-source-reference:test',
     },
     model: { providerIdentity: 'fixture-v1', modelIdentity: 'actor-v1', configDigest: digest('model') },
     budgets: {

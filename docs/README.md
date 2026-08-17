@@ -4,7 +4,7 @@ This directory is the entry point for EvoDSH design and development documentatio
 
 ## Current truth
 
-EvoDSH has completed G1 compatibility and the fixture-only G2 observer-to-candidate slice. The G3 evaluation/lineage control plane is in progress, but the DSH-backed reference evaluation is unfinished; there is still no supported installation, stable public API, or measured benchmark result.
+EvoDSH has completed G1 compatibility, the fixture-only G2 observer-to-candidate slice, and the fixture-only G3 paired-evaluation/lineage slice. There is still no supported installation, stable public API, production isolation claim, or real-model benchmark result.
 
 Document language must preserve that distinction:
 
@@ -42,13 +42,13 @@ Do not copy detailed rules into several documents. Put the contract in its owner
 
 ## Current implementation target
 
-The umbrella target is [`Spec 0001 — L1 Composite Tool Evolution MVP`](specs/0001-l1-composite-tool-evolution.md). The next implementation gate is governed by the accepted [`Spec 0002 — G3 Paired Evaluation and Lineage`](specs/0002-g3-paired-evaluation-and-lineage.md).
+The umbrella target is [`Spec 0001 — L1 Composite Tool Evolution MVP`](specs/0001-l1-composite-tool-evolution.md). The implemented G3 contract is [`Spec 0002 — G3 Paired Evaluation and Lineage`](specs/0002-g3-paired-evaluation-and-lineage.md). G4 is the next delivery gate and requires an accepted scope before implementation.
 
-Its implementation state is **In progress (G2 complete)**. Until the complete MVP is implemented:
+The umbrella implementation state is **In progress (G3 complete)**. Until the complete MVP is implemented:
 
 - L2/L3/L4 remain labels for possible future work;
 - README examples are illustrative;
-- no performance or safety result should be claimed;
+- no production performance, isolation, or general safety result should be claimed from fixture evidence;
 - no installation command should be invented.
 
 ## Foundational decisions
@@ -60,7 +60,7 @@ The current foundation records four durable decisions:
 3. [`G2 uses a fixture-only reference Catalog and does not auto-admit production filesystem tools`](../.agents/notes/0003-g2-reference-catalog.md).
 4. [`G3 uses a keyless deterministic reference evaluator without claiming production sandboxing or model performance`](../.agents/notes/0004-g3-reference-evaluation-boundary.md).
 
-Changing either decision requires an accepted spec and a new or superseding Agent Note.
+Changing any of these decisions requires an accepted spec and a new or superseding Agent Note.
 
 ## Terminology
 

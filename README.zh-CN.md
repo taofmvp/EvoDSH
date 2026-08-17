@@ -10,9 +10,9 @@ EvoDSH 不训练模型权重，也不是 DeepSeek Harness 源码分叉。
 
 ## 当前状态
 
-**G2 Observer-to-candidate 垂直切片已完成；公平评测尚未完成，也没有实测 Benchmark 结果。**
+**G3 fixture-only 配对评测已完成；目前仍没有真实模型或生产 Benchmark 结果。**
 
-私有实验性 TypeScript package 现在覆盖 G1 集成，以及 G2 的受约束链路：授权 DSH corpus → 归一化 → 跨 Session 模式证据 → 纯 JSON proposal → 可信 Catalog 校验 → 不可变且可卸载的 candidate。Reference corpus 和 primitives 都是合成、fixture-only 的；这只是管线证据，不是受支持的安装包、生产文件系统策略或性能提升证明。
+私有实验性 TypeScript package 现在覆盖从授权 DSH 轨迹、候选生成，到 fresh-workspace 配对执行、确定性 grading、公平性报告、人工晋升和精确 parent rollback 的受约束链路。已提交的 [G3 机器报告](fixtures/reports/g3-reference-report.json)与[派生摘要](fixtures/reports/g3-reference-summary.txt)使用确定性 fixture actor 和内存 primitives；它们证明控制链路，而不是受支持的安装包、生产隔离或真实 Agent 性能提升。
 
 G1 已在 Node.js `24.19.0` 上针对已发布的 DeepSeek Harness `0.1.0-rc.6` package family 通过；Runtime 由精确版本和 lockfile integrity 共同固定。本地 `rc.5` 源码 commit `47f943859bef60e4160492346772ded9b24f765a` 仍只作为 API 设计参照，不代表已测试的 Runtime artifact 身份。精确范围与源码/package 身份差异见[上游集成](docs/upstream.md)。
 
@@ -104,7 +104,7 @@ primitive dispatch
 eligible / rejected / inconclusive
 ```
 
-在提交可复现的 Evaluation Report 之前，README 不应出现任何实测数字。
+README 中任何结果数字都必须指向并匹配已提交的可复现报告。当前 G3 fixture 报告仍只是管线证据，不是 Benchmark 声明。
 
 ## v0 明确不做
 
@@ -133,8 +133,8 @@ Proposer 和 candidate 都不可信。Primitive Catalog、validator/compiler、T
 1. **文档基础——已完成**——范围、契约和当前状态一致。
 2. **无凭证 DSH Spike——已完成**——外部插件加载、注册/卸载、nested dispatch、事件归一化、不修改 core。
 3. **Observer-to-candidate 垂直切片——已完成**——授权重复静态模式、结构化提案、可信校验、不可变候选。
-4. **配对评测——下一步**——等价环境、确定性 graders、拒绝不安全或不公平候选。
-5. **公开 MVP**——最短演示路径、可复现报告、兼容/安全文档和正式许可证。
+4. **配对评测——已完成**——等价 fixture 环境、确定性 graders、不公平比较拒绝、报告完整性、人工晋升与回滚。
+5. **公开 MVP——下一步**——受支持的演示路径、生产级隔离范围、兼容/安全文档、正式许可证与声明审查。
 
 如果无凭证集成必须修改 DSH core、找不到有用的静态模式，或候选无法证明预先声明的收益，项目应该停止或转向轨迹/评测工具，而不是扩大变异面来强行完成 Demo。
 
@@ -151,6 +151,7 @@ Proposer 和 candidate 都不可信。Primitive Catalog、validator/compiler、T
 - [DeepSeek Harness 集成](docs/upstream.md)
 - [Spec 流程](docs/specs/README.md)
 - [L1 MVP Spec](docs/specs/0001-l1-composite-tool-evolution.md)
+- [G3 配对评测 Spec](docs/specs/0002-g3-paired-evaluation-and-lineage.md)
 - [Agent Notes](.agents/notes/README.md)
 
 ## 第一阶段成功标准

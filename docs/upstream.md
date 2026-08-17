@@ -52,7 +52,13 @@ The verification ran 3 test files and 9 tests. It did not call a model provider,
 
 G2 adds a compiled candidate integration test against the same pinned rc.6 ToolRuntime. The candidate registers through an ordinary Cordis plugin, every primitive step re-enters `ctx.tools.execute`, nested context and successful turn-conclusion semantics reach the outer result, primitive/policy failure stops later steps, a late name collision rejects loading, and plugin disposal removes only the candidate registration.
 
-Provider identity remains a trusted composition/fingerprint input because the public ToolDefinition surface exposes schemas but not a provider artifact id. G2 binds that identity in the Catalog and validates it through the trusted primitive resolver; runtime execution additionally rechecks the registered input/output schema digests. G3 must include the provider/composition identity in its comparison fingerprint.
+Provider identity remains a trusted composition/fingerprint input because the public ToolDefinition surface exposes schemas but not a provider artifact id. G2 binds that identity in the Catalog and validates it through the trusted primitive resolver; runtime execution additionally rechecks the registered input/output schema digests. G3 includes the Catalog/provider-derived primitive-set identity in its comparison fingerprint and inspectable report manifest.
+
+### G3 runtime evidence
+
+The keyless G3 reference executor reconstructs the accepted G2 candidate, mounts `SystemPrompt`, `ToolRuntime`, fixture primitives, metrics middleware, and the candidate as ordinary Cordis plugins, then disposes every owned fiber. Two alternating baseline/candidate pairs run through the pinned rc.6 public APIs; cancellation, nested primitive accounting, tool-registration cleanup, and exact artifact reconstruction are covered by tests.
+
+The report manifest records the rc.6 package-family identity, the exact `pnpm-lock.yaml` digest `sha256:0d50b920570fac463c19222b46d11fdf7cb72b1a8078a334f8b2d98aa0f2e106`, and the explicitly role-labeled local source reference `47f943859bef60e4160492346772ded9b24f765a`. The source checkout is still not the executed package artifact and remained unmodified.
 
 ## Dependency boundary
 

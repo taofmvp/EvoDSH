@@ -4,7 +4,7 @@ This document owns the contributor workflow, project gates, and verification exp
 
 ## Current state
 
-EvoDSH has a private experimental package covering G1 and the completed fixture-only G2 observer-to-candidate slice. There is no supported installation, complete L1 MVP, fair evaluation pipeline, or benchmark result yet.
+EvoDSH has a private experimental package covering G1, G2, and the completed fixture-only G3 paired-evaluation/lineage slice. There is no supported installation, complete public MVP, production isolation claim, or real-model benchmark result yet.
 
 The active implementation contract is [`Spec 0001`](specs/0001-l1-composite-tool-evolution.md). “Accepted” means its intended behavior is approved; it does not mean the implementation exists.
 
@@ -13,8 +13,8 @@ The active implementation contract is [`Spec 0001`](specs/0001-l1-composite-tool
 | G0 documentation foundation | Complete |
 | G1 keyless DSH compatibility spike | Complete |
 | G2 bounded observer-to-candidate slice | Complete |
-| G3 fair paired evaluation | In progress (DSH reference demo pending) |
-| G4 public MVP | Not started |
+| G3 fair paired evaluation | Complete |
+| G4 public MVP | Not started (next; spec required) |
 
 ## Development principles
 
@@ -82,7 +82,11 @@ This evidence proves the bounded control path only. The corpus is synthetic, the
 
 The exact fixture-only implementation contract, serialized artifacts, fairness fingerprint, curator thresholds, and lineage state machine are accepted in [`Spec 0002`](specs/0002-g3-paired-evaluation-and-lineage.md).
 
-The implemented control plane validates and content-binds Task Capsules, suites, baseline/candidate descriptors, and comparison plans; creates fresh disposable in-memory workspace instances; resolves protected deterministic graders by exact policy digest; retains alternating paired runs; enforces runner-owned budgets and cancellation; produces fairness-checked, counter-separated, evaluator-owned reports; and supports append-only manual promotion plus exact stored-parent rollback. The real DSH-backed reference executor and final reproducible G3 evidence remain unfinished.
+The completed reference slice validates and content-binds Task Capsules, suites, baseline/candidate descriptors, comparison plans, raw runs, reports, and lineage. It creates fresh disposable in-memory workspaces, resolves protected deterministic graders, retains two alternating pairs, enforces runner-owned budgets and cancellation, executes the compiled G2 candidate through pinned rc.6 ToolRuntime, and supports evaluator-owned eligibility, manual promotion, and exact stored-parent rollback.
+
+The reproducible outputs are [`g3-reference-report.json`](../fixtures/reports/g3-reference-report.json) and [`g3-reference-summary.txt`](../fixtures/reports/g3-reference-summary.txt). Regenerate them with `pnpm generate:g3-reference`; `pnpm check` verifies that the committed artifacts still equal a fresh execution.
+
+Final G3 verification on 2026-08-18 used Node.js `24.15.0` and pnpm `11.19.0`: `pnpm install --frozen-lockfile`, `pnpm generate:g3-reference`, and `pnpm check` passed with 17 test files / 49 tests. The DSH reference checkout remained clean.
 
 Prove:
 
@@ -94,6 +98,8 @@ Prove:
 - lineage and rollback records are reconstructable.
 
 If the candidate produces no predeclared benefit, report the negative result and do not promote it.
+
+The reference candidate is `eligible` only under the deterministic fixture policy. This is pipeline evidence, not evidence of real-model usefulness, production safety, or general performance.
 
 ### G4 — Public MVP
 

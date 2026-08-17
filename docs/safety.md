@@ -272,6 +272,8 @@ An `eligible` result is evidence scoped to one suite and configuration. It is no
 
 The implemented G3 lineage store accepts promotion only when the report is evaluator-owned, the candidate descriptor is derived from a compiler-owned G2 artifact, both identities exactly match the stored eligible evaluation, and the report targets the active baseline. Validation completes before the append-only records and active pointer change; rejected, inconclusive, parsed-only, mismatched, or stale evidence leaves the active baseline unchanged.
 
+The completed reference tests additionally cover candidate cancellation without later-step execution or false success, protected grader/capsule visibility, workspace reuse and cleanup failure, unavailable required metrics, omitted or corrupted runs, artifact/report/lineage tampering, and promotion from non-eligible evidence. These are fail-closed pipeline checks; they do not turn the in-process fixture runtime into a hostile-code sandbox.
+
 ## Rollback
 
 Every promoted baseline records:

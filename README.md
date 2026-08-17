@@ -10,9 +10,9 @@ EvoDSH does not fine-tune model weights and is not a DeepSeek Harness source for
 
 ## Project status
 
-**G2 observer-to-candidate slice complete. Fair evaluation and any measured benchmark result do not exist yet.**
+**G3 fixture-only paired evaluation is complete. No real-model or production benchmark result exists yet.**
 
-The private experimental TypeScript package now covers G1 integration plus the G2 bounded path from a consented DSH corpus through normalization, cross-session pattern evidence, JSON-only proposal, trusted Catalog validation, and an immutable disposable candidate. The reference corpus and primitives are synthetic and fixture-only; this is pipeline evidence, not a supported installation, production filesystem policy, or proof of performance improvement.
+The private experimental TypeScript package now covers the bounded path from consented DSH trajectories through candidate materialization, fresh-workspace paired execution, deterministic grading, fairness-checked reporting, manual promotion, and exact parent rollback. The committed [G3 machine report](fixtures/reports/g3-reference-report.json) and [derived summary](fixtures/reports/g3-reference-summary.txt) use a deterministic fixture actor and in-memory primitives; they prove the control path, not a supported installation, production isolation, or real-agent performance improvement.
 
 G1 passed against the published DeepSeek Harness `0.1.0-rc.6` package family, pinned by exact versions and lockfile integrity, on Node.js `24.19.0`. The local `rc.5` source commit `47f943859bef60e4160492346772ded9b24f765a` remains an API design reference, not the identity of the tested runtime artifact. See [DSH integration](docs/upstream.md) for the exact scope and source/package identity gap.
 
@@ -104,7 +104,7 @@ Decision
 eligible / rejected / inconclusive
 ```
 
-No numbers belong here until a committed evaluation report can reproduce them.
+Any result number published here must name and match a committed reproducible report. The current G3 fixture report remains pipeline evidence rather than a benchmark claim.
 
 ## v0 non-goals
 
@@ -133,8 +133,8 @@ Read the [Safety contract](docs/safety.md) and [Evaluation contract](docs/evalua
 1. **Documentation foundation — complete** — consistent scope, contracts, and honest status.
 2. **Keyless DSH spike — complete** — external plugin load, register/dispose, nested dispatch, event normalization, no core patch.
 3. **Observer-to-candidate slice — complete** — consented repeated static pattern, structured proposal, trusted validation, immutable candidate.
-4. **Paired evaluation — next** — equivalent environments, deterministic graders, rejection of unsafe/unfair candidates.
-5. **Public MVP** — minimal demo, reproducible report, compatibility/security docs, selected license.
+4. **Paired evaluation — complete** — equivalent fixture environments, deterministic graders, unfair-comparison rejection, report integrity, manual promotion, and rollback.
+5. **Public MVP — next** — supported demo path, production-grade isolation scope, compatibility/security docs, selected license, and claim review.
 
 The project should stop or pivot rather than widen the mutation surface if the keyless integration requires a core patch, no useful static pattern exists, or candidates cannot demonstrate a predeclared benefit.
 
@@ -151,6 +151,7 @@ Start at [docs/README.md](docs/README.md). AI coding agents must also read [AGEN
 - [DeepSeek Harness integration](docs/upstream.md)
 - [Specification process](docs/specs/README.md)
 - [L1 MVP specification](docs/specs/0001-l1-composite-tool-evolution.md)
+- [G3 paired-evaluation specification](docs/specs/0002-g3-paired-evaluation-and-lineage.md)
 - [Agent Notes](.agents/notes/README.md)
 
 ## Initial success criterion

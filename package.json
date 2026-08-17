@@ -9,6 +9,7 @@
     "node": "^22.19.0 || >=24.0.0"
   },
   "scripts": {
+    "generate:g3-reference": "tsc --noEmit false --outDir dist/g3-artifact-build && node dist/g3-artifact-build/scripts/generate-g3-reference-artifacts.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "check": "pnpm run typecheck && pnpm run test"

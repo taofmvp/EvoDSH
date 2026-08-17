@@ -72,7 +72,11 @@ export class RunMetricRecorder {
 
   recordPrimitiveDispatch(options: { readonly failed?: boolean } = {}): void {
     this.#increment('primitiveDispatches', this.#budgets.maxPrimitiveDispatches)
-    if (options.failed === true) this.#increment('failedPrimitiveDispatches', this.#budgets.maxFailedPrimitiveDispatches)
+    if (options.failed === true) this.recordPrimitiveFailure()
+  }
+
+  recordPrimitiveFailure(): void {
+    this.#increment('failedPrimitiveDispatches', this.#budgets.maxFailedPrimitiveDispatches)
   }
 
   seal(): void {

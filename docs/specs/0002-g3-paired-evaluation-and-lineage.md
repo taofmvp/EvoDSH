@@ -1,12 +1,12 @@
 # Spec 0002 — G3 Paired Evaluation and Lineage
 
-Status: Accepted
+Status: Implemented
 
-Implementation: In progress (G3 control plane complete; DSH reference demo pending)
+Implementation: Complete
 
 Owners: EvoDSH maintainers
 
-Last updated: 2026-08-17
+Last updated: 2026-08-18
 
 ## Summary
 
@@ -102,6 +102,8 @@ interface TaskCapsule {
     compilerIdentity: string
     catalogId: Digest
     primitiveSetDigest: Digest
+    dependencyLockDigest: Digest
+    sourceReferenceIdentity: string
   }
   model: {
     providerIdentity: string
@@ -267,6 +269,29 @@ interface EvaluationReport {
   candidateId: Digest
   candidateArtifactDigest: Digest
   commonFingerprint: Digest
+  comparisonManifest: {
+    capsuleIds: Digest[]
+    workspaceFixtureIds: Digest[]
+    splits: Array<'validation' | 'holdout'>
+    discoverySourceIds: Digest[]
+    repetitions: 2
+    orderPolicy: 'alternating-v1'
+    curator: EvaluationSuite['curator']
+    runnerIdentities: string[]
+    environmentPolicyIds: string[]
+    networkPolicies: Array<'deny'>
+    dshIdentities: string[]
+    adapterIdentities: string[]
+    compilerIdentities: string[]
+    catalogIds: Digest[]
+    primitiveSetDigests: Digest[]
+    dependencyLockDigests: Digest[]
+    sourceReferenceIdentities: string[]
+    modelProviderIdentities: string[]
+    modelIdentities: string[]
+    modelConfigDigests: Digest[]
+    graderPolicyDigests: Digest[]
+  }
   runIds: Digest[]
   runs: EvaluationRunRecord[]
   integrity: { status: 'valid' | 'invalid' | 'inconclusive'; reasons: string[] }
@@ -291,6 +316,8 @@ interface EvaluationReport {
 ```
 
 The report embeds every raw run in expected order and repeats their ids to make omission checks explicit. Human-readable output is a deterministic projection of this report and cannot introduce metrics or claims absent from it. A corrected report sets `supersedesReportId`; existing reports and raw records are not edited.
+
+`comparisonManifest` makes the identities and policy behind `commonFingerprint` directly inspectable; the fingerprint is not a substitute for recording its named inputs. Set-like manifest arrays are unique and sorted.
 
 ## Evaluation procedure
 
@@ -394,7 +421,7 @@ The evaluator itself is DSH-independent trusted control-plane TypeScript except 
 - [x] Manual promotion refuses rejected/inconclusive reports and accepts only the exact eligible artifact.
 - [x] Candidate → report → promoted baseline → stored parent rollback is reconstructable.
 - [x] A machine-readable report and human summary are produced from one source without a public performance claim.
-- [ ] The pinned G2 candidate executes through public DSH ToolRuntime without DSH core changes or credentials.
+- [x] The pinned G2 candidate executes through public DSH ToolRuntime without DSH core changes or credentials.
 
 ## Test plan
 
@@ -464,3 +491,6 @@ None block G3 implementation. Production workspace isolation, real model/provide
 - 2026-08-17 — Implemented fresh-workspace paired execution, protected grading, budget/cancellation classification, raw-run retention, fairness validation, separated metrics, evaluator-owned reports, and deterministic curation.
 - 2026-08-17 — Fixed the promoted-baseline derivation so exact parent/candidate/report inputs reconstruct the stored artifact and rollback never regenerates it.
 - 2026-08-17 — Implemented compiler/evaluator-owned artifact admission, append-only in-memory lineage, manual promotion, atomic validation failure, and exact stored-parent rollback.
+- 2026-08-17 — Added an explicit comparison manifest to reports so DSH/model/runtime/compiler/catalog/grader/data-split and curator inputs are inspectable rather than hidden behind one fingerprint.
+- 2026-08-18 — Bound the exact dependency-lock digest and the role-labeled DSH source-reference identity into each capsule and report manifest before G3 completion.
+- 2026-08-18 — Completed the keyless rc.6 reference executor, reproducible machine report/derived summary, candidate cancellation coverage, documentation, and full G3 verification.

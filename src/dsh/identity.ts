@@ -1,0 +1,2 @@
+export const DSH_DEPENDENCY_LOCK_DIGEST = 'sha256:0d50b920570fac463c19222b46d11fdf7cb72b1a8078a334f8b2d98aa0f2e106'
+export const DSH_SOURCE_REFERENCE_IDENTITY = 'deepseek-harness-source-reference:47f943859bef60e4160492346772ded9b24f765a'
