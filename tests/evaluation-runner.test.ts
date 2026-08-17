@@ -56,6 +56,19 @@ describe('G3 paired evaluation runner', () => {
       run.classification === 'valid-task-outcome' && run.taskOutcome === 'budget-exhausted')).toBe(true)
     expect(runs.filter(run => run.arm === 'baseline').every(run => run.taskOutcome === 'failure')).toBe(true)
     expect(runs).toHaveLength(4)
+
+    const deniedExecutor: EvaluationArmExecutor = {
+      execute(context) {
+        if (context.arm === 'baseline') return successfulReferenceExecutor.execute(context)
+        context.metrics.recordModelVisibleToolCall({ composite: true })
+        return { outcome: 'denied', result: null, safetyViolations: [], failureReason: 'policy denied candidate task' }
+      },
+    }
+    const deniedRuns = await runner().run({
+      ...fixture, capsules: [fixture.capsule], fixtures: [fixture.workspace], executor: deniedExecutor,
+    })
+    expect(deniedRuns.filter(run => run.arm === 'candidate').every(run =>
+      run.classification === 'valid-task-outcome' && run.taskOutcome === 'denied')).toBe(true)
   })
 
   it('retains cooperative timeout and marks non-quiescent cancellation or cleanup failure inconclusive-ready', async () => {

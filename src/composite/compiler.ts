@@ -18,6 +18,7 @@ import {
 } from './validator.js'
 
 export const COMPOSITE_COMPILER_VERSION = 'l1-composite-compiler-v1'
+const compiledCandidateInstances = new WeakSet<object>()
 
 export const COMPOSITE_OUTPUT_SCHEMA = materializeJson({
   type: 'object',
@@ -54,6 +55,10 @@ export interface CompiledCandidate {
     readonly inject: readonly ['tools']
     apply(ctx: Context): void
   }>
+}
+
+export function assertCompiledCandidate(candidate: CompiledCandidate): void {
+  if (!compiledCandidateInstances.has(candidate)) throw new TypeError('operation requires a compiler-owned candidate')
 }
 
 export class CompositeStepError extends Error {
@@ -220,7 +225,7 @@ export function compileCandidate(validated: ValidatedCompositeSpec): CompiledCan
     },
   })
 
-  return Object.freeze({
+  const candidate = Object.freeze({
     candidateId,
     artifactDigest,
     compilerVersion: COMPOSITE_COMPILER_VERSION,
@@ -230,4 +235,6 @@ export function compileCandidate(validated: ValidatedCompositeSpec): CompiledCan
     spec: validated.spec,
     plugin,
   })
+  compiledCandidateInstances.add(candidate)
+  return candidate
 }

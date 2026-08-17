@@ -5,6 +5,7 @@ import {
   createEvaluationSuite,
   createTaskCapsule,
   parseCandidateArtifactDescriptor,
+  type CandidateArtifactDescriptor,
   type EvaluationBudgets,
 } from '../src/evaluation/artifacts.js'
 import { GraderRegistry, createGraderPolicyDigest } from '../src/evaluation/grader.js'
@@ -16,7 +17,13 @@ export const referenceRunnerIdentity = 'evodsh-g3-runner-v1'
 export const referenceCatalogId = jsonDigest({ catalog: 'g3-reference' })
 export const referenceDshIdentity = 'dsh-package-family:0.1.0-rc.6'
 
-export function createEvaluationFixture(options: { readonly budgets?: Partial<EvaluationBudgets> } = {}) {
+export function createEvaluationFixture(options: {
+  readonly budgets?: Partial<EvaluationBudgets>
+  readonly candidate?: CandidateArtifactDescriptor
+} = {}) {
+  const dshIdentity = options.candidate?.dshIdentity ?? referenceDshIdentity
+  const catalogId = options.candidate?.catalogId ?? referenceCatalogId
+  const compilerIdentity = options.candidate?.compilerIdentity ?? 'l1-composite-compiler-v1'
   const workspace = createWorkspaceFixture([{ path: 'notes.txt', content: 'alpha\nbeta\ngamma' }])
   const graderDigest = createGraderPolicyDigest('line-count-v1', 'line-count-policy-v1', { expected: 3 })
   const graders = new GraderRegistry([{
@@ -47,10 +54,10 @@ export function createEvaluationFixture(options: { readonly budgets?: Partial<Ev
       runnerIdentity: referenceRunnerIdentity,
       environmentPolicyId: 'in-memory-workspace-v1',
       networkPolicy: 'deny',
-      dshIdentity: referenceDshIdentity,
+      dshIdentity,
       adapterIdentity: 'dsh-tool-runtime-adapter-v1',
-      compilerIdentity: 'l1-composite-compiler-v1',
-      catalogId: referenceCatalogId,
+      compilerIdentity,
+      catalogId,
       primitiveSetDigest: jsonDigest({ tools: ['fixture_count_lines', 'fixture_read_text'] }),
     },
     model: {
@@ -80,19 +87,19 @@ export function createEvaluationFixture(options: { readonly budgets?: Partial<Ev
     },
   })
   const baseline = createBaselineArtifact({
-    dshIdentity: referenceDshIdentity,
-    catalogId: referenceCatalogId,
+    dshIdentity,
+    catalogId,
     compositionDigest: jsonDigest({ composition: 'fixture-primitives-only' }),
     artifactIds: [],
   })
-  const candidate = parseCandidateArtifactDescriptor({
+  const candidate = options.candidate ?? parseCandidateArtifactDescriptor({
     schemaVersion: 1,
     candidateId: jsonDigest({ candidate: 'fixture-read-and-count' }),
     artifactDigest: jsonDigest({ artifact: 'fixture-read-and-count' }),
     specDigest: jsonDigest({ spec: 'fixture-read-and-count' }),
-    compilerIdentity: capsule.execution.compilerIdentity,
-    catalogId: referenceCatalogId,
-    dshIdentity: referenceDshIdentity,
+    compilerIdentity,
+    catalogId,
+    dshIdentity,
     capabilities: ['filesystem.read', 'pure.compute'],
   })
   const plan = createComparisonPlan({ suite, capsules: [capsule], baseline, candidate })

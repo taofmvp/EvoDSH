@@ -1,5 +1,5 @@
 import { jsonDigest, materializeJson, type JsonValue } from '../core/json.js'
-import type { CompiledCandidate } from '../composite/compiler.js'
+import { assertCompiledCandidate, type CompiledCandidate } from '../composite/compiler.js'
 import {
   POLICY_ID_PATTERN,
   asArray,
@@ -114,6 +114,8 @@ export interface CandidateArtifactDescriptor {
   readonly dshIdentity: string
   readonly capabilities: readonly string[]
 }
+
+const compilerOwnedCandidateDescriptors = new WeakSet<object>()
 
 function materialized<T>(value: unknown): T {
   return materializeJson(value).value as unknown as T
@@ -273,7 +275,8 @@ export function parseCandidateArtifactDescriptor(raw: unknown): CandidateArtifac
 }
 
 export function createCandidateArtifactDescriptor(candidate: CompiledCandidate): CandidateArtifactDescriptor {
-  return parseCandidateArtifactDescriptor({
+  assertCompiledCandidate(candidate)
+  const descriptor = parseCandidateArtifactDescriptor({
     schemaVersion: 1,
     candidateId: candidate.candidateId,
     artifactDigest: candidate.artifactDigest,
@@ -283,12 +286,20 @@ export function createCandidateArtifactDescriptor(candidate: CompiledCandidate):
     dshIdentity: candidate.dshIdentity,
     capabilities: candidate.capabilities,
   })
+  compilerOwnedCandidateDescriptors.add(descriptor)
+  return descriptor
+}
+
+export function assertCompilerOwnedCandidateDescriptor(descriptor: CandidateArtifactDescriptor): void {
+  assertCondition(compilerOwnedCandidateDescriptors.has(descriptor), 'operation requires a compiler-owned candidate descriptor')
 }
 
 export function assertCandidateDescriptorMatches(
   descriptor: CandidateArtifactDescriptor,
   candidate: CompiledCandidate,
 ): void {
+  assertCompilerOwnedCandidateDescriptor(descriptor)
+  assertCompiledCandidate(candidate)
   const expected = createCandidateArtifactDescriptor(candidate)
   assertCondition(jsonDigest(descriptor) === jsonDigest(expected), 'candidate descriptor does not match the compiled candidate')
 }

@@ -4,7 +4,7 @@ This directory is the entry point for EvoDSH design and development documentatio
 
 ## Current truth
 
-EvoDSH has completed G1 compatibility and the fixture-only G2 observer-to-candidate slice. The G3 paired-report control plane is in progress, but lineage and the DSH-backed reference evaluation are unfinished; there is still no supported installation, stable public API, or measured benchmark result.
+EvoDSH has completed G1 compatibility and the fixture-only G2 observer-to-candidate slice. The G3 evaluation/lineage control plane is in progress, but the DSH-backed reference evaluation is unfinished; there is still no supported installation, stable public API, or measured benchmark result.
 
 Document language must preserve that distinction:
 

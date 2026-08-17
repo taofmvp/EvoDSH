@@ -16,11 +16,11 @@ import {
 } from './run-record.js'
 import {
   asArray,
+  asCanonicalTimestamp,
   asDigest,
   asJsonRecord,
   asRecord,
   asSafeInteger,
-  asString,
   asUniqueStringArray,
   assertCondition,
   assertIdentity,
@@ -84,15 +84,6 @@ export interface EvaluationReportInputs {
   readonly baseline: BaselineArtifact
   readonly candidate: CandidateArtifactDescriptor
   readonly runs: readonly EvaluationRunRecord[]
-}
-
-function validateTimestamp(value: JsonValue | undefined, label: string): string {
-  const timestamp = asString(value, label, 64)
-  assertCondition(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/u.test(timestamp), `${label} must be an RFC 3339 UTC instant`)
-  assertCondition(Number.isFinite(Date.parse(timestamp)), `${label} is not a valid instant`)
-  const normalized = new Date(timestamp).toISOString()
-  assertCondition(timestamp === normalized || timestamp === normalized.replace('.000Z', 'Z'), `${label} is not a canonical valid instant`)
-  return timestamp
 }
 
 function mean(values: readonly number[]): number | null {
@@ -251,7 +242,7 @@ function evaluateEvidence(inputs: EvaluationReportInputs): {
 
 export function createEvaluationReport(inputs: EvaluationReportInputs): EvaluationReport {
   assertComparisonPlanMatches(inputs.plan, inputs)
-  validateTimestamp(inputs.createdAt, 'report.createdAt')
+  asCanonicalTimestamp(inputs.createdAt, 'report.createdAt')
   if (inputs.supersedesReportId !== undefined && inputs.supersedesReportId !== null) {
     assertCondition(/^sha256:[0-9a-f]{64}$/u.test(inputs.supersedesReportId), 'report.supersedesReportId must be a digest')
   }
@@ -312,7 +303,7 @@ export function parseEvaluationReport(raw: unknown): EvaluationReport {
     'runs', 'integrity', 'aggregates', 'decision', 'provenance',
   ], 'report')
   assertCondition(record.schemaVersion === 1, 'report.schemaVersion must be 1')
-  validateTimestamp(record.createdAt, 'report.createdAt')
+  asCanonicalTimestamp(record.createdAt, 'report.createdAt')
   if (record.supersedesReportId !== null) asDigest(record.supersedesReportId, 'report.supersedesReportId')
   asDigest(record.planId, 'report.planId')
   asDigest(record.suiteId, 'report.suiteId')

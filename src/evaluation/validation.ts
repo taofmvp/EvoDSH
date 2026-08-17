@@ -58,6 +58,15 @@ export function asSafeInteger(value: JsonValue | undefined, label: string, minim
   return value
 }
 
+export function asCanonicalTimestamp(value: JsonValue | undefined, label: string): string {
+  const timestamp = asString(value, label, 64)
+  assertCondition(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/u.test(timestamp), `${label} must be an RFC 3339 UTC instant`)
+  assertCondition(Number.isFinite(Date.parse(timestamp)), `${label} is not a valid instant`)
+  const normalized = new Date(timestamp).toISOString()
+  assertCondition(timestamp === normalized || timestamp === normalized.replace('.000Z', 'Z'), `${label} is not a canonical valid instant`)
+  return timestamp
+}
+
 export function asArray(value: JsonValue | undefined, label: string): JsonValue[] {
   assertCondition(Array.isArray(value), `${label} must be an array`)
   return value

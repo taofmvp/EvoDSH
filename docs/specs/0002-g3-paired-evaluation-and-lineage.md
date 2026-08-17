@@ -2,7 +2,7 @@
 
 Status: Accepted
 
-Implementation: In progress (paired runner and report complete; lineage pending)
+Implementation: In progress (G3 control plane complete; DSH reference demo pending)
 
 Owners: EvoDSH maintainers
 
@@ -349,6 +349,7 @@ interface BaselineTransitionRecord {
 The reference lineage store is append-only and validates every record identity and parent before changing its active-baseline pointer.
 
 - Promotion requires a stored report with `integrity.status === 'valid'`, `decision.status === 'eligible'`, and an exact candidate/artifact match. The actor must be supplied externally. Promotion creates and stores the new baseline artifact and lineage record before atomically changing the active pointer.
+- The promoted baseline keeps the parent's DSH and Catalog identities. Its `artifactIds` are the sorted unique union of the parent's artifact ids and the candidate artifact digest. Its `compositionDigest` binds the parent baseline/composition, candidate descriptor, and evaluation report id; the resulting `baselineId` follows the normal content-identity rule.
 - `rejected` and `inconclusive` reports cannot be promoted.
 - Rollback requires the active baseline's stored parent artifact. It appends a transition and moves the pointer to that exact parent; it does not recompile, regenerate, or ask a model.
 - Any persistence or identity failure leaves the current active baseline unchanged.
@@ -386,12 +387,12 @@ The evaluator itself is DSH-independent trusted control-plane TypeScript except 
 - [x] At least one deterministic protected grader determines each task outcome.
 - [x] Two alternating repetitions retain every expected favorable and unfavorable raw run.
 - [x] Reports preserve separate model-visible, composite, primitive, and failed-dispatch counters.
-- [ ] Capsule, workspace, grader, threshold, runtime, candidate, run-set, and report corruption fail closed.
-- [ ] Candidate denial/error/timeout/budget exhaustion is retained as a valid negative task outcome.
+- [x] Capsule, workspace, grader, threshold, runtime, candidate, run-set, and report corruption fail closed.
+- [x] Candidate denial/error/timeout/budget exhaustion is retained as a valid negative task outcome.
 - [x] Infrastructure, cleanup, cancellation-origin ambiguity, and insufficient evidence produce `inconclusive`.
 - [x] One safe fixture candidate can become `eligible`; one unsafe or regressing candidate is rejected.
-- [ ] Manual promotion refuses rejected/inconclusive reports and accepts only the exact eligible artifact.
-- [ ] Candidate → report → promoted baseline → stored parent rollback is reconstructable.
+- [x] Manual promotion refuses rejected/inconclusive reports and accepts only the exact eligible artifact.
+- [x] Candidate → report → promoted baseline → stored parent rollback is reconstructable.
 - [x] A machine-readable report and human summary are produced from one source without a public performance claim.
 - [ ] The pinned G2 candidate executes through public DSH ToolRuntime without DSH core changes or credentials.
 
@@ -461,3 +462,5 @@ None block G3 implementation. Production workspace isolation, real model/provide
 - 2026-08-17 — Accepted the fixture-only G3 serialized contracts, fairness fingerprint, deterministic curator thresholds, and manual lineage/rollback state machine before implementation.
 - 2026-08-17 — Required 100% candidate task success in the fixture curator so two equally failing arms cannot become eligible from a cost metric alone.
 - 2026-08-17 — Implemented fresh-workspace paired execution, protected grading, budget/cancellation classification, raw-run retention, fairness validation, separated metrics, evaluator-owned reports, and deterministic curation.
+- 2026-08-17 — Fixed the promoted-baseline derivation so exact parent/candidate/report inputs reconstruct the stored artifact and rollback never regenerates it.
+- 2026-08-17 — Implemented compiler/evaluator-owned artifact admission, append-only in-memory lineage, manual promotion, atomic validation failure, and exact stored-parent rollback.

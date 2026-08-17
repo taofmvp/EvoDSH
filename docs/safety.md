@@ -270,6 +270,8 @@ The proposer and candidate cannot serve as the sole grader, threshold owner, cur
 
 An `eligible` result is evidence scoped to one suite and configuration. It is not a general safety certification.
 
+The implemented G3 lineage store accepts promotion only when the report is evaluator-owned, the candidate descriptor is derived from a compiler-owned G2 artifact, both identities exactly match the stored eligible evaluation, and the report targets the active baseline. Validation completes before the append-only records and active pointer change; rejected, inconclusive, parsed-only, mismatched, or stale evidence leaves the active baseline unchanged.
+
 ## Rollback
 
 Every promoted baseline records:

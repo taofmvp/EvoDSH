@@ -13,7 +13,7 @@ The active implementation contract is [`Spec 0001`](specs/0001-l1-composite-tool
 | G0 documentation foundation | Complete |
 | G1 keyless DSH compatibility spike | Complete |
 | G2 bounded observer-to-candidate slice | Complete |
-| G3 fair paired evaluation | In progress (paired reports; lineage pending) |
+| G3 fair paired evaluation | In progress (DSH reference demo pending) |
 | G4 public MVP | Not started |
 
 ## Development principles
@@ -82,7 +82,7 @@ This evidence proves the bounded control path only. The corpus is synthetic, the
 
 The exact fixture-only implementation contract, serialized artifacts, fairness fingerprint, curator thresholds, and lineage state machine are accepted in [`Spec 0002`](specs/0002-g3-paired-evaluation-and-lineage.md).
 
-The implemented control-plane slice validates and content-binds Task Capsules, suites, baseline/candidate descriptors, and comparison plans; creates fresh disposable in-memory workspace instances; resolves protected deterministic graders by exact policy digest; retains alternating paired runs; enforces runner-owned budgets and cancellation; and produces fairness-checked, counter-separated, evaluator-owned reports with deterministic curator decisions. Lineage, manual promotion/rollback, and the real DSH-backed reference executor remain unfinished.
+The implemented control plane validates and content-binds Task Capsules, suites, baseline/candidate descriptors, and comparison plans; creates fresh disposable in-memory workspace instances; resolves protected deterministic graders by exact policy digest; retains alternating paired runs; enforces runner-owned budgets and cancellation; produces fairness-checked, counter-separated, evaluator-owned reports; and supports append-only manual promotion plus exact stored-parent rollback. The real DSH-backed reference executor and final reproducible G3 evidence remain unfinished.
 
 Prove:
 

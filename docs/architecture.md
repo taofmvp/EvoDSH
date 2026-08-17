@@ -155,7 +155,9 @@ This slice uses the fixture-only profile defined by [Spec 0001](specs/0001-l1-co
 
 The trusted control plane now has content-bound Task Capsule, suite, baseline/candidate descriptor, comparison-plan, raw-run, and report artifacts. A plan derives deterministic alternating run ordinals and binds the common comparison fingerprint separately from the declared composition difference. Fresh in-memory workspace instances are cloned from one protected fixture identity and become unusable after disposal. Deterministic graders resolve through a protected registry by exact policy id and digest and return only evidence digests. Runner-owned accounting keeps model-visible, composite, primitive, and failed-dispatch counters separate; report construction rejects incomplete or drifted evidence before applying the fixed curator policy.
 
-Manual promotion, lineage, rollback, and the real DSH-backed fixture executor are not implemented yet. The in-memory workspace establishes fixture-state isolation for the accepted G3 reference profile; it is not a hostile-code sandbox.
+The control plane also keeps evaluator-owned reports and compiler-owned candidate descriptors distinct from merely parseable JSON. Manual promotion requires both trusted objects and an exact eligible report, appends baseline/transition lineage, and rollback restores the stored parent artifact without regeneration.
+
+The real DSH-backed fixture executor and final reproducible G3 evidence are not implemented yet. The in-memory workspace establishes fixture-state isolation for the accepted G3 reference profile; it is not a hostile-code sandbox.
 
 ## L1 composite semantics
 
