@@ -4,7 +4,7 @@ This document owns the contributor workflow, project gates, and verification exp
 
 ## Current state
 
-EvoDSH has a private experimental package covering G1, G2, and the completed fixture-only G3 paired-evaluation/lineage slice. The G4 public reference MVP contract is accepted but not yet implemented. There is no supported installation, complete public MVP, production isolation claim, or real-model benchmark result yet.
+EvoDSH has a private experimental package covering G1, G2, and the completed fixture-only G3 paired-evaluation/lineage slice. G4 is in progress: the source-owned read-only demo and artifact-freshness checks are implemented, while supported installation and public governance remain incomplete. There is no complete public MVP, production isolation claim, or real-model benchmark result yet.
 
 The umbrella implementation contract is [`Spec 0001`](specs/0001-l1-composite-tool-evolution.md), and the active gate contract is [`Spec 0003`](specs/0003-g4-public-reference-mvp.md). “Accepted” means intended behavior is approved; it does not mean the implementation exists.
 
@@ -14,7 +14,7 @@ The umbrella implementation contract is [`Spec 0001`](specs/0001-l1-composite-to
 | G1 keyless DSH compatibility spike | Complete |
 | G2 bounded observer-to-candidate slice | Complete |
 | G3 fair paired evaluation | Complete |
-| G4 public reference MVP | Accepted; implementation not started |
+| G4 public reference MVP | In progress; demo and freshness checks complete |
 
 ## Development principles
 
@@ -104,6 +104,8 @@ The reference candidate is `eligible` only under the deterministic fixture polic
 ### G4 — Public MVP
 
 The accepted implementation contract is [`Spec 0003`](specs/0003-g4-public-reference-mvp.md). G4 is a source-distributed public reference milestone: it must make the existing deterministic slice installable, runnable, verifiable, and governable without presenting fixture evidence as a real-model benchmark or stable npm package.
+
+The implemented read-only path is `pnpm demo`. It reconstructs the candidate from source-owned reference definitions, executes the complete deterministic G3 suite, validates both committed artifacts, and exits non-zero on stale evidence. `pnpm generate:g3-reference` is the separate explicit maintainer path that may rewrite those artifacts. Neither command imports test helpers.
 
 Release readiness requires:
 

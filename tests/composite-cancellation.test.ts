@@ -8,7 +8,7 @@ import {
   FIXTURE_READ_INPUT_SCHEMA,
   FIXTURE_READ_OUTPUT_SCHEMA,
 } from '../src/composite/reference-profile.js'
-import { createCompiledG3Candidate } from './g3-candidate-testkit.js'
+import { createCompiledG3Candidate } from '../src/evaluation/reference-candidate.js'
 import { setupToolRuntime } from './g2-testkit.js'
 
 describe('L1 composite cancellation', () => {

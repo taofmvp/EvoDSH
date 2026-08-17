@@ -1,16 +1,18 @@
 import { describe, expect, it } from 'vitest'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
+import { createCompiledG3Candidate } from '../src/evaluation/reference-candidate.js'
 import { DSH_DEPENDENCY_LOCK_DIGEST, DSH_SOURCE_REFERENCE_IDENTITY } from '../src/dsh/identity.js'
+import { jsonDigest } from '../src/core/json.js'
 import { assertCandidateDescriptorMatches } from '../src/evaluation/artifacts.js'
 import { BaselineLineageStore } from '../src/evaluation/lineage.js'
 import { metricValue } from '../src/evaluation/run-record.js'
 import { parseEvaluationReport } from '../src/evaluation/report.js'
+import { assertReferenceArtifactsMatch, renderG4DemoResult } from '../src/evaluation/reference-artifacts.js'
 import {
   createG3ReferenceEvaluationProfile,
   runG3ReferenceEvaluation,
 } from '../src/evaluation/reference-profile.js'
-import { createCompiledG3Candidate } from './g3-candidate-testkit.js'
 
 describe('G3 DSH-backed reference evaluation', () => {
   it('reconstructs candidate evidence, evaluates through rc.6 ToolRuntime, and rolls back exactly', async () => {
@@ -76,5 +78,20 @@ describe('G3 DSH-backed reference evaluation', () => {
       createdAt: '2026-08-17T16:03:00Z',
       actor: 'g3-reference-maintainer',
     })).toBe(parent)
+  })
+
+  it('rejects stale committed report and summary artifacts', async () => {
+    const compiled = await createCompiledG3Candidate()
+    const evidence = await runG3ReferenceEvaluation(compiled.candidate)
+    const report = JSON.parse(JSON.stringify(evidence.report)) as Record<string, unknown>
+    report.createdAt = '2026-08-18T00:00:00Z'
+    delete report.reportId
+    const staleReport = { ...report, reportId: jsonDigest(report) }
+    expect(() => assertReferenceArtifactsMatch(staleReport, `${evidence.summary}\n`, evidence))
+      .toThrow('committed G3 report is stale')
+    expect(() => assertReferenceArtifactsMatch(evidence.report, `${evidence.summary} stale\n`, evidence))
+      .toThrow('committed G3 summary is stale')
+    expect(renderG4DemoResult(evidence)).toContain('artifacts=current')
+    expect(renderG4DemoResult(evidence)).toContain('not real-model or production-performance evidence')
   })
 })

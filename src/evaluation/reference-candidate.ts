@@ -1,13 +1,13 @@
 import type { ObjectJsonSchema } from '@deepseek-ai/dsh-tools'
-import { G2_CONSENTED_CORPUS, G2_CORPUS_SOURCE } from '../fixtures/sessions/g2-consented-corpus.js'
-import { compileCandidate, type CompiledCandidate } from '../src/composite/compiler.js'
-import { proposeCompositeFromPattern } from '../src/composite/proposer.js'
-import { createG2ReferenceCatalog } from '../src/composite/reference-profile.js'
-import { validateCompositeSpec } from '../src/composite/validator.js'
-import { createCandidateArtifactDescriptor, type CandidateArtifactDescriptor } from '../src/evaluation/artifacts.js'
-import { PATTERN_MINER_VERSION, mineSequentialPatterns } from '../src/observer/pattern-miner.js'
-import { createTrajectory } from '../src/observer/trajectory.js'
-import { referenceProviderIdentity, registerReferencePrimitives, setupToolRuntime } from './g2-testkit.js'
+import { G2_CONSENTED_CORPUS, G2_CORPUS_SOURCE } from '../../fixtures/sessions/g2-consented-corpus.js'
+import { compileCandidate, type CompiledCandidate } from '../composite/compiler.js'
+import { proposeCompositeFromPattern } from '../composite/proposer.js'
+import { createG2ReferenceCatalog } from '../composite/reference-profile.js'
+import { createReferencePrimitiveRuntime, referenceProviderIdentity } from '../composite/reference-runtime.js'
+import { validateCompositeSpec } from '../composite/validator.js'
+import { PATTERN_MINER_VERSION, mineSequentialPatterns } from '../observer/pattern-miner.js'
+import { createTrajectory } from '../observer/trajectory.js'
+import { createCandidateArtifactDescriptor, type CandidateArtifactDescriptor } from './artifacts.js'
 
 const inputSchema = {
   type: 'object',
@@ -16,10 +16,11 @@ const inputSchema = {
   required: ['path'],
 } satisfies ObjectJsonSchema
 
-export async function createCompiledG3Candidate(): Promise<{
+/** Reconstruct the immutable G3 reference candidate without importing test helpers. */
+export function createCompiledG3Candidate(): {
   readonly candidate: CompiledCandidate
   readonly descriptor: CandidateArtifactDescriptor
-}> {
+} {
   const trajectories = G2_CONSENTED_CORPUS.map(item =>
     createTrajectory(item.sessionId, item.events, G2_CORPUS_SOURCE))
   const patterns = mineSequentialPatterns(trajectories, {
@@ -50,19 +51,18 @@ export async function createCompiledG3Candidate(): Promise<{
       },
     ],
   })
-  const ctx = await setupToolRuntime()
-  registerReferencePrimitives(ctx)
+  const runtime = createReferencePrimitiveRuntime()
   const catalog = createG2ReferenceCatalog()
   const validated = validateCompositeSpec(proposal, {
     catalog,
     patterns,
     trajectories,
     resolvePrimitive: toolName => {
-      const definition = ctx.tools.get(toolName)
+      const definition = runtime.definitions.get(toolName)
       return definition === undefined ? undefined : { definition, providerIdentity: referenceProviderIdentity }
     },
-    candidateNameExists: toolName => ctx.tools.get(toolName) !== undefined,
+    candidateNameExists: toolName => runtime.definitions.has(toolName),
   })
   const candidate = compileCandidate(validated)
-  return { candidate, descriptor: createCandidateArtifactDescriptor(candidate) }
+  return Object.freeze({ candidate, descriptor: createCandidateArtifactDescriptor(candidate) })
 }

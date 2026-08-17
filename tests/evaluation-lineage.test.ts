@@ -14,7 +14,7 @@ import {
   parseEvaluationReport,
 } from '../src/evaluation/report.js'
 import { PairedEvaluationRunner, type EvaluationArmExecutor } from '../src/evaluation/runner.js'
-import { createCompiledG3Candidate } from './g3-candidate-testkit.js'
+import { createCompiledG3Candidate } from '../src/evaluation/reference-candidate.js'
 import { createEvaluationFixture, referenceRunnerIdentity, successfulReferenceExecutor } from './evaluation-testkit.js'
 
 async function evaluationEvidence(executor: EvaluationArmExecutor = successfulReferenceExecutor) {

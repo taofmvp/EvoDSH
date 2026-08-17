@@ -4,7 +4,7 @@ This directory is the entry point for EvoDSH design and development documentatio
 
 ## Current truth
 
-EvoDSH has completed G1 compatibility, the fixture-only G2 observer-to-candidate slice, and the fixture-only G3 paired-evaluation/lineage slice. The G4 public reference MVP contract is accepted but not yet implemented. There is still no supported installation, stable public API, production isolation claim, or real-model benchmark result.
+EvoDSH has completed G1 compatibility, the fixture-only G2 observer-to-candidate slice, and the fixture-only G3 paired-evaluation/lineage slice. G4 is in progress: the source-owned read-only demo and artifact-freshness checks are implemented, while supported installation and public governance remain incomplete. There is still no stable public API, production isolation claim, or real-model benchmark result.
 
 Document language must preserve that distinction:
 

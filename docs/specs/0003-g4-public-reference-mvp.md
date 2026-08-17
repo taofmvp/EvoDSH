@@ -2,7 +2,7 @@
 
 Status: Accepted
 
-Implementation: Not started
+Implementation: In progress (demo and freshness slice complete)
 
 Owners: EvoDSH maintainers
 
@@ -172,9 +172,9 @@ There is no artifact schema migration. A later report schema or broader release 
 ## Acceptance criteria
 
 - [ ] From a clean source checkout, the documented frozen install and `pnpm demo` complete without model credentials or a DSH source checkout.
-- [ ] The demo reconstructs the source-owned candidate, executes the full G3 reference plan, verifies both committed artifacts, and prints the scoped result.
-- [ ] The demo makes no tracked-file change, and a stale report or summary causes a non-zero exit.
-- [ ] The generation command and demo share the same source-owned reconstruction/evaluation path and import no modules under `tests/`.
+- [x] The demo reconstructs the source-owned candidate, executes the full G3 reference plan, verifies both committed artifacts, and prints the scoped result.
+- [x] The demo makes no tracked-file change, and a stale report or summary causes a non-zero exit.
+- [x] The generation command and demo share the same source-owned reconstruction/evaluation path and import no modules under `tests/`.
 - [ ] `pnpm release:check` covers typecheck, focused behavioral tests, artifact freshness, required public files, Markdown links, pinned metadata, and leak checks.
 - [ ] Negative tests reject stale evidence, a user-specific absolute path, and credential-shaped committed content.
 - [ ] CI runs the frozen install and release check on both declared Node.js release lines.
@@ -231,3 +231,4 @@ None.
 ## Revision history
 
 - 2026-08-18 — Accepted the source-distributed public reference MVP, read-only demo, release checks, governance, and claim boundary.
+- 2026-08-18 — Implemented the source-owned candidate/runtime reconstruction, shared artifact generation, read-only demo, and stale report/summary rejection.

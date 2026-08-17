@@ -3,12 +3,7 @@ import { CallId } from '@deepseek-ai/dsh-llm'
 import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
 import ToolRuntime, { type ToolDefinition, type ToolExecutionResult } from '@deepseek-ai/dsh-tools'
 import { assertCompiledCandidate, type CompiledCandidate } from '../composite/compiler.js'
-import {
-  FIXTURE_COUNT_INPUT_SCHEMA,
-  FIXTURE_COUNT_OUTPUT_SCHEMA,
-  FIXTURE_READ_INPUT_SCHEMA,
-  FIXTURE_READ_OUTPUT_SCHEMA,
-} from '../composite/reference-profile.js'
+import { createReferencePrimitiveRuntime } from '../composite/reference-runtime.js'
 import { materializeJson, type JsonValue } from '../core/json.js'
 import type { ArmExecutionContext, ArmExecutionResult, EvaluationArmExecutor } from './runner.js'
 import { EvaluationInfrastructureError, EvaluationTaskError } from './runner.js'
@@ -37,36 +32,6 @@ function lineCountFromCandidate(value: unknown): number {
     throw new EvaluationTaskError('failure', 'candidate count step returned an invalid line count')
   }
   return (output as { lineCount: number }).lineCount
-}
-
-function primitiveDefinitions(context: ArmExecutionContext): readonly ToolDefinition[] {
-  const read: ToolDefinition = {
-    name: 'fixture_read_text',
-    description: 'Read one file from the active G3 in-memory workspace.',
-    parameters: FIXTURE_READ_INPUT_SCHEMA as unknown as Record<string, unknown>,
-    output: {
-      schema: FIXTURE_READ_OUTPUT_SCHEMA,
-      render: (_args, value) => [{ type: 'text', text: JSON.stringify(value) }],
-    },
-    async execute(args: unknown) {
-      const path = (args as { path: string }).path
-      return materializeJson({ path, content: context.workspace.read(path) }).value
-    },
-  }
-  const count: ToolDefinition = {
-    name: 'fixture_count_lines',
-    description: 'Count lines in one structured text value.',
-    parameters: FIXTURE_COUNT_INPUT_SCHEMA as unknown as Record<string, unknown>,
-    output: {
-      schema: FIXTURE_COUNT_OUTPUT_SCHEMA,
-      render: (_args, value) => [{ type: 'text', text: JSON.stringify(value) }],
-    },
-    async execute(args: unknown) {
-      const content = (args as { content: string }).content
-      return { lineCount: content.length === 0 ? 0 : content.split(/\r?\n/u).length }
-    },
-  }
-  return Object.freeze([read, count])
 }
 
 async function executeBaseline(ctx: Context, context: ArmExecutionContext): Promise<JsonValue> {
@@ -123,12 +88,14 @@ export function createG3ReferenceExecutor(candidate: CompiledCandidate): Evaluat
       try {
         systemFiber = await ctx.plugin(SystemPrompt)
         toolsFiber = await ctx.plugin(ToolRuntime)
-        const definitions = primitiveDefinitions(context)
+        const definitions = createReferencePrimitiveRuntime({
+          readFile: path => context.workspace.read(path),
+        }).definitions
         primitiveFiber = await ctx.plugin({
           name: 'evodsh-g3-reference-primitives',
           inject: ['tools'] as const,
           apply(pluginContext: Context) {
-            for (const definition of definitions) pluginContext.tools.register(definition)
+            for (const definition of definitions.values()) pluginContext.tools.register(definition)
           },
         })
         metricsFiber = await ctx.plugin({
