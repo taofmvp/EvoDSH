@@ -10,11 +10,32 @@ EvoDSH 不训练模型权重，也不是 DeepSeek Harness 源码分叉。
 
 ## 当前状态
 
-**G3 fixture-only 配对评测已完成；目前仍没有真实模型或生产 Benchmark 结果。**
+**G4 公开源码参考 MVP 已完成；目前仍没有真实模型或生产 Benchmark 结果。**
 
-私有实验性 TypeScript package 现在覆盖从授权 DSH 轨迹、候选生成，到 fresh-workspace 配对执行、确定性 grading、公平性报告、人工晋升和精确 parent rollback 的受约束链路。已提交的 [G3 机器报告](fixtures/reports/g3-reference-report.json)与[派生摘要](fixtures/reports/g3-reference-summary.txt)使用确定性 fixture actor 和内存 primitives；它们证明控制链路，而不是受支持的安装包、生产隔离或真实 Agent 性能提升。
+`0.1.0` 源码里程碑覆盖从授权 DSH 轨迹、候选生成，到 fresh-workspace 配对执行、确定性 grading、公平性报告、人工晋升和精确 parent rollback 的受约束链路。它新增受支持的源码安装、只读单命令演示、证据新鲜度与发布检查、基础治理和 MIT 许可证。Package 仍保持 `private: true`：这不是 npm 发布，也不承诺稳定 Library API。
+
+已提交的 [G3 机器报告](fixtures/reports/g3-reference-report.json)与[派生摘要](fixtures/reports/g3-reference-summary.txt)使用确定性 fixture actor 和内存 primitives。报告中的 `eligible` 只证明具名 fixture 控制链路，不证明生产隔离、Coding Benchmark 或真实 Agent 性能提升。解释证据前请阅读[限制与非声明](docs/limitations.md)。
 
 G1 已在 Node.js `24.19.0` 上针对已发布的 DeepSeek Harness `0.1.0-rc.6` package family 通过；Runtime 由精确版本和 lockfile integrity 共同固定。本地 `rc.5` 源码 commit `47f943859bef60e4160492346772ded9b24f765a` 仍只作为 API 设计参照，不代表已测试的 Runtime artifact 身份。精确范围与源码/package 身份差异见[上游集成](docs/upstream.md)。
+
+## 运行参考演示
+
+使用 `package.json` 约束的 Node.js 22 或 24，以及 pnpm `11.19.0`：
+
+```bash
+pnpm install --frozen-lockfile
+pnpm demo
+```
+
+依赖安装完成后，演示不需要模型凭证、网络访问或单独的 DSH 源码目录。它会重建已接受候选、执行完整确定性配对 Suite，并在已提交报告或摘要过期时失败。
+
+运行全部发布控制：
+
+```bash
+pnpm release:check
+```
+
+前置条件、故障排查、制品再生成和卸载方式见[从源码开始](docs/getting-started.md)。
 
 ## 要解决的问题
 
@@ -134,7 +155,7 @@ Proposer 和 candidate 都不可信。Primitive Catalog、validator/compiler、T
 2. **无凭证 DSH Spike——已完成**——外部插件加载、注册/卸载、nested dispatch、事件归一化、不修改 core。
 3. **Observer-to-candidate 垂直切片——已完成**——授权重复静态模式、结构化提案、可信校验、不可变候选。
 4. **配对评测——已完成**——等价 fixture 环境、确定性 graders、不公平比较拒绝、报告完整性、人工晋升与回滚。
-5. **公开 MVP——下一步**——受支持的演示路径、生产级隔离范围、兼容/安全文档、正式许可证与声明审查。
+5. **公开源码参考 MVP——已完成**——clean-clone 安装、只读演示、可复现证据检查、兼容/安全/限制文档、基础治理、MIT 许可证与声明审查。
 
 如果无凭证集成必须修改 DSH core、找不到有用的静态模式，或候选无法证明预先声明的收益，项目应该停止或转向轨迹/评测工具，而不是扩大变异面来强行完成 Demo。
 
@@ -146,12 +167,16 @@ Proposer 和 candidate 都不可信。Primitive Catalog、validator/compiler、T
 
 - [系统架构](docs/architecture.md)
 - [开发流程](docs/development.md)
+- [从源码开始](docs/getting-started.md)
+- [限制与非声明](docs/limitations.md)
 - [评测契约](docs/evaluation.md)
 - [安全契约](docs/safety.md)
 - [DeepSeek Harness 集成](docs/upstream.md)
 - [Spec 流程](docs/specs/README.md)
 - [L1 MVP Spec](docs/specs/0001-l1-composite-tool-evolution.md)
 - [G3 配对评测 Spec](docs/specs/0002-g3-paired-evaluation-and-lineage.md)
+- [G4 公开参考 MVP Spec](docs/specs/0003-g4-public-reference-mvp.md)
+- [贡献指南](CONTRIBUTING.md)和[安全策略](SECURITY.md)
 - [Agent Notes](.agents/notes/README.md)
 
 ## 第一阶段成功标准
@@ -162,4 +187,4 @@ Proposer 和 candidate 都不可信。Primitive Catalog、validator/compiler、T
 
 ## 许可证
 
-EvoDSH 计划开源，但目前尚未选择或添加许可证文件。公开发布前必须完成许可证决策；在此之前不要假定拥有复用权。
+EvoDSH 使用 [MIT License](LICENSE)。DeepSeek Harness 与其他依赖保留各自许可证，EvoDSH 不会重新许可它们。

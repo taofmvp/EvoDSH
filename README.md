@@ -10,11 +10,32 @@ EvoDSH does not fine-tune model weights and is not a DeepSeek Harness source for
 
 ## Project status
 
-**G3 fixture-only paired evaluation is complete. No real-model or production benchmark result exists yet.**
+**G4 public source reference MVP is complete. No real-model or production benchmark result exists yet.**
 
-The private experimental TypeScript package now covers the bounded path from consented DSH trajectories through candidate materialization, fresh-workspace paired execution, deterministic grading, fairness-checked reporting, manual promotion, and exact parent rollback. The committed [G3 machine report](fixtures/reports/g3-reference-report.json) and [derived summary](fixtures/reports/g3-reference-summary.txt) use a deterministic fixture actor and in-memory primitives; they prove the control path, not a supported installation, production isolation, or real-agent performance improvement.
+The `0.1.0` source milestone covers the bounded path from consented DSH trajectories through candidate materialization, fresh-workspace paired execution, deterministic grading, fairness-checked reporting, manual promotion, and exact parent rollback. It adds a supported source setup, a read-only one-command demo, evidence-freshness and release checks, governance basics, and an MIT license. The package remains `private: true`: this is not an npm release or stable library API.
+
+The committed [G3 machine report](fixtures/reports/g3-reference-report.json) and [derived summary](fixtures/reports/g3-reference-summary.txt) use a deterministic fixture actor and in-memory primitives. Their `eligible` decision proves the named fixture control path only—not production isolation, a coding benchmark, or real-agent performance improvement. Read [the limitations](docs/limitations.md) before interpreting the evidence.
 
 G1 passed against the published DeepSeek Harness `0.1.0-rc.6` package family, pinned by exact versions and lockfile integrity, on Node.js `24.19.0`. The local `rc.5` source commit `47f943859bef60e4160492346772ded9b24f765a` remains an API design reference, not the identity of the tested runtime artifact. See [DSH integration](docs/upstream.md) for the exact scope and source/package identity gap.
+
+## Run the reference demo
+
+Use Node.js 22 or 24 as constrained by `package.json` and pnpm `11.19.0`:
+
+```bash
+pnpm install --frozen-lockfile
+pnpm demo
+```
+
+After dependency installation, the demo needs no model credentials, network access, or separate DSH source checkout. It reconstructs the accepted candidate, executes the complete deterministic paired suite, and fails if the committed report or summary is stale.
+
+Run all release controls with:
+
+```bash
+pnpm release:check
+```
+
+See [Getting started](docs/getting-started.md) for prerequisites, troubleshooting, artifact regeneration, and uninstallation.
 
 ## The problem
 
@@ -134,7 +155,7 @@ Read the [Safety contract](docs/safety.md) and [Evaluation contract](docs/evalua
 2. **Keyless DSH spike — complete** — external plugin load, register/dispose, nested dispatch, event normalization, no core patch.
 3. **Observer-to-candidate slice — complete** — consented repeated static pattern, structured proposal, trusted validation, immutable candidate.
 4. **Paired evaluation — complete** — equivalent fixture environments, deterministic graders, unfair-comparison rejection, report integrity, manual promotion, and rollback.
-5. **Public MVP — next** — supported demo path, production-grade isolation scope, compatibility/security docs, selected license, and claim review.
+5. **Public source reference MVP — complete** — clean-clone setup, read-only demo, reproducible evidence checks, compatibility/security/limitation docs, governance, MIT license, and claim review.
 
 The project should stop or pivot rather than widen the mutation surface if the keyless integration requires a core patch, no useful static pattern exists, or candidates cannot demonstrate a predeclared benefit.
 
@@ -146,12 +167,16 @@ Start at [docs/README.md](docs/README.md). AI coding agents must also read [AGEN
 
 - [Architecture](docs/architecture.md)
 - [Development workflow](docs/development.md)
+- [Getting started](docs/getting-started.md)
+- [Limitations and non-claims](docs/limitations.md)
 - [Evaluation contract](docs/evaluation.md)
 - [Safety contract](docs/safety.md)
 - [DeepSeek Harness integration](docs/upstream.md)
 - [Specification process](docs/specs/README.md)
 - [L1 MVP specification](docs/specs/0001-l1-composite-tool-evolution.md)
 - [G3 paired-evaluation specification](docs/specs/0002-g3-paired-evaluation-and-lineage.md)
+- [G4 public reference MVP specification](docs/specs/0003-g4-public-reference-mvp.md)
+- [Contributing](CONTRIBUTING.md) and [security policy](SECURITY.md)
 - [Agent Notes](.agents/notes/README.md)
 
 ## Initial success criterion
@@ -162,4 +187,4 @@ This criterion is a target until an evaluation artifact proves it.
 
 ## License
 
-EvoDSH is intended to be open source, but no license file has been selected yet. A license must be added before public release; until then, do not assume reuse rights.
+EvoDSH is available under the [MIT License](LICENSE). DeepSeek Harness and other dependencies retain their own licenses and are not relicensed by EvoDSH.

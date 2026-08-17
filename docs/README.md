@@ -4,7 +4,7 @@ This directory is the entry point for EvoDSH design and development documentatio
 
 ## Current truth
 
-EvoDSH has completed G1 compatibility, the fixture-only G2 observer-to-candidate slice, and the fixture-only G3 paired-evaluation/lineage slice. G4 is in progress: the source demo, artifact freshness, source setup/removal, governance, CI configuration, and release-readiness checks are implemented; clean-clone verification and public README synchronization remain. There is still no stable public API, production isolation claim, or real-model benchmark result.
+EvoDSH has completed G1 compatibility, the fixture-only G2 observer-to-candidate slice, the fixture-only G3 paired-evaluation/lineage slice, and the G4 public source reference package. A clean clone can run the credential-free demo and release checks. There is still no stable public API, npm release, production isolation claim, or real-model benchmark result.
 
 Document language must preserve that distinction:
 
@@ -45,14 +45,14 @@ Do not copy detailed rules into several documents. Put the contract in its owner
 
 ## Current implementation target
 
-The umbrella target is [`Spec 0001 — L1 Composite Tool Evolution MVP`](specs/0001-l1-composite-tool-evolution.md). The implemented G3 contract is [`Spec 0002 — G3 Paired Evaluation and Lineage`](specs/0002-g3-paired-evaluation-and-lineage.md). The active implementation contract is [`Spec 0003 — G4 Public Reference MVP`](specs/0003-g4-public-reference-mvp.md).
+The umbrella target remains [`Spec 0001 — L1 Composite Tool Evolution MVP`](specs/0001-l1-composite-tool-evolution.md). [`Spec 0002 — G3 Paired Evaluation and Lineage`](specs/0002-g3-paired-evaluation-and-lineage.md) and [`Spec 0003 — G4 Public Reference MVP`](specs/0003-g4-public-reference-mvp.md) are implemented. A real or consented coding-capsule evaluation needs its own accepted exact contract before further implementation.
 
-The umbrella implementation state is **In progress (G3 complete)**. Until the complete MVP is implemented:
+The umbrella implementation state is **In progress (G4 reference complete; real/consented coding-suite validation outstanding)**. Until that empirical criterion is implemented:
 
 - L2/L3/L4 remain labels for possible future work;
 - README examples are illustrative;
 - no production performance, isolation, or general safety result should be claimed from fixture evidence;
-- no installation command should be invented.
+- the supported distribution remains the documented source checkout, not a registry package.
 
 ## Foundational decisions
 

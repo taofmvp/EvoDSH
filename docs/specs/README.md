@@ -81,9 +81,9 @@ Material changes to an accepted spec require review and a short revision entry. 
 
 | Spec | Status | Implementation | Scope |
 |---|---|---|---|
-| [`0001`](0001-l1-composite-tool-evolution.md) | Accepted | In progress (G3 complete) | L1 bounded composite-tool evolution MVP |
+| [`0001`](0001-l1-composite-tool-evolution.md) | Accepted | In progress (G4 reference complete; coding-suite validation outstanding) | L1 bounded composite-tool evolution MVP |
 | [`0002`](0002-g3-paired-evaluation-and-lineage.md) | Implemented | Complete | G3 paired evaluation, curator, lineage, promotion, and rollback |
-| [`0003`](0003-g4-public-reference-mvp.md) | Accepted | In progress (closure verification pending) | G4 public source setup, read-only demo, release checks, governance, and claim boundary |
+| [`0003`](0003-g4-public-reference-mvp.md) | Implemented | Complete | G4 public source setup, read-only demo, release checks, governance, and claim boundary |
 
 ## Relationship to other documents
 

@@ -60,6 +60,12 @@ The keyless G3 reference executor reconstructs the accepted G2 candidate, mounts
 
 The report manifest records the rc.6 package-family identity, the exact `pnpm-lock.yaml` digest `sha256:0d50b920570fac463c19222b46d11fdf7cb72b1a8078a334f8b2d98aa0f2e106`, and the explicitly role-labeled local source reference `47f943859bef60e4160492346772ded9b24f765a`. The source checkout is still not the executed package artifact and remained unmodified.
 
+### G4 source reproduction evidence
+
+On 2026-08-18, a separate clean EvoDSH clone installed the frozen dependency graph and passed `pnpm release:check` using Node.js `24.15.0` and pnpm `11.19.0`. The demo reconstructed the candidate and executed the rc.6 ToolRuntime path without a DSH source checkout, provider credential, or network access after installation. The release check recomputed the exact lockfile digest above and matched it to source identity, upstream documentation, and report provenance.
+
+Repository CI is configured for Node.js `22.19.0` and `24.19.0`. This document does not claim a hosted CI pass until such a run exists, and the supported DSH identity remains exact rc.6 rather than a version range.
+
 ## Dependency boundary
 
 ```text

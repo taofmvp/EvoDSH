@@ -2,7 +2,7 @@
 
 All notable source milestones are documented here. EvoDSH does not currently publish an npm package or promise a stable public API.
 
-## Unreleased
+## 0.1.0 — 2026-08-18
 
 ### Added
 

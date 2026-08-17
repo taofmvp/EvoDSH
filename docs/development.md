@@ -4,9 +4,9 @@ This document owns the contributor workflow, project gates, and verification exp
 
 ## Current state
 
-EvoDSH has a private source package covering G1, G2, and the completed fixture-only G3 paired-evaluation/lineage slice. G4 is in progress: the demo, artifact freshness, source setup/removal, governance, CI configuration, and release-readiness checks are implemented; clean-clone verification and public README synchronization remain. There is no production isolation claim or real-model benchmark result.
+EvoDSH `0.1.0` is a private-marked public source reference package covering G1, G2, the fixture-only G3 paired-evaluation/lineage slice, and G4 release readiness. A clean clone can run the credential-free demo and release checks. There is no npm release, stable public API, production isolation claim, or real-model benchmark result.
 
-The umbrella implementation contract is [`Spec 0001`](specs/0001-l1-composite-tool-evolution.md), and the active gate contract is [`Spec 0003`](specs/0003-g4-public-reference-mvp.md). “Accepted” means intended behavior is approved; it does not mean the implementation exists.
+The umbrella implementation contract remains [`Spec 0001`](specs/0001-l1-composite-tool-evolution.md). The G3 and G4 gate contracts are implemented; a real or consented coding-capsule evaluation needs a new accepted exact contract before implementation. “Accepted” means intended behavior is approved; it does not mean the implementation exists.
 
 | Gate | Status |
 |---|---|
@@ -14,7 +14,7 @@ The umbrella implementation contract is [`Spec 0001`](specs/0001-l1-composite-to
 | G1 keyless DSH compatibility spike | Complete |
 | G2 bounded observer-to-candidate slice | Complete |
 | G3 fair paired evaluation | Complete |
-| G4 public reference MVP | In progress; closure verification pending |
+| G4 public reference MVP | Complete |
 
 ## Development principles
 
@@ -108,6 +108,10 @@ The accepted implementation contract is [`Spec 0003`](specs/0003-g4-public-refer
 The implemented read-only path is `pnpm demo`. It reconstructs the candidate from source-owned reference definitions, executes the complete deterministic G3 suite, validates both committed artifacts, and exits non-zero on stale evidence. `pnpm generate:g3-reference` is the separate explicit maintainer path that may rewrite those artifacts. Neither command imports test helpers.
 
 The supported source setup and removal path is documented in [`getting-started.md`](getting-started.md), and public claims are bounded by [`limitations.md`](limitations.md). `pnpm release:check` composes type checking, behavioral tests, the demo, and deterministic repository-readiness checks. Repository CI is configured to run the frozen install and release check on Node.js `22.19.0` and `24.19.0`; workflow configuration is not a passing remote-run claim.
+
+Final G4 verification on 2026-08-18 used a separate clean local clone with Node.js `24.15.0` and pnpm `11.19.0`. `pnpm install --frozen-lockfile` and `pnpm release:check` passed; Vitest reported 18 test files / 54 tests, the read-only demo matched both committed artifacts, the release checker resolved 26 Markdown documents, and the DSH lock digest remained `sha256:0d50b920570fac463c19222b46d11fdf7cb72b1a8078a334f8b2d98aa0f2e106`. The clone remained clean. Node.js 22 is covered by the CI configuration but has no claimed hosted pass in this repository state.
+
+G4 completes public source reproducibility and governance, not the umbrella empirical thesis. Spec 0001 remains in progress until a real or consented coding suite supports the initial success criterion.
 
 Release readiness requires:
 

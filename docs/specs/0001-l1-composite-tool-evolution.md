@@ -2,7 +2,7 @@
 
 Status: Accepted
 
-Implementation: In progress (G3 complete)
+Implementation: In progress (G4 public reference complete; coding-capsule validation outstanding)
 
 Owners: EvoDSH maintainers
 
@@ -532,14 +532,15 @@ Do not begin a later gate to hide failure of an earlier invariant.
 - [x] Candidate → report → promoted baseline → parent rollback lineage is reconstructable.
 - [x] Manual promotion cannot occur from `rejected` or `inconclusive`.
 - [x] Rollback restores the stored parent artifact without model regeneration.
+- [ ] A versioned real or consented coding capsule with a deterministic coding grader produces a reviewable candidate result; the synthetic line-count fixture does not satisfy this empirical criterion.
 
 ### Public evidence
 
-- [ ] The repository includes one reproducible demo suite and machine-readable example report.
-- [ ] A human-readable summary is derived from the same report.
-- [ ] README numbers, if any, match that report and name the suite/counter.
-- [ ] Private raw sessions, secrets, and absolute local paths are absent from committed fixtures/reports.
-- [ ] Installation, compatibility, limitations, security, uninstallation, and license state are documented before public release.
+- [x] The repository includes one reproducible demo suite and machine-readable example report.
+- [x] A human-readable summary is derived from the same report.
+- [x] README numbers, if any, match that report and name the suite/counter.
+- [x] Private raw sessions, secrets, and absolute local paths are absent from committed fixtures/reports.
+- [x] Installation, compatibility, limitations, security, uninstallation, and license state are documented before public release.
 
 ## Test plan
 
@@ -611,3 +612,4 @@ None block the accepted work. The initial fixture-only Catalog entries, capabili
 - 2026-08-17 — Completed G2 observer-to-candidate implementation and negative validation/lifecycle coverage; retained nested cancellation as an explicit unfinished full-MVP criterion.
 - 2026-08-17 — Accepted Spec 0002 as the exact fixture-only G3 evaluation, curator, promotion, and rollback contract.
 - 2026-08-18 — Completed G3 under Spec 0002 with keyless paired rc.6 execution, reproducible fixture evidence, deterministic curation, manual promotion, and exact rollback; G4 remains unimplemented.
+- 2026-08-18 — Completed the G4 public source reference release and public-evidence criteria under Spec 0003; clarified the existing coding-capsule criterion as an explicit unchecked acceptance item. The umbrella spec remains in progress because the synthetic line-count fixture does not implement that empirical criterion.

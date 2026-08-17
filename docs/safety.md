@@ -213,7 +213,7 @@ The accepted G3 reference profile uses a fresh content-verified in-memory worksp
 
 ## Credential and network policy
 
-The default v0 demo should require no maintainer production credentials beyond the separately configured model provider needed for an actual agent run.
+The implemented G4 reference demo requires no model provider or maintainer production credential. A future real-model run may require a separately scoped provider credential only under an accepted spec; the candidate and committed artifacts must never receive it.
 
 Task Capsules must not inherit the maintainer shell environment wholesale. Credentials, if a future accepted spec permits them, must be scoped, short-lived where possible, non-production, and absent from candidate/report artifacts.
 
@@ -234,6 +234,8 @@ Therefore:
 - artifact retention and deletion must be documented before public collection is added.
 
 Redaction happens before content crosses into a shareable artifact. A report is not safe merely because it is machine-readable.
+
+The G4 release check additionally rejects common credential shapes and user-specific absolute paths in public Markdown and committed reference evidence. It reports only the pattern class and repository-relative file, not the matched value. This narrow scan is defense in depth, not a complete secret-detection guarantee and not a substitute for source review or credential revocation.
 
 ## Protected evaluation controls
 

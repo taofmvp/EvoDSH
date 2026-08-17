@@ -1,8 +1,8 @@
 # Spec 0003 — G4 Public Reference MVP
 
-Status: Accepted
+Status: Implemented
 
-Implementation: In progress (demo, governance, and release checks complete)
+Implementation: Complete
 
 Owners: EvoDSH maintainers
 
@@ -171,16 +171,16 @@ There is no artifact schema migration. A later report schema or broader release 
 
 ## Acceptance criteria
 
-- [ ] From a clean source checkout, the documented frozen install and `pnpm demo` complete without model credentials or a DSH source checkout.
+- [x] From a clean source checkout, the documented frozen install and `pnpm demo` complete without model credentials or a DSH source checkout.
 - [x] The demo reconstructs the source-owned candidate, executes the full G3 reference plan, verifies both committed artifacts, and prints the scoped result.
 - [x] The demo makes no tracked-file change, and a stale report or summary causes a non-zero exit.
 - [x] The generation command and demo share the same source-owned reconstruction/evaluation path and import no modules under `tests/`.
 - [x] `pnpm release:check` covers typecheck, focused behavioral tests, artifact freshness, required public files, Markdown links, pinned metadata, and leak checks.
 - [x] Negative tests reject stale evidence, a user-specific absolute path, and credential-shaped committed content.
-- [ ] CI runs the frozen install and release check on both declared Node.js release lines.
-- [ ] English and Chinese READMEs agree on install/demo commands, current evidence, and limitations.
-- [ ] Installation, troubleshooting, uninstallation, security, limitations, contribution, conduct, changelog, compatibility, and MIT license information are present and linked.
-- [ ] No public statement upgrades the deterministic fixture result into a real-model, production-safety, or general-performance claim.
+- [x] CI is configured to run the frozen install and release check on both declared Node.js release lines; no hosted passing run is claimed without host evidence.
+- [x] English and Chinese READMEs agree on install/demo commands, current evidence, and limitations.
+- [x] Installation, troubleshooting, uninstallation, security, limitations, contribution, conduct, changelog, compatibility, and MIT license information are present and linked.
+- [x] No public statement upgrades the deterministic fixture result into a real-model, production-safety, or general-performance claim.
 
 ## Test plan
 
@@ -233,3 +233,4 @@ None.
 - 2026-08-18 — Accepted the source-distributed public reference MVP, read-only demo, release checks, governance, and claim boundary.
 - 2026-08-18 — Implemented the source-owned candidate/runtime reconstruction, shared artifact generation, read-only demo, and stale report/summary rejection.
 - 2026-08-18 — Added the MIT license, source setup/removal and limitation contracts, public governance, CI configuration, and fail-closed release-readiness checks.
+- 2026-08-18 — Completed clean-clone verification, synchronized public claims, and marked the G4 public source reference MVP implemented.

@@ -16,12 +16,10 @@ The separate DeepSeek Harness source checkout, a model-provider account, API key
 Clone the repository through its host, enter the checkout, activate a supported Node.js runtime, and run:
 
 ```bash
-corepack enable
-corepack prepare pnpm@11.19.0 --activate
 pnpm install --frozen-lockfile
 ```
 
-If your Node.js distribution does not include Corepack, install pnpm `11.19.0` using pnpm's supported installation method, then use the same frozen install command. Do not substitute another package manager when producing compatibility evidence.
+If pnpm is not already available, install pnpm `11.19.0` using pnpm's supported installation method before following this project setup. Package-manager installation is an environment prerequisite, not an EvoDSH installation side effect. Do not substitute another package manager when producing compatibility evidence.
 
 The install step may access the package registry. It installs dependencies only inside the source checkout and pnpm's shared content-addressed store.
 
