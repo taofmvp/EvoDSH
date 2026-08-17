@@ -13,7 +13,7 @@ The active implementation contract is [`Spec 0001`](specs/0001-l1-composite-tool
 | G0 documentation foundation | Complete |
 | G1 keyless DSH compatibility spike | Complete |
 | G2 bounded observer-to-candidate slice | Complete |
-| G3 fair paired evaluation | Accepted; implementation not started (next) |
+| G3 fair paired evaluation | In progress (execution foundations) |
 | G4 public MVP | Not started |
 
 ## Development principles
@@ -81,6 +81,8 @@ This evidence proves the bounded control path only. The corpus is synthetic, the
 ### G3 — Fair paired evaluation
 
 The exact fixture-only implementation contract, serialized artifacts, fairness fingerprint, curator thresholds, and lineage state machine are accepted in [`Spec 0002`](specs/0002-g3-paired-evaluation-and-lineage.md).
+
+The implemented foundation validates and content-binds Task Capsules, suites, baseline/candidate descriptors, and comparison plans; creates fresh disposable in-memory workspace instances; and resolves protected deterministic graders by exact policy digest. Paired execution, raw-run/report validation, curator decisions, and lineage transitions remain unfinished.
 
 Prove:
 

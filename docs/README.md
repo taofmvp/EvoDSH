@@ -4,7 +4,7 @@ This directory is the entry point for EvoDSH design and development documentatio
 
 ## Current truth
 
-EvoDSH has completed G1 compatibility and the fixture-only G2 observer-to-candidate slice. The L1 MVP spec remains partially implemented: there is still no supported installation, stable public API, fair paired-evaluation flow, or measured benchmark result.
+EvoDSH has completed G1 compatibility and the fixture-only G2 observer-to-candidate slice. G3 evaluation foundations are in progress, but there is still no complete paired-evaluation flow, supported installation, stable public API, or measured benchmark result.
 
 Document language must preserve that distinction:
 

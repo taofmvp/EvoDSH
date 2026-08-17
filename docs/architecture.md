@@ -151,6 +151,12 @@ The miner treats failed, overlapping, excluded, generated-candidate, and transpo
 
 This slice uses the fixture-only profile defined by [Spec 0001](specs/0001-l1-composite-tool-evolution.md#g2-reference-profile). It does not implement evaluation, promotion, production filesystem admission, or performance claims.
 
+## Current G3 implementation foundation
+
+The trusted control plane now has content-bound Task Capsule, suite, baseline/candidate descriptor, and comparison-plan artifacts. A plan derives deterministic alternating run ordinals and binds the common comparison fingerprint separately from the declared composition difference. Fresh in-memory workspace instances are cloned from one protected fixture identity and become unusable after disposal. Deterministic graders resolve through a protected registry by exact policy id and digest and return only evidence digests.
+
+The paired runner, append-only raw outcomes, report/curator, promotion, and rollback are not implemented yet. The in-memory workspace establishes fixture-state isolation for the accepted G3 reference profile; it is not a hostile-code sandbox.
+
 ## L1 composite semantics
 
 The v0 mutation language is intentionally not a workflow engine.

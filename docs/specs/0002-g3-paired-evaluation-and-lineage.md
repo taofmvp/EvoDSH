@@ -2,7 +2,7 @@
 
 Status: Accepted
 
-Implementation: Not started
+Implementation: In progress (artifact, plan, workspace, and grader core complete)
 
 Owners: EvoDSH maintainers
 
