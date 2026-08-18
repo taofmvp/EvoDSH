@@ -2,7 +2,7 @@
 
 Status: Accepted
 
-Implementation: Not started
+Implementation: In progress
 
 Owners: EvoDSH maintainers
 
@@ -195,12 +195,12 @@ The supported Node.js/pnpm/DSH identities remain unchanged.
 
 ## Acceptance criteria
 
-- [ ] One maintainer-authored coding fixture and capsule are content-bound and reconstructable.
-- [ ] Baseline and candidate both pass the protected post-edit invariant in fresh workspaces across two alternating repetitions.
-- [ ] Candidate uses one fewer model-visible call and the same three primitive dispatches without task-success regression.
-- [ ] The exact-replacement primitive rejects absolute/traversal paths and zero/multiple matches without modifying the workspace.
-- [ ] `fixture_replace_text` remains absent from the L1 Primitive Catalog and a proposal attempting to compose it is rejected.
-- [ ] Every runtime registration is disposed and no workspace state crosses runs.
+- [x] One maintainer-authored coding fixture and capsule are content-bound and reconstructable.
+- [x] Baseline and candidate both pass the protected post-edit invariant in fresh workspaces across two alternating repetitions.
+- [x] Candidate uses one fewer model-visible call and the same three primitive dispatches without task-success regression.
+- [x] The exact-replacement primitive rejects absolute/traversal paths and zero/multiple matches without modifying the workspace.
+- [x] `fixture_replace_text` remains absent from the L1 Primitive Catalog and a proposal attempting to compose it is rejected.
+- [x] Every runtime registration is disposed and no workspace state crosses runs.
 - [ ] Machine report and human summary regenerate deterministically and stale copies fail the default demo/release check.
 - [ ] Existing G1–G4 compatibility, safety, fairness, lineage, documentation, and release checks still pass.
 - [ ] Spec 0001 and public docs close the code-level L1 implementation while retaining the real-model/generalization non-claim.
