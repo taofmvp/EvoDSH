@@ -20,7 +20,12 @@ describe('G4 release readiness controls', () => {
       license: 'MIT',
       packageManager: G4_PACKAGE_MANAGER,
       engines: { node: G4_NODE_ENGINES },
-      scripts: { demo: 'demo', 'generate:g3-reference': 'generate', 'release:check': 'check' },
+      scripts: {
+        demo: 'demo',
+        'generate:coding-reference': 'generate',
+        'generate:g3-reference': 'generate',
+        'release:check': 'check',
+      },
       dependencies: {
         '@deepseek-ai/cordis': '4.0.1',
         '@deepseek-ai/dsh-agent': '0.1.0-rc.6',

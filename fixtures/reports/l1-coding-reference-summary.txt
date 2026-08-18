@@ -1,0 +1,8 @@
+Evaluation report sha256:98e139c06763c137a37a2b46a47b198fd21ade065a247c2af054caf34a7f195f
+Suite: sha256:4632a7a7d85490c379708c0ba4a0171c73f90edfefb2b1f80adb3e071f2f77e0
+Candidate: sha256:20e43c0c761cb272b493f9bdc9e5f8381934bc6482c7e3f558dd6925871baecd
+Integrity: valid
+Decision: eligible
+Task successes: baseline 2, candidate 2
+modelVisibleToolCalls mean difference (baseline - candidate): 1
+Scope: fixture-only pipeline evidence; not a real-model performance claim.

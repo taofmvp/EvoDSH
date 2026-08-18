@@ -51,8 +51,7 @@ issues.push(...inspectMarkdownLinks(markdown, pathSet))
 
 const sensitivePaths = paths.filter(path =>
   path.endsWith('.md')
-  || path === 'fixtures/reports/g3-reference-report.json'
-  || path === 'fixtures/reports/g3-reference-summary.txt')
+  || path.startsWith('fixtures/reports/'))
 for (const path of sensitivePaths) {
   issues.push(...inspectSensitiveText(path, await readFile(resolve(root, path), 'utf8')))
 }

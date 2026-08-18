@@ -201,7 +201,7 @@ The supported Node.js/pnpm/DSH identities remain unchanged.
 - [x] The exact-replacement primitive rejects absolute/traversal paths and zero/multiple matches without modifying the workspace.
 - [x] `fixture_replace_text` remains absent from the L1 Primitive Catalog and a proposal attempting to compose it is rejected.
 - [x] Every runtime registration is disposed and no workspace state crosses runs.
-- [ ] Machine report and human summary regenerate deterministically and stale copies fail the default demo/release check.
+- [x] Machine report and human summary regenerate deterministically and stale copies fail the default demo/release check.
 - [ ] Existing G1–G4 compatibility, safety, fairness, lineage, documentation, and release checks still pass.
 - [ ] Spec 0001 and public docs close the code-level L1 implementation while retaining the real-model/generalization non-claim.
 
