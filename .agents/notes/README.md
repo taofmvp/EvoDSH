@@ -47,3 +47,4 @@ Notes are append-oriented. If the decision changes materially, add a new note an
 | [`0004`](0004-g3-reference-evaluation-boundary.md) | Accepted | Keep the G3 reference evaluator keyless, deterministic, and fixture-bounded without claiming production isolation or model performance |
 | [`0005`](0005-g4-public-source-and-license.md) | Accepted | Release G4 as an MIT-licensed public source reference, not a registry package or benchmark claim |
 | [`0006`](0006-coding-closure-without-code-execution.md) | Accepted | Close the L1 code path with a protected coding invariant and no arbitrary code execution |
+| [`0007`](0007-multicapsule-before-real-model.md) | Accepted | Strengthen deterministic evidence across three capsules before adding provider and sandbox complexity |

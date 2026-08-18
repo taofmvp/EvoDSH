@@ -6,7 +6,7 @@ This document owns the contributor workflow, project gates, and verification exp
 
 EvoDSH `0.1.0` is a private-marked public source reference package covering G1, G2, the fixture-only G3 paired-evaluation/lineage slice, G4 release readiness, and the deterministic L1 coding control-path closure. A clean clone can run the credential-free demo and release checks. There is no npm release, stable public API, production isolation claim, or real-model benchmark result.
 
-The umbrella [`Spec 0001`](specs/0001-l1-composite-tool-evolution.md) and the G3, G4, and coding-closure contracts are implemented. A future non-trivial behavior change requires a new accepted spec; completion here does not authorize L2/L3/L4 work or broaden the evidence claim.
+The umbrella [`Spec 0001`](specs/0001-l1-composite-tool-evolution.md) and the G3, G4, and coding-closure contracts are implemented. The active evidence-strengthening contract is [`Spec 0005`](specs/0005-l1-multicapsule-coding-evaluation.md). It remains L1 and deterministic; completion here does not authorize L2/L3/L4 work or broaden the evidence claim.
 
 | Gate | Status |
 |---|---|

@@ -45,7 +45,7 @@ Do not copy detailed rules into several documents. Put the contract in its owner
 
 ## Current implementation target
 
-The umbrella [`Spec 0001 — L1 Composite Tool Evolution MVP`](specs/0001-l1-composite-tool-evolution.md) and its implementation contracts—[`Spec 0002 — G3 Paired Evaluation and Lineage`](specs/0002-g3-paired-evaluation-and-lineage.md), [`Spec 0003 — G4 Public Reference MVP`](specs/0003-g4-public-reference-mvp.md), and [`Spec 0004 — L1 Coding Capsule Closure`](specs/0004-l1-coding-capsule-closure.md)—are implemented.
+The umbrella [`Spec 0001 — L1 Composite Tool Evolution MVP`](specs/0001-l1-composite-tool-evolution.md) and its implementation contracts—[`Spec 0002 — G3 Paired Evaluation and Lineage`](specs/0002-g3-paired-evaluation-and-lineage.md), [`Spec 0003 — G4 Public Reference MVP`](specs/0003-g4-public-reference-mvp.md), and [`Spec 0004 — L1 Coding Capsule Closure`](specs/0004-l1-coding-capsule-closure.md)—are implemented. The active evidence-strengthening contract is [`Spec 0005 — L1 Multi-Capsule Coding Evaluation`](specs/0005-l1-multicapsule-coding-evaluation.md); acceptance authorizes implementation but is not measured evidence.
 
 The umbrella implementation state is **Complete at the code/control-path level**. The coding evidence is a single maintainer-authored deterministic in-memory fixture, so the following boundaries still apply:
 
@@ -56,7 +56,7 @@ The umbrella implementation state is **Complete at the code/control-path level**
 
 ## Foundational decisions
 
-The current foundation records six durable decisions:
+The current foundation records seven durable decisions:
 
 1. [`EvoDSH is a downstream extension plus external trusted control plane`](../.agents/notes/0001-downstream-extension-and-control-plane.md).
 2. [`L1 uses static composites validated against a trusted Primitive Catalog`](../.agents/notes/0002-static-composites-and-primitive-catalog.md).
@@ -64,6 +64,7 @@ The current foundation records six durable decisions:
 4. [`G3 uses a keyless deterministic reference evaluator without claiming production sandboxing or model performance`](../.agents/notes/0004-g3-reference-evaluation-boundary.md).
 5. [`G4 is an MIT-licensed public source reference, not a registry package or benchmark claim`](../.agents/notes/0005-g4-public-source-and-license.md).
 6. [`L1 coding closure uses a protected source invariant without arbitrary code execution or edit admission`](../.agents/notes/0006-coding-closure-without-code-execution.md).
+7. [`Multi-capsule deterministic evidence precedes real-provider and sandbox expansion`](../.agents/notes/0007-multicapsule-before-real-model.md).
 
 Changing any of these decisions requires an accepted spec and a new or superseding Agent Note.
 
