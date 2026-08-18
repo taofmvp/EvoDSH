@@ -5,6 +5,8 @@ export const G3_REFERENCE_REPORT_PATH = 'fixtures/reports/g3-reference-report.js
 export const G3_REFERENCE_SUMMARY_PATH = 'fixtures/reports/g3-reference-summary.txt'
 export const L1_CODING_REFERENCE_REPORT_PATH = 'fixtures/reports/l1-coding-reference-report.json'
 export const L1_CODING_REFERENCE_SUMMARY_PATH = 'fixtures/reports/l1-coding-reference-summary.txt'
+export const L1_CODING_MULTICAPSULE_REPORT_PATH = 'fixtures/reports/l1-coding-multicapsule-report.json'
+export const L1_CODING_MULTICAPSULE_SUMMARY_PATH = 'fixtures/reports/l1-coding-multicapsule-summary.txt'
 
 export interface ReferenceEvaluationEvidence {
   readonly report: EvaluationReport
@@ -58,6 +60,26 @@ export function renderCodingReferenceDemoResult(evidence: ReferenceEvaluationEvi
   ].join('\n')
 }
 
+export function renderCodingMulticapsuleDemoResult(evidence: ReferenceEvaluationEvidence): string {
+  const calls = aggregate(evidence, 'modelVisibleToolCalls')
+  const primitives = aggregate(evidence, 'primitiveDispatches')
+  return [
+    'EvoDSH G5 multi-capsule coding demo',
+    `suite=${evidence.report.suiteId}`,
+    `candidate=${evidence.report.candidateId}`,
+    `report=${evidence.report.reportId}`,
+    `capsules=${evidence.report.comparisonManifest.capsuleIds.length}`,
+    `splits=${evidence.report.comparisonManifest.splits.join(',')}`,
+    `integrity=${evidence.report.integrity.status}`,
+    `decision=${evidence.report.decision.status}`,
+    `taskSuccesses=baseline:${evidence.report.aggregates.baselineTaskSuccesses},candidate:${evidence.report.aggregates.candidateTaskSuccesses}`,
+    `modelVisibleToolCalls=baseline:${calls.baselineMean},candidate:${calls.candidateMean},difference:${calls.meanDifference}`,
+    `primitiveDispatches=baseline:${primitives.baselineMean},candidate:${primitives.candidateMean}`,
+    'artifacts=current',
+    'boundary=three public deterministic in-memory fixtures with a post-candidate holdout; not real-model, statistical-generalization, or production-sandbox evidence',
+  ].join('\n')
+}
+
 function assertArtifactsMatch(
   label: string,
   committedReport: unknown,
@@ -94,4 +116,13 @@ export function assertCodingReferenceArtifactsMatch(
   fresh: ReferenceEvaluationEvidence,
 ): void {
   assertArtifactsMatch('L1 coding', committedReport, committedSummary, fresh)
+}
+
+/** Fail closed when committed multi-capsule coding evidence is absent, malformed, or stale. */
+export function assertCodingMulticapsuleArtifactsMatch(
+  committedReport: unknown,
+  committedSummary: string,
+  fresh: ReferenceEvaluationEvidence,
+): void {
+  assertArtifactsMatch('G5 multi-capsule coding', committedReport, committedSummary, fresh)
 }

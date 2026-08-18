@@ -23,6 +23,7 @@ describe('G4 release readiness controls', () => {
       scripts: {
         demo: 'demo',
         'generate:coding-reference': 'generate',
+        'generate:coding-multicapsule': 'generate',
         'generate:g3-reference': 'generate',
         'release:check': 'check',
       },

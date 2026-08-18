@@ -142,7 +142,7 @@ No serialized schema migration is introduced. The supported dependency family re
 - [x] The report manifest contains all capsule/workspace identities and both declared splits without exposing split or expected values to the candidate task view.
 - [x] A corrupted fixture mapping, missing capsule/run, wrong metadata/result, or attempted non-cataloged edit composition fails closed under focused tests.
 - [x] The existing Spec 0004 report and summary remain byte-for-byte reproducible after any shared-code refactor.
-- [ ] The new machine report and summary regenerate deterministically and stale/malformed copies fail the default demo/release check.
+- [x] The new machine report and summary regenerate deterministically and stale/malformed copies fail the default demo/release check.
 - [ ] Full verification and a separate clean-clone `pnpm release:check` pass with no tracked changes.
 - [ ] Public docs state the exact three-capsule result and retain real-model, statistical-generalization, and production-sandbox non-claims.
 

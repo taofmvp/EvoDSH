@@ -16,7 +16,7 @@ import { PairedEvaluationRunner } from './runner.js'
 import { createComparisonPlan, type ComparisonPlan } from './plan.js'
 import { createWorkspaceFixture, type WorkspaceFixtureArtifact } from './workspace.js'
 
-export const CODING_MULTICAPSULE_EVALUATION_CREATED_AT = '2026-08-18T00:00:00Z'
+export const CODING_MULTICAPSULE_EVALUATION_CREATED_AT = '2026-08-18T01:00:00Z'
 export const CODING_MULTICAPSULE_SUITE_NAME = 'l1-coding-multicapsule-suite-v1'
 
 export interface CodingMulticapsuleFixtureDefinition {

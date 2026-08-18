@@ -13,6 +13,7 @@
     "build:scripts": "tsc --noEmit false --outDir dist/script-build",
     "demo": "pnpm run build:scripts && node dist/script-build/scripts/run-g4-demo.js",
     "generate:coding-reference": "pnpm run build:scripts && node dist/script-build/scripts/generate-l1-coding-reference-artifacts.js",
+    "generate:coding-multicapsule": "pnpm run build:scripts && node dist/script-build/scripts/generate-l1-coding-multicapsule-artifacts.js",
     "generate:g3-reference": "pnpm run build:scripts && node dist/script-build/scripts/generate-g3-reference-artifacts.js",
     "release:check": "pnpm run check && pnpm run demo && node dist/script-build/scripts/check-release-readiness.js",
     "typecheck": "tsc --noEmit",

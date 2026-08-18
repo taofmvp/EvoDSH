@@ -21,11 +21,14 @@ export const REQUIRED_PUBLIC_FILES = Object.freeze([
   'docs/limitations.md',
   'docs/specs/0003-g4-public-reference-mvp.md',
   'docs/specs/0004-l1-coding-capsule-closure.md',
+  'docs/specs/0005-l1-multicapsule-coding-evaluation.md',
   'docs/upstream.md',
   'fixtures/reports/g3-reference-report.json',
   'fixtures/reports/g3-reference-summary.txt',
   'fixtures/reports/l1-coding-reference-report.json',
   'fixtures/reports/l1-coding-reference-summary.txt',
+  'fixtures/reports/l1-coding-multicapsule-report.json',
+  'fixtures/reports/l1-coding-multicapsule-summary.txt',
   'package.json',
   'pnpm-lock.yaml',
 ] as const)
@@ -88,7 +91,13 @@ export function inspectPackageMetadata(value: ReleasePackageJson): readonly Rele
     issues.push(issue('package-metadata', path, `Node.js engines must be ${G4_NODE_ENGINES}`))
   }
   const scripts = record(value.scripts)
-  for (const name of ['demo', 'generate:g3-reference', 'generate:coding-reference', 'release:check']) {
+  for (const name of [
+    'demo',
+    'generate:g3-reference',
+    'generate:coding-reference',
+    'generate:coding-multicapsule',
+    'release:check',
+  ]) {
     if (typeof scripts?.[name] !== 'string') issues.push(issue('package-metadata', path, `script ${name} is required`))
   }
   const dependencies = record(value.dependencies)
