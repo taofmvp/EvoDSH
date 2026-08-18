@@ -4,7 +4,7 @@ This directory is the entry point for EvoDSH design and development documentatio
 
 ## Current truth
 
-EvoDSH has completed G1 compatibility, the fixture-only G2 observer-to-candidate slice, the fixture-only G3 paired-evaluation/lineage slice, the G4 public source reference package, and the deterministic L1 coding control-path closure. A clean clone can run the credential-free demo and release checks. There is still no stable public API, npm release, production isolation claim, or real-model benchmark result.
+EvoDSH has completed G1 compatibility, the fixture-only G2 observer-to-candidate slice, the fixture-only G3 paired-evaluation/lineage slice, the G4 public source reference package, the deterministic L1 coding control-path closure, and the G5 three-capsule deterministic evaluation. A clean clone can run the credential-free demo and release checks. There is still no stable public API, npm release, production isolation claim, or real-model benchmark result.
 
 Document language must preserve that distinction:
 
@@ -45,9 +45,9 @@ Do not copy detailed rules into several documents. Put the contract in its owner
 
 ## Current implementation target
 
-The umbrella [`Spec 0001 — L1 Composite Tool Evolution MVP`](specs/0001-l1-composite-tool-evolution.md) and its implementation contracts—[`Spec 0002 — G3 Paired Evaluation and Lineage`](specs/0002-g3-paired-evaluation-and-lineage.md), [`Spec 0003 — G4 Public Reference MVP`](specs/0003-g4-public-reference-mvp.md), and [`Spec 0004 — L1 Coding Capsule Closure`](specs/0004-l1-coding-capsule-closure.md)—are implemented. The active evidence-strengthening contract is [`Spec 0005 — L1 Multi-Capsule Coding Evaluation`](specs/0005-l1-multicapsule-coding-evaluation.md); acceptance authorizes implementation but is not measured evidence.
+The umbrella [`Spec 0001 — L1 Composite Tool Evolution MVP`](specs/0001-l1-composite-tool-evolution.md) and its implementation contracts—[`Spec 0002 — G3 Paired Evaluation and Lineage`](specs/0002-g3-paired-evaluation-and-lineage.md), [`Spec 0003 — G4 Public Reference MVP`](specs/0003-g4-public-reference-mvp.md), [`Spec 0004 — L1 Coding Capsule Closure`](specs/0004-l1-coding-capsule-closure.md), and [`Spec 0005 — L1 Multi-Capsule Coding Evaluation`](specs/0005-l1-multicapsule-coding-evaluation.md)—are implemented.
 
-The umbrella implementation state is **Complete at the code/control-path level**. The coding evidence is a single maintainer-authored deterministic in-memory fixture, so the following boundaries still apply:
+The umbrella implementation state is **Complete at the code/control-path level**. The strongest coding evidence is three maintainer-authored deterministic in-memory fixtures, so the following boundaries still apply:
 
 - L2/L3/L4 remain labels for possible future work;
 - examples without linked artifacts remain illustrative;

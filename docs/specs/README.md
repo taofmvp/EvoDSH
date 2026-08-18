@@ -85,7 +85,7 @@ Material changes to an accepted spec require review and a short revision entry. 
 | [`0002`](0002-g3-paired-evaluation-and-lineage.md) | Implemented | Complete | G3 paired evaluation, curator, lineage, promotion, and rollback |
 | [`0003`](0003-g4-public-reference-mvp.md) | Implemented | Complete | G4 public source setup, read-only demo, release checks, governance, and claim boundary |
 | [`0004`](0004-l1-coding-capsule-closure.md) | Implemented | Complete | Deterministic coding capsule, trusted non-cataloged edit, protected grader, and L1 code closure |
-| [`0005`](0005-l1-multicapsule-coding-evaluation.md) | Accepted | Not started | Three-capsule deterministic coding evaluation with a qualified post-candidate holdout |
+| [`0005`](0005-l1-multicapsule-coding-evaluation.md) | Implemented | Complete | Three-capsule deterministic coding evaluation with a qualified post-candidate holdout |
 
 ## Relationship to other documents
 

@@ -1,6 +1,6 @@
 # Getting started from source
 
-G4 supports a source checkout and a credential-free deterministic reference demo. It is not an npm package, hosted service, or stable library API.
+The current source checkout supports a credential-free deterministic reference demo covering G3, the L1 coding closure, and G5 multi-capsule evidence. It is not an npm package, hosted service, or stable library API.
 
 ## Prerequisites
 
@@ -29,7 +29,7 @@ The install step may access the package registry. It installs dependencies only 
 pnpm demo
 ```
 
-The command compiles into ignored `dist/` output, reconstructs the accepted L1 candidate, runs two alternating baseline/candidate pairs for both the G3 value-returning fixture and the L1 coding fixture, validates both machine-report/summary pairs, and prints their stable identities and decisions. It exits non-zero if any artifact is malformed or stale.
+The command compiles into ignored `dist/` output, reconstructs the accepted L1 candidate, runs the G3 value-returning fixture, single-capsule coding fixture, and three-capsule G5 matrix, validates all three machine-report/summary pairs, and prints their stable identities and decisions. It exits non-zero if any artifact is malformed or stale.
 
 After dependencies are installed, the demo requires no model credentials or network access. Each `eligible` result is limited to its named deterministic fixture policy. See [Limitations](limitations.md) before interpreting it.
 
@@ -46,6 +46,7 @@ Maintainers may intentionally regenerate the committed evidence with:
 ```bash
 pnpm generate:g3-reference
 pnpm generate:coding-reference
+pnpm generate:coding-multicapsule
 pnpm release:check
 ```
 

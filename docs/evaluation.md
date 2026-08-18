@@ -391,3 +391,13 @@ The protected grader ignores actor self-judgment. It independently reads the fin
 The committed [coding machine report](../fixtures/reports/l1-coding-reference-report.json) and [coding summary](../fixtures/reports/l1-coding-reference-summary.txt) record two successes per arm, baseline/candidate `modelVisibleToolCalls` means of 3/2, and equal `primitiveDispatches` means of 3. Under the predeclared curator this report is `valid` and `eligible`.
 
 The allowed claim is limited to that exact report: on the named deterministic coding reference suite, both arms satisfied the protected source-metadata invariant, while the candidate used one fewer model-visible call and dispatched the same number of primitives. It does not support a claim about real-model performance, general coding capability, statistical generalization, production isolation, or reduced primitive work.
+
+## G5 multi-capsule coding profile
+
+[`Spec 0005`](specs/0005-l1-multicapsule-coding-evaluation.md) reuses every Spec 0004 execution and grading contract over three content-bound source workspaces with expected derived counts 1, 3, and 5. Two validation capsules cover one-line and three-line LF inputs; a post-candidate holdout capsule covers a five-line CRLF input. Every source omits a trailing newline.
+
+The suite retains two alternating repetitions for every capsule: 12 total runs and six runs per arm. The comparison manifest binds all capsule/workspace identities and both splits. `EvaluationTaskView` still exposes only capsule id, prompt, model identity, and deny-network policy; split labels, grader references, expected values, reports, and prior outcomes remain in the protected control plane.
+
+The committed [G5 machine report](../fixtures/reports/l1-coding-multicapsule-report.json) and [derived summary](../fixtures/reports/l1-coding-multicapsule-summary.txt) record six task successes per arm, baseline/candidate `modelVisibleToolCalls` means of 3/2, and equal `primitiveDispatches` means of 3. Integrity is `valid` and the unchanged curator decision is `eligible`.
+
+The allowed statement is limited to those exact artifacts: the fixed candidate and deterministic actor passed the protected invariant on all three declared fixtures while reducing one model-visible call per run without reducing primitive work. The holdout was not used to discover or propose the already fixed candidate, but it becomes public with the report. It is not a secret benchmark and does not support a real-model or statistical-generalization claim.

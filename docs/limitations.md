@@ -1,14 +1,14 @@
 # Limitations and non-claims
 
-This document owns the public limitations of the G4 source reference MVP.
+This document owns the public limitations of the current source reference project and its deterministic evaluation evidence.
 
 ## Evidence boundary
 
 The committed G3 report uses a deterministic fixture actor, one synthetic value-returning line-count task, in-memory workspace state, a protected deterministic grader, and two alternating pairs. It proves that the bounded observer, candidate, DSH ToolRuntime, paired-evaluation, curator, lineage, and rollback control path can be reconstructed under the recorded identities.
 
-The additional L1 coding report uses the same deterministic candidate and evaluation contracts on one maintainer-authored TypeScript metadata task. Both arms edit a fresh in-memory file and pass a protected post-edit invariant twice; the candidate uses two rather than three model-visible calls while both arms dispatch three primitives. This closes the project's code/control-path implementation criterion.
+The L1 coding reports use the same deterministic candidate and evaluation contracts. The single-capsule report closes the state-changing code path; the G5 report repeats it across three maintainer-authored TypeScript fixtures with 1/3/5 lines, LF/CRLF inputs, and 12 retained runs. All runs pass the protected invariant, while the candidate uses two rather than three model-visible calls and both arms dispatch three primitives.
 
-Neither report proves that a real model becomes more capable, reliable, fast, or inexpensive. The coding task uses no model provider, stochastic actor, real project, command grader, holdout set, or statistical sample. It is not a production coding benchmark, leaderboard result, statistically general result, or evidence that the candidate helps tasks outside the named fixture suites.
+None of these reports proves that a real model becomes more capable, reliable, fast, or inexpensive. The coding tasks use no model provider, stochastic actor, real project, command grader, secret holdout set, or statistical sample. The post-candidate holdout becomes public with the report and only qualifies the fixed candidate's construction provenance. This is not a production coding benchmark, leaderboard result, statistically general result, or evidence that the candidate helps tasks outside the named fixture suites.
 
 ## Safety and isolation boundary
 

@@ -66,6 +66,12 @@ The Spec 0004 coding executor uses the same public Cordis/DSH lifecycle and exac
 
 Four alternating runs complete without credentials, network access, a DSH source checkout, core patching, or undocumented scheduler APIs. Compatibility tests cover nested primitive accounting, edit denial without partial mutation, candidate-Catalog rejection of the edit primitive, fresh workspace identity, and registration cleanup. The [coding report](../fixtures/reports/l1-coding-reference-report.json) records the exact lock and source-reference identities; it does not extend support beyond rc.6 or turn the local rc.5 checkout into the executed runtime artifact.
 
+### G5 multi-capsule runtime evidence
+
+Spec 0005 executes the unchanged coding executor for 12 ordered runs across three content-bound workspaces. Every read/count/edit and nested candidate step continues through the same public rc.6 ToolRuntime surfaces, and each run owns a new Cordis context, plugin fibers, tool registrations, and disposable workspace. Tests reject unresolved capsule/fixture mappings and confirm that executor task views omit split/grader/expected/report state.
+
+The [G5 report](../fixtures/reports/l1-coding-multicapsule-report.json) binds three capsule/workspace ids, both validation/holdout splits, and the same exact dependency lock and source-reference identities. This repetition strengthens the tested rc.6 path but does not extend the supported DSH version range.
+
 ### G4 source reproduction evidence
 
 On 2026-08-18, a separate clean EvoDSH clone installed the frozen dependency graph and passed `pnpm release:check` using Node.js `24.15.0` and pnpm `11.19.0`. The demo reconstructed the candidate and executed the rc.6 ToolRuntime path without a DSH source checkout, provider credential, or network access after installation. The release check recomputed the exact lockfile digest above and matched it to source identity, upstream documentation, and report provenance.

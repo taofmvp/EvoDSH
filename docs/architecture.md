@@ -165,6 +165,8 @@ The Spec 0004 profile reuses the same candidate, artifact schemas, paired runner
 
 Baseline and candidate execute equivalent read/count/edit primitive work in fresh workspaces. Their sole controlled composition difference is whether read and count are exposed as two model-visible calls or one composite call. The profile therefore closes the code-level vertical slice without adding arbitrary source generation, host filesystem/process access, or a production sandbox.
 
+Spec 0005 extends that same profile across three capsule/workspace identities without changing the candidate or runtime composition. The plan resolves capsules in declared order, maps each to its content-bound fixture, executes both arms twice, and records validation/holdout splits only in protected suite/report data. The executor continues to receive the minimal task view and cannot read the split, grader, expected count, report, or prior outcomes.
+
 ## L1 composite semantics
 
 The v0 mutation language is intentionally not a workflow engine.

@@ -4,9 +4,9 @@ This document owns the contributor workflow, project gates, and verification exp
 
 ## Current state
 
-EvoDSH `0.1.0` is a private-marked public source reference package covering G1, G2, the fixture-only G3 paired-evaluation/lineage slice, G4 release readiness, and the deterministic L1 coding control-path closure. A clean clone can run the credential-free demo and release checks. There is no npm release, stable public API, production isolation claim, or real-model benchmark result.
+EvoDSH `0.1.0` is a private-marked public source reference package covering G1, G2, the fixture-only G3 paired-evaluation/lineage slice, G4 release readiness, the deterministic L1 coding control-path closure, and G5 multi-capsule evaluation. A clean clone can run the credential-free demo and release checks. There is no npm release, stable public API, production isolation claim, or real-model benchmark result.
 
-The umbrella [`Spec 0001`](specs/0001-l1-composite-tool-evolution.md) and the G3, G4, and coding-closure contracts are implemented. The active evidence-strengthening contract is [`Spec 0005`](specs/0005-l1-multicapsule-coding-evaluation.md). It remains L1 and deterministic; completion here does not authorize L2/L3/L4 work or broaden the evidence claim.
+The umbrella [`Spec 0001`](specs/0001-l1-composite-tool-evolution.md) and the G3, G4, coding-closure, and G5 evidence-strengthening contracts are implemented. They remain L1 and deterministic; completion here does not authorize L2/L3/L4 work or broaden the evidence claim.
 
 | Gate | Status |
 |---|---|
@@ -16,6 +16,7 @@ The umbrella [`Spec 0001`](specs/0001-l1-composite-tool-evolution.md) and the G3
 | G3 fair paired evaluation | Complete |
 | G4 public reference MVP | Complete |
 | L1 coding control-path closure | Complete |
+| G5 multi-capsule coding evaluation | Complete |
 
 ## Development principles
 
@@ -106,7 +107,7 @@ The reference candidate is `eligible` only under the deterministic fixture polic
 
 The accepted implementation contract is [`Spec 0003`](specs/0003-g4-public-reference-mvp.md). G4 is a source-distributed public reference milestone: it must make the existing deterministic slice installable, runnable, verifiable, and governable without presenting fixture evidence as a real-model benchmark or stable npm package.
 
-The implemented read-only path is `pnpm demo`. It reconstructs the candidate from source-owned reference definitions, executes the deterministic G3 and L1 coding suites, validates all four committed artifacts, and exits non-zero on malformed or stale evidence. `pnpm generate:g3-reference` and `pnpm generate:coding-reference` are separate explicit maintainer paths that may rewrite their respective artifacts. None of these commands imports test helpers.
+The implemented read-only path is `pnpm demo`. It reconstructs the candidate from source-owned reference definitions, executes the deterministic G3, single-capsule coding, and G5 multi-capsule suites, validates all six committed artifacts, and exits non-zero on malformed or stale evidence. `pnpm generate:g3-reference`, `pnpm generate:coding-reference`, and `pnpm generate:coding-multicapsule` are separate explicit maintainer paths that may rewrite their respective artifacts. None of these commands imports test helpers.
 
 The supported source setup and removal path is documented in [`getting-started.md`](getting-started.md), and public claims are bounded by [`limitations.md`](limitations.md). `pnpm release:check` composes type checking, behavioral tests, the demo, and deterministic repository-readiness checks. Repository CI is configured to run the frozen install and release check on Node.js `22.19.0` and `24.19.0`; workflow configuration is not a passing remote-run claim.
 
@@ -135,6 +136,16 @@ The reproducible outputs are [`l1-coding-reference-report.json`](../fixtures/rep
 Final code-closure verification on 2026-08-18 used a separate clean local clone with Node.js `24.15.0` and pnpm `11.19.0`. `pnpm install --frozen-lockfile` and `pnpm release:check` passed; Vitest reported 20 test files / 61 tests, both report pairs matched fresh execution, the release checker resolved 28 Markdown documents, and the DSH lock digest remained `sha256:0d50b920570fac463c19222b46d11fdf7cb72b1a8078a334f8b2d98aa0f2e106`. The clone remained clean. Node.js 22 remains CI-configured but has no claimed hosted pass.
 
 This closes implementation, not external validity. The actor is deterministic, the workspace is in memory, the task count is one, and no real model or untrusted generated code runs.
+
+### G5 — Multi-capsule deterministic evaluation
+
+[`Spec 0005`](specs/0005-l1-multicapsule-coding-evaluation.md) reuses the exact Spec 0004 candidate, runtime, grader, budgets, baseline, and curator over three content-bound coding workspaces. The source matrix has 1/3/5 lines, covers LF and CRLF inputs without trailing newlines, and labels the third task as a qualified post-candidate holdout. Two repetitions retain 12 runs in exact alternating order.
+
+The [G5 machine report](../fixtures/reports/l1-coding-multicapsule-report.json) and [derived summary](../fixtures/reports/l1-coding-multicapsule-summary.txt) record six successes per arm, baseline/candidate `modelVisibleToolCalls` means of 3/2, equal `primitiveDispatches` means of 3, both validation/holdout splits, and a valid/eligible decision. Regenerate them only with `pnpm generate:coding-multicapsule` for an intentional reviewed change.
+
+Final G5 verification on 2026-08-18 used a separate clean local clone with Node.js `24.15.0` and pnpm `11.19.0`. `pnpm install --frozen-lockfile` and `pnpm release:check` passed; Vitest reported 22 test files / 67 tests, all three report pairs matched fresh execution, the release checker resolved 30 Markdown documents, and the DSH lock digest remained `sha256:0d50b920570fac463c19222b46d11fdf7cb72b1a8078a334f8b2d98aa0f2e106`. The clone remained clean. Node.js 22 remains CI-configured but has no claimed hosted pass.
+
+The holdout qualifies construction provenance for this already fixed candidate; it is committed and public, so it is not a secret benchmark. Three deterministic tasks still do not establish real-model usefulness or statistical generalization.
 
 ## Spec-first change workflow
 

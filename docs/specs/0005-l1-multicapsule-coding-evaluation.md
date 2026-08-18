@@ -1,8 +1,8 @@
 # Spec 0005 — L1 Multi-Capsule Coding Evaluation
 
-Status: Accepted
+Status: Implemented
 
-Implementation: In progress
+Implementation: Complete
 
 Owners: EvoDSH maintainers
 
@@ -143,8 +143,8 @@ No serialized schema migration is introduced. The supported dependency family re
 - [x] A corrupted fixture mapping, missing capsule/run, wrong metadata/result, or attempted non-cataloged edit composition fails closed under focused tests.
 - [x] The existing Spec 0004 report and summary remain byte-for-byte reproducible after any shared-code refactor.
 - [x] The new machine report and summary regenerate deterministically and stale/malformed copies fail the default demo/release check.
-- [ ] Full verification and a separate clean-clone `pnpm release:check` pass with no tracked changes.
-- [ ] Public docs state the exact three-capsule result and retain real-model, statistical-generalization, and production-sandbox non-claims.
+- [x] Full verification and a separate clean-clone `pnpm release:check` pass with no tracked changes.
+- [x] Public docs state the exact three-capsule result and retain real-model, statistical-generalization, and production-sandbox non-claims.
 
 ## Test plan
 
@@ -202,3 +202,4 @@ None.
 ## Revision history
 
 - 2026-08-18 — Accepted a three-capsule deterministic coding suite with a qualified post-candidate holdout, unchanged L1 candidate/safety boundary, and scoped evidence claim.
+- 2026-08-18 — Implemented all 12 paired runs, protected split/control visibility, deterministic artifacts, stale-evidence checks, default demo integration, and public scope documentation; all acceptance criteria are complete.

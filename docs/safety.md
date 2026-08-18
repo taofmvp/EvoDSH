@@ -116,6 +116,8 @@ The primitive accepts only a closed `{ path, search, replacement }` object, vali
 
 The protected grader separately checks the complete post-run file set, recomputed source invariant, exact metadata contents, and exact actor-result shape. Tests also reject an attempted candidate composition of the edit primitive and stale/malformed coding artifacts. This closes one coding control path; it does not turn a trusted in-memory edit helper into a malicious-code sandbox.
 
+Spec 0005 repeats this boundary across three content-bound workspaces. The holdout split is protected suite/report metadata: candidate execution receives a minimal task view without split, grader, expected count, prior outcome, or report fields. The holdout fixture is committed after evaluation and is therefore reproducible public evidence, not a permanently secret security boundary.
+
 ### Unknown and changed tools
 
 Reject a candidate when:
@@ -217,7 +219,7 @@ Isolation must prevent:
 
 Containers are one possible mechanism, not the contract itself. The contract is equivalent isolated starting state and restricted control-plane visibility.
 
-The accepted G3 and L1 coding reference profiles use a fresh content-verified in-memory workspace per run and deterministic fixture actors. This establishes logical starting-state equivalence and protected-control separation for the bounded fixture candidate; it is not a malicious-code sandbox or authorization for production host filesystem/process access. See [`Spec 0002`](specs/0002-g3-paired-evaluation-and-lineage.md) and [`Spec 0004`](specs/0004-l1-coding-capsule-closure.md).
+The accepted G3, L1 coding, and G5 multi-capsule profiles use a fresh content-verified in-memory workspace per run and deterministic fixture actors. This establishes logical starting-state equivalence and protected-control separation for the bounded fixture candidate; it is not a malicious-code sandbox or authorization for production host filesystem/process access. See [`Spec 0002`](specs/0002-g3-paired-evaluation-and-lineage.md), [`Spec 0004`](specs/0004-l1-coding-capsule-closure.md), and [`Spec 0005`](specs/0005-l1-multicapsule-coding-evaluation.md).
 
 ## Credential and network policy
 

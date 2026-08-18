@@ -10,11 +10,11 @@ EvoDSH 不训练模型权重，也不是 DeepSeek Harness 源码分叉。
 
 ## 当前状态
 
-**G4 公开源码参考 MVP 与 L1 代码层控制链路均已完成；目前仍没有真实模型或生产 Benchmark 结果。**
+**G4 公开源码 MVP、L1 代码层控制链路与 G5 三 Capsule 确定性评测均已完成；目前仍没有真实模型或生产 Benchmark 结果。**
 
 `0.1.0` 源码里程碑覆盖从授权 DSH 轨迹、候选生成，到 fresh-workspace 配对执行、确定性 grading、公平性报告、人工晋升和精确 parent rollback 的受约束链路。它新增受支持的源码安装、只读单命令演示、证据新鲜度与发布检查、基础治理和 MIT 许可证。Package 仍保持 `private: true`：这不是 npm 发布，也不承诺稳定 Library API。
 
-已提交的 [G3 机器报告](fixtures/reports/g3-reference-report.json)与[派生摘要](fixtures/reports/g3-reference-summary.txt)保留原有“只返回值”的管线证据；新增的 [L1 编码报告](fixtures/reports/l1-coding-reference-report.json)与[编码摘要](fixtures/reports/l1-coding-reference-summary.txt)会真实修改内存中的 TypeScript 元数据文件，并由受保护的不变量 grader 验收。在该具名确定性 Suite 中，baseline 与 candidate 均成功 2 次；两者的模型可见调用分别为 3/2，primitive dispatch 均为 3。这关闭了 L1 代码层实现标准，但不构成真实模型 Coding Benchmark、生产隔离结果或通用性能提升证据。解释前请阅读[限制与非声明](docs/limitations.md)。
+已提交的 [G3 报告](fixtures/reports/g3-reference-report.json)保留原有“只返回值”的管线证据，[单 Capsule 编码报告](fixtures/reports/l1-coding-reference-report.json)关闭了会修改状态的 L1 代码链路。更强的 [G5 多 Capsule 报告](fixtures/reports/l1-coding-multicapsule-report.json)与[派生摘要](fixtures/reports/l1-coding-multicapsule-summary.txt)覆盖三个内容绑定的 TypeScript fixture，包括 LF/CRLF 输入和一个受限定的 post-candidate holdout。baseline 与 candidate 各 6 次运行全部通过受保护 grading；模型可见调用均值为 3/2，primitive dispatch 均值都为 3。这不是真实模型 Coding Benchmark、统计泛化结果或生产隔离声明。解释前请阅读[限制与非声明](docs/limitations.md)。
 
 G1 已在 Node.js `24.19.0` 上针对已发布的 DeepSeek Harness `0.1.0-rc.6` package family 通过；Runtime 由精确版本和 lockfile integrity 共同固定。本地 `rc.5` 源码 commit `47f943859bef60e4160492346772ded9b24f765a` 仍只作为 API 设计参照，不代表已测试的 Runtime artifact 身份。精确范围与源码/package 身份差异见[上游集成](docs/upstream.md)。
 
@@ -27,7 +27,7 @@ pnpm install --frozen-lockfile
 pnpm demo
 ```
 
-依赖安装完成后，演示不需要模型凭证、网络访问或单独的 DSH 源码目录。它会重建已接受候选、执行 G3 与编码参考 Suite，并在任一已提交报告或摘要格式错误或过期时失败。
+依赖安装完成后，演示不需要模型凭证、网络访问或单独的 DSH 源码目录。它会重建已接受候选、执行 G3、单 Capsule 编码与 G5 多 Capsule Suite，并在任一已提交报告或摘要格式错误或过期时失败。
 
 运行全部发布控制：
 
@@ -125,7 +125,7 @@ primitive dispatch
 eligible / rejected / inconclusive
 ```
 
-README 中任何结果数字都必须指向并匹配已提交的可复现报告。当前两份报告仍只属于 fixture 范围的管线证据，不是真实模型 Benchmark 声明。
+README 中任何结果数字都必须指向并匹配已提交的可复现报告。当前所有报告仍只属于 fixture 范围的管线证据，不是真实模型 Benchmark 声明。
 
 ## v0 明确不做
 
@@ -157,6 +157,7 @@ Proposer 和 candidate 都不可信。Primitive Catalog、validator/compiler、T
 4. **配对评测——已完成**——等价 fixture 环境、确定性 graders、不公平比较拒绝、报告完整性、人工晋升与回滚。
 5. **公开源码参考 MVP——已完成**——clean-clone 安装、只读演示、可复现证据检查、兼容/安全/限制文档、基础治理、MIT 许可证与声明审查。
 6. **L1 编码控制链路闭环——已完成**——版本化 TypeScript 维护 Capsule、可信但不进入 Catalog 的精确编辑、受保护不变量 grading、可复现报告与边界负向测试。
+7. **G5 多 Capsule 评测——已完成**——三个内容不同的编码 Capsule、12 条完整配对运行、受限定的 post-candidate holdout、确定性制品与不变的 L1 安全边界。
 
 如果无凭证集成必须修改 DSH core、找不到有用的静态模式，或候选无法证明预先声明的收益，项目应该停止或转向轨迹/评测工具，而不是扩大变异面来强行完成 Demo。
 
@@ -178,6 +179,7 @@ Proposer 和 candidate 都不可信。Primitive Catalog、validator/compiler、T
 - [G3 配对评测 Spec](docs/specs/0002-g3-paired-evaluation-and-lineage.md)
 - [G4 公开参考 MVP Spec](docs/specs/0003-g4-public-reference-mvp.md)
 - [L1 编码 Capsule 闭环 Spec](docs/specs/0004-l1-coding-capsule-closure.md)
+- [G5 多 Capsule 编码 Spec](docs/specs/0005-l1-multicapsule-coding-evaluation.md)
 - [贡献指南](CONTRIBUTING.md)和[安全策略](SECURITY.md)
 - [Agent Notes](.agents/notes/README.md)
 
