@@ -45,7 +45,7 @@ Do not copy detailed rules into several documents. Put the contract in its owner
 
 ## Current implementation target
 
-The umbrella target remains [`Spec 0001 — L1 Composite Tool Evolution MVP`](specs/0001-l1-composite-tool-evolution.md). [`Spec 0002 — G3 Paired Evaluation and Lineage`](specs/0002-g3-paired-evaluation-and-lineage.md) and [`Spec 0003 — G4 Public Reference MVP`](specs/0003-g4-public-reference-mvp.md) are implemented. A real or consented coding-capsule evaluation needs its own accepted exact contract before further implementation.
+The umbrella target remains [`Spec 0001 — L1 Composite Tool Evolution MVP`](specs/0001-l1-composite-tool-evolution.md). [`Spec 0002 — G3 Paired Evaluation and Lineage`](specs/0002-g3-paired-evaluation-and-lineage.md) and [`Spec 0003 — G4 Public Reference MVP`](specs/0003-g4-public-reference-mvp.md) are implemented. The active code-closure contract is [`Spec 0004 — L1 Coding Capsule Closure`](specs/0004-l1-coding-capsule-closure.md).
 
 The umbrella implementation state is **In progress (G4 reference complete; real/consented coding-suite validation outstanding)**. Until that empirical criterion is implemented:
 
@@ -56,13 +56,14 @@ The umbrella implementation state is **In progress (G4 reference complete; real/
 
 ## Foundational decisions
 
-The current foundation records five durable decisions:
+The current foundation records six durable decisions:
 
 1. [`EvoDSH is a downstream extension plus external trusted control plane`](../.agents/notes/0001-downstream-extension-and-control-plane.md).
 2. [`L1 uses static composites validated against a trusted Primitive Catalog`](../.agents/notes/0002-static-composites-and-primitive-catalog.md).
 3. [`G2 uses a fixture-only reference Catalog and does not auto-admit production filesystem tools`](../.agents/notes/0003-g2-reference-catalog.md).
 4. [`G3 uses a keyless deterministic reference evaluator without claiming production sandboxing or model performance`](../.agents/notes/0004-g3-reference-evaluation-boundary.md).
 5. [`G4 is an MIT-licensed public source reference, not a registry package or benchmark claim`](../.agents/notes/0005-g4-public-source-and-license.md).
+6. [`L1 coding closure uses a protected source invariant without arbitrary code execution or edit admission`](../.agents/notes/0006-coding-closure-without-code-execution.md).
 
 Changing any of these decisions requires an accepted spec and a new or superseding Agent Note.
 

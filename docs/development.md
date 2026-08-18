@@ -6,7 +6,7 @@ This document owns the contributor workflow, project gates, and verification exp
 
 EvoDSH `0.1.0` is a private-marked public source reference package covering G1, G2, the fixture-only G3 paired-evaluation/lineage slice, and G4 release readiness. A clean clone can run the credential-free demo and release checks. There is no npm release, stable public API, production isolation claim, or real-model benchmark result.
 
-The umbrella implementation contract remains [`Spec 0001`](specs/0001-l1-composite-tool-evolution.md). The G3 and G4 gate contracts are implemented; a real or consented coding-capsule evaluation needs a new accepted exact contract before implementation. “Accepted” means intended behavior is approved; it does not mean the implementation exists.
+The umbrella implementation contract remains [`Spec 0001`](specs/0001-l1-composite-tool-evolution.md). The G3 and G4 gate contracts are implemented; the active code-closure contract is [`Spec 0004`](specs/0004-l1-coding-capsule-closure.md). “Accepted” means intended behavior is approved; it does not mean the implementation exists.
 
 | Gate | Status |
 |---|---|
