@@ -29,9 +29,9 @@ The install step may access the package registry. It installs dependencies only 
 pnpm demo
 ```
 
-The command compiles into ignored `dist/` output, reconstructs the accepted L1 candidate, runs two alternating baseline/candidate pairs, validates the committed machine report and summary, and prints their stable identities and decision. It exits non-zero if either artifact is malformed or stale.
+The command compiles into ignored `dist/` output, reconstructs the accepted L1 candidate, runs two alternating baseline/candidate pairs for both the G3 value-returning fixture and the L1 coding fixture, validates both machine-report/summary pairs, and prints their stable identities and decisions. It exits non-zero if any artifact is malformed or stale.
 
-After dependencies are installed, the demo requires no model credentials or network access. Its `eligible` result is limited to the deterministic line-count fixture policy. See [Limitations](limitations.md) before interpreting it.
+After dependencies are installed, the demo requires no model credentials or network access. Each `eligible` result is limited to its named deterministic fixture policy. See [Limitations](limitations.md) before interpreting it.
 
 ## Verify the release controls
 
@@ -45,6 +45,7 @@ Maintainers may intentionally regenerate the committed evidence with:
 
 ```bash
 pnpm generate:g3-reference
+pnpm generate:coding-reference
 pnpm release:check
 ```
 
@@ -54,7 +55,7 @@ Generation writes tracked files and therefore requires review. The ordinary demo
 
 - If the engine check fails, activate a Node.js 22 or 24 release allowed by `package.json`; do not treat another release line as compatibility evidence.
 - If pnpm reports a lockfile mismatch, do not use `--no-frozen-lockfile`. Restore the reviewed lockfile or review and commit an intentional dependency change under the spec-first workflow.
-- If the demo reports stale evidence, run the generation command only when the source/evaluation change is intentional, then review the report diff.
+- If the demo reports stale evidence, run only the generation command for the intentionally changed suite, then review the report diff.
 - If dependency installation cannot reach the registry, configure the package manager for the environment or use an already populated pnpm store. The demo itself does not contact a provider.
 
 ## Uninstall

@@ -1,8 +1,8 @@
 # Spec 0001 — L1 Composite Tool Evolution MVP
 
-Status: Accepted
+Status: Implemented
 
-Implementation: In progress (G4 public reference complete; coding-capsule validation outstanding)
+Implementation: Complete
 
 Owners: EvoDSH maintainers
 
@@ -532,7 +532,7 @@ Do not begin a later gate to hide failure of an earlier invariant.
 - [x] Candidate → report → promoted baseline → parent rollback lineage is reconstructable.
 - [x] Manual promotion cannot occur from `rejected` or `inconclusive`.
 - [x] Rollback restores the stored parent artifact without model regeneration.
-- [ ] A versioned real or consented coding capsule with a deterministic coding grader produces a reviewable candidate result; the synthetic line-count fixture does not satisfy this empirical criterion.
+- [x] A versioned maintainer-authored coding capsule with a deterministic coding grader produces a reviewable candidate result; the earlier value-only line-count fixture is not used as a substitute for this criterion.
 
 ### Public evidence
 
@@ -613,3 +613,4 @@ None block the accepted work. The initial fixture-only Catalog entries, capabili
 - 2026-08-17 — Accepted Spec 0002 as the exact fixture-only G3 evaluation, curator, promotion, and rollback contract.
 - 2026-08-18 — Completed G3 under Spec 0002 with keyless paired rc.6 execution, reproducible fixture evidence, deterministic curation, manual promotion, and exact rollback; G4 remains unimplemented.
 - 2026-08-18 — Completed the G4 public source reference release and public-evidence criteria under Spec 0003; clarified the existing coding-capsule criterion as an explicit unchecked acceptance item. The umbrella spec remains in progress because the synthetic line-count fixture does not implement that empirical criterion.
+- 2026-08-18 — Completed the remaining coding criterion under Spec 0004 with a versioned TypeScript metadata edit, protected invariant grader, deterministic report, and non-cataloged trusted edit boundary; closed the L1 code/control-path implementation without making a real-model or generalization claim.

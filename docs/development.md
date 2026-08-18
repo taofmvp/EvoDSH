@@ -4,9 +4,9 @@ This document owns the contributor workflow, project gates, and verification exp
 
 ## Current state
 
-EvoDSH `0.1.0` is a private-marked public source reference package covering G1, G2, the fixture-only G3 paired-evaluation/lineage slice, and G4 release readiness. A clean clone can run the credential-free demo and release checks. There is no npm release, stable public API, production isolation claim, or real-model benchmark result.
+EvoDSH `0.1.0` is a private-marked public source reference package covering G1, G2, the fixture-only G3 paired-evaluation/lineage slice, G4 release readiness, and the deterministic L1 coding control-path closure. A clean clone can run the credential-free demo and release checks. There is no npm release, stable public API, production isolation claim, or real-model benchmark result.
 
-The umbrella implementation contract remains [`Spec 0001`](specs/0001-l1-composite-tool-evolution.md). The G3 and G4 gate contracts are implemented; the active code-closure contract is [`Spec 0004`](specs/0004-l1-coding-capsule-closure.md). “Accepted” means intended behavior is approved; it does not mean the implementation exists.
+The umbrella [`Spec 0001`](specs/0001-l1-composite-tool-evolution.md) and the G3, G4, and coding-closure contracts are implemented. A future non-trivial behavior change requires a new accepted spec; completion here does not authorize L2/L3/L4 work or broaden the evidence claim.
 
 | Gate | Status |
 |---|---|
@@ -15,6 +15,7 @@ The umbrella implementation contract remains [`Spec 0001`](specs/0001-l1-composi
 | G2 bounded observer-to-candidate slice | Complete |
 | G3 fair paired evaluation | Complete |
 | G4 public reference MVP | Complete |
+| L1 coding control-path closure | Complete |
 
 ## Development principles
 
@@ -105,13 +106,13 @@ The reference candidate is `eligible` only under the deterministic fixture polic
 
 The accepted implementation contract is [`Spec 0003`](specs/0003-g4-public-reference-mvp.md). G4 is a source-distributed public reference milestone: it must make the existing deterministic slice installable, runnable, verifiable, and governable without presenting fixture evidence as a real-model benchmark or stable npm package.
 
-The implemented read-only path is `pnpm demo`. It reconstructs the candidate from source-owned reference definitions, executes the complete deterministic G3 suite, validates both committed artifacts, and exits non-zero on stale evidence. `pnpm generate:g3-reference` is the separate explicit maintainer path that may rewrite those artifacts. Neither command imports test helpers.
+The implemented read-only path is `pnpm demo`. It reconstructs the candidate from source-owned reference definitions, executes the deterministic G3 and L1 coding suites, validates all four committed artifacts, and exits non-zero on malformed or stale evidence. `pnpm generate:g3-reference` and `pnpm generate:coding-reference` are separate explicit maintainer paths that may rewrite their respective artifacts. None of these commands imports test helpers.
 
 The supported source setup and removal path is documented in [`getting-started.md`](getting-started.md), and public claims are bounded by [`limitations.md`](limitations.md). `pnpm release:check` composes type checking, behavioral tests, the demo, and deterministic repository-readiness checks. Repository CI is configured to run the frozen install and release check on Node.js `22.19.0` and `24.19.0`; workflow configuration is not a passing remote-run claim.
 
 Final G4 verification on 2026-08-18 used a separate clean local clone with Node.js `24.15.0` and pnpm `11.19.0`. `pnpm install --frozen-lockfile` and `pnpm release:check` passed; Vitest reported 18 test files / 54 tests, the read-only demo matched both committed artifacts, the release checker resolved 26 Markdown documents, and the DSH lock digest remained `sha256:0d50b920570fac463c19222b46d11fdf7cb72b1a8078a334f8b2d98aa0f2e106`. The clone remained clean. Node.js 22 is covered by the CI configuration but has no claimed hosted pass in this repository state.
 
-G4 completes public source reproducibility and governance, not the umbrella empirical thesis. Spec 0001 remains in progress until a real or consented coding suite supports the initial success criterion.
+G4 completes public source reproducibility and governance. The later Spec 0004 slice closes the umbrella code/control-path criterion without changing G4's historical scope.
 
 Release readiness requires:
 
@@ -124,6 +125,16 @@ Release readiness requires:
 - public claims that match published artifacts exactly.
 
 Community promotion is appropriate only after G4. A short demo should show the problem, candidate, fair comparison, and rejection safeguards—not only generated code.
+
+### L1 coding control-path closure
+
+[`Spec 0004`](specs/0004-l1-coding-capsule-closure.md) adds one maintainer-authored TypeScript metadata-maintenance capsule. The baseline dispatches read, count, and trusted exact-replace primitives as three model-visible calls; the candidate uses the existing read-and-count composite plus the same exact replace, so both arms perform three primitive dispatches while the candidate makes two model-visible calls. A protected grader independently recomputes the source line count and requires the complete edited metadata file and exact actor-result shape.
+
+The reproducible outputs are [`l1-coding-reference-report.json`](../fixtures/reports/l1-coding-reference-report.json) and [`l1-coding-reference-summary.txt`](../fixtures/reports/l1-coding-reference-summary.txt). Regenerate them only for an intentional reviewed change with `pnpm generate:coding-reference`; `pnpm demo` and `pnpm release:check` fail when committed coding evidence is malformed or stale.
+
+Final code-closure verification on 2026-08-18 used a separate clean local clone with Node.js `24.15.0` and pnpm `11.19.0`. `pnpm install --frozen-lockfile` and `pnpm release:check` passed; Vitest reported 20 test files / 61 tests, both report pairs matched fresh execution, the release checker resolved 28 Markdown documents, and the DSH lock digest remained `sha256:0d50b920570fac463c19222b46d11fdf7cb72b1a8078a334f8b2d98aa0f2e106`. The clone remained clean. Node.js 22 remains CI-configured but has no claimed hosted pass.
+
+This closes implementation, not external validity. The actor is deterministic, the workspace is in memory, the task count is one, and no real model or untrusted generated code runs.
 
 ## Spec-first change workflow
 

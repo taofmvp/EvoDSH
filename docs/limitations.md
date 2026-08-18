@@ -4,15 +4,17 @@ This document owns the public limitations of the G4 source reference MVP.
 
 ## Evidence boundary
 
-The committed G3 report uses a deterministic fixture actor, one synthetic line-count task, in-memory workspace state, a protected deterministic grader, and two alternating pairs. It proves that the bounded observer, candidate, DSH ToolRuntime, paired-evaluation, curator, lineage, and rollback control path can be reconstructed under the recorded identities.
+The committed G3 report uses a deterministic fixture actor, one synthetic value-returning line-count task, in-memory workspace state, a protected deterministic grader, and two alternating pairs. It proves that the bounded observer, candidate, DSH ToolRuntime, paired-evaluation, curator, lineage, and rollback control path can be reconstructed under the recorded identities.
 
-It does not prove that a real model becomes more capable, reliable, fast, or inexpensive. It is not a coding benchmark, leaderboard result, statistically general result, or evidence that the candidate helps tasks outside the named fixture suite. The project's initial real/consented coding-suite success criterion remains unvalidated.
+The additional L1 coding report uses the same deterministic candidate and evaluation contracts on one maintainer-authored TypeScript metadata task. Both arms edit a fresh in-memory file and pass a protected post-edit invariant twice; the candidate uses two rather than three model-visible calls while both arms dispatch three primitives. This closes the project's code/control-path implementation criterion.
+
+Neither report proves that a real model becomes more capable, reliable, fast, or inexpensive. The coding task uses no model provider, stochastic actor, real project, command grader, holdout set, or statistical sample. It is not a production coding benchmark, leaderboard result, statistically general result, or evidence that the candidate helps tasks outside the named fixture suites.
 
 ## Safety and isolation boundary
 
 The v0 candidate language permits only finite static composition of cataloged primitives. It excludes arbitrary generated code, loops, recursion, dynamic tool names, model calls, and permission changes.
 
-Fresh in-memory workspaces prove logical starting-state separation for the fixture. They are not a hostile-code sandbox, container boundary, operating-system permission boundary, or production secret-isolation claim. EvoDSH does not currently execute untrusted generated shell code.
+Fresh in-memory workspaces prove logical starting-state separation for the fixtures. The trusted exact-replacement helper is not available to candidate composition and can modify only a pre-existing in-memory file after a single literal match. These controls are not a hostile-code sandbox, container boundary, operating-system permission boundary, general patch engine, or production secret-isolation claim. EvoDSH does not currently execute untrusted generated shell code.
 
 ## Integration boundary
 

@@ -108,6 +108,14 @@ The initial G2 reference vocabulary and fixture-only catalog are defined in [Spe
 
 G2 tests fail closed on unknown capabilities and policies, unknown/candidate primitives, schema or provider drift, constant and runtime path traversal, forward output references, expression/dynamic-tool/loop shapes, forged validator output, late registration collision, primitive failure, and candidate disposal. These tests establish the reference mutation boundary; they do not establish production isolation or replace the G3 evaluation controls.
 
+### Coding-fixture edit boundary
+
+The Spec 0004 coding profile adds `fixture_replace_text` only to the trusted evaluation runtime. It is deliberately absent from the G2/L1 Primitive Catalog, so the proposer, validator, and compiler cannot place it inside a candidate. Its existence in a Task Capsule does not authorize a production write capability or a future Catalog entry.
+
+The primitive accepts only a closed `{ path, search, replacement }` object, validates the path against the normalized workspace-relative boundary, requires a pre-existing in-memory file and a non-empty literal search with exactly one occurrence, and completes all checks before writing. It cannot add a file, reach the host filesystem, run code, start a process, use network access, or receive grader state. Absolute/traversal paths and zero, multiple, or overlapping matches fail without mutation.
+
+The protected grader separately checks the complete post-run file set, recomputed source invariant, exact metadata contents, and exact actor-result shape. Tests also reject an attempted candidate composition of the edit primitive and stale/malformed coding artifacts. This closes one coding control path; it does not turn a trusted in-memory edit helper into a malicious-code sandbox.
+
 ### Unknown and changed tools
 
 Reject a candidate when:
@@ -209,7 +217,7 @@ Isolation must prevent:
 
 Containers are one possible mechanism, not the contract itself. The contract is equivalent isolated starting state and restricted control-plane visibility.
 
-The accepted G3 reference profile uses a fresh content-verified in-memory workspace per run and a deterministic fixture actor. This establishes logical starting-state equivalence and protected-control separation for the bounded fixture candidate; it is not a malicious-code sandbox or authorization for production host filesystem/process access. See [`Spec 0002`](specs/0002-g3-paired-evaluation-and-lineage.md).
+The accepted G3 and L1 coding reference profiles use a fresh content-verified in-memory workspace per run and deterministic fixture actors. This establishes logical starting-state equivalence and protected-control separation for the bounded fixture candidate; it is not a malicious-code sandbox or authorization for production host filesystem/process access. See [`Spec 0002`](specs/0002-g3-paired-evaluation-and-lineage.md) and [`Spec 0004`](specs/0004-l1-coding-capsule-closure.md).
 
 ## Credential and network policy
 
@@ -235,7 +243,7 @@ Therefore:
 
 Redaction happens before content crosses into a shareable artifact. A report is not safe merely because it is machine-readable.
 
-The G4 release check additionally rejects common credential shapes and user-specific absolute paths in public Markdown and committed reference evidence. It reports only the pattern class and repository-relative file, not the matched value. This narrow scan is defense in depth, not a complete secret-detection guarantee and not a substitute for source review or credential revocation.
+The G4 release check additionally rejects common credential shapes and user-specific absolute paths in public Markdown and every committed reference report/summary. It reports only the pattern class and repository-relative file, not the matched value. This narrow scan is defense in depth, not a complete secret-detection guarantee and not a substitute for source review or credential revocation.
 
 ## Protected evaluation controls
 

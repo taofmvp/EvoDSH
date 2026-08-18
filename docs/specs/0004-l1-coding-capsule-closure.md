@@ -1,8 +1,8 @@
 # Spec 0004 — L1 Coding Capsule Closure
 
-Status: Accepted
+Status: Implemented
 
-Implementation: In progress
+Implementation: Complete
 
 Owners: EvoDSH maintainers
 
@@ -202,8 +202,8 @@ The supported Node.js/pnpm/DSH identities remain unchanged.
 - [x] `fixture_replace_text` remains absent from the L1 Primitive Catalog and a proposal attempting to compose it is rejected.
 - [x] Every runtime registration is disposed and no workspace state crosses runs.
 - [x] Machine report and human summary regenerate deterministically and stale copies fail the default demo/release check.
-- [ ] Existing G1–G4 compatibility, safety, fairness, lineage, documentation, and release checks still pass.
-- [ ] Spec 0001 and public docs close the code-level L1 implementation while retaining the real-model/generalization non-claim.
+- [x] Existing G1–G4 compatibility, safety, fairness, lineage, documentation, and release checks still pass.
+- [x] Spec 0001 and public docs close the code-level L1 implementation while retaining the real-model/generalization non-claim.
 
 ## Test plan
 
@@ -254,3 +254,4 @@ None.
 ## Revision history
 
 - 2026-08-18 — Accepted the deterministic TypeScript metadata coding capsule, trusted non-cataloged edit primitive, protected invariant grader, and scoped claim boundary.
+- 2026-08-18 — Implemented the capsule, rc.6 ToolRuntime executor, protected grader, denial/cleanup tests, deterministic artifacts, freshness checks, and public documentation; all acceptance criteria are complete.

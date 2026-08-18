@@ -4,7 +4,7 @@ This directory is the entry point for EvoDSH design and development documentatio
 
 ## Current truth
 
-EvoDSH has completed G1 compatibility, the fixture-only G2 observer-to-candidate slice, the fixture-only G3 paired-evaluation/lineage slice, and the G4 public source reference package. A clean clone can run the credential-free demo and release checks. There is still no stable public API, npm release, production isolation claim, or real-model benchmark result.
+EvoDSH has completed G1 compatibility, the fixture-only G2 observer-to-candidate slice, the fixture-only G3 paired-evaluation/lineage slice, the G4 public source reference package, and the deterministic L1 coding control-path closure. A clean clone can run the credential-free demo and release checks. There is still no stable public API, npm release, production isolation claim, or real-model benchmark result.
 
 Document language must preserve that distinction:
 
@@ -45,12 +45,12 @@ Do not copy detailed rules into several documents. Put the contract in its owner
 
 ## Current implementation target
 
-The umbrella target remains [`Spec 0001 — L1 Composite Tool Evolution MVP`](specs/0001-l1-composite-tool-evolution.md). [`Spec 0002 — G3 Paired Evaluation and Lineage`](specs/0002-g3-paired-evaluation-and-lineage.md) and [`Spec 0003 — G4 Public Reference MVP`](specs/0003-g4-public-reference-mvp.md) are implemented. The active code-closure contract is [`Spec 0004 — L1 Coding Capsule Closure`](specs/0004-l1-coding-capsule-closure.md).
+The umbrella [`Spec 0001 — L1 Composite Tool Evolution MVP`](specs/0001-l1-composite-tool-evolution.md) and its implementation contracts—[`Spec 0002 — G3 Paired Evaluation and Lineage`](specs/0002-g3-paired-evaluation-and-lineage.md), [`Spec 0003 — G4 Public Reference MVP`](specs/0003-g4-public-reference-mvp.md), and [`Spec 0004 — L1 Coding Capsule Closure`](specs/0004-l1-coding-capsule-closure.md)—are implemented.
 
-The umbrella implementation state is **In progress (G4 reference complete; real/consented coding-suite validation outstanding)**. Until that empirical criterion is implemented:
+The umbrella implementation state is **Complete at the code/control-path level**. The coding evidence is a single maintainer-authored deterministic in-memory fixture, so the following boundaries still apply:
 
 - L2/L3/L4 remain labels for possible future work;
-- README examples are illustrative;
+- examples without linked artifacts remain illustrative;
 - no production performance, isolation, or general safety result should be claimed from fixture evidence;
 - the supported distribution remains the documented source checkout, not a registry package.
 

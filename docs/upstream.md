@@ -60,6 +60,12 @@ The keyless G3 reference executor reconstructs the accepted G2 candidate, mounts
 
 The report manifest records the rc.6 package-family identity, the exact `pnpm-lock.yaml` digest `sha256:0d50b920570fac463c19222b46d11fdf7cb72b1a8078a334f8b2d98aa0f2e106`, and the explicitly role-labeled local source reference `47f943859bef60e4160492346772ded9b24f765a`. The source checkout is still not the executed package artifact and remained unmodified.
 
+### L1 coding runtime evidence
+
+The Spec 0004 coding executor uses the same public Cordis/DSH lifecycle and exact rc.6 dependency identity. It mounts `SystemPrompt`, `ToolRuntime`, the source-owned read/count primitives, one trusted in-memory exact-replace primitive, metrics middleware, and—only for the candidate arm—the existing compiled composite plugin. Read, count, replace, and composite-nested operations all enter public `ctx.tools.execute`; every owned fiber and tool registration is checked during disposal.
+
+Four alternating runs complete without credentials, network access, a DSH source checkout, core patching, or undocumented scheduler APIs. Compatibility tests cover nested primitive accounting, edit denial without partial mutation, candidate-Catalog rejection of the edit primitive, fresh workspace identity, and registration cleanup. The [coding report](../fixtures/reports/l1-coding-reference-report.json) records the exact lock and source-reference identities; it does not extend support beyond rc.6 or turn the local rc.5 checkout into the executed runtime artifact.
+
 ### G4 source reproduction evidence
 
 On 2026-08-18, a separate clean EvoDSH clone installed the frozen dependency graph and passed `pnpm release:check` using Node.js `24.15.0` and pnpm `11.19.0`. The demo reconstructed the candidate and executed the rc.6 ToolRuntime path without a DSH source checkout, provider credential, or network access after installation. The release check recomputed the exact lockfile digest above and matched it to source identity, upstream documentation, and report provenance.

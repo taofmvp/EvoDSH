@@ -159,6 +159,12 @@ The control plane also keeps evaluator-owned reports and compiler-owned candidat
 
 The DSH-backed reference executor reconstructs the G2 candidate, mounts ordinary rc.6 ToolRuntime plugins, runs baseline and candidate in two alternating pairs, and records the dependency-lock digest plus the role-labeled local source-reference identity. The machine report is the source for the committed human summary. The in-memory workspace establishes fixture-state isolation for this bounded profile; it is not a hostile-code sandbox or production coding environment.
 
+## Current L1 coding profile
+
+The Spec 0004 profile reuses the same candidate, artifact schemas, paired runner, curator, and public DSH lifecycle for a state-changing fixture task. A trusted evaluation-only exact-replace primitive updates one pre-existing in-memory TypeScript metadata file; it is not part of the Primitive Catalog or candidate artifact. The protected grader independently recomputes the source invariant from the final workspace rather than trusting the actor result.
+
+Baseline and candidate execute equivalent read/count/edit primitive work in fresh workspaces. Their sole controlled composition difference is whether read and count are exposed as two model-visible calls or one composite call. The profile therefore closes the code-level vertical slice without adding arbitrary source generation, host filesystem/process access, or a production sandbox.
+
 ## L1 composite semantics
 
 The v0 mutation language is intentionally not a workflow engine.

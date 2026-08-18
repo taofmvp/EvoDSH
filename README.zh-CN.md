@@ -10,11 +10,11 @@ EvoDSH 不训练模型权重，也不是 DeepSeek Harness 源码分叉。
 
 ## 当前状态
 
-**G4 公开源码参考 MVP 已完成；目前仍没有真实模型或生产 Benchmark 结果。**
+**G4 公开源码参考 MVP 与 L1 代码层控制链路均已完成；目前仍没有真实模型或生产 Benchmark 结果。**
 
 `0.1.0` 源码里程碑覆盖从授权 DSH 轨迹、候选生成，到 fresh-workspace 配对执行、确定性 grading、公平性报告、人工晋升和精确 parent rollback 的受约束链路。它新增受支持的源码安装、只读单命令演示、证据新鲜度与发布检查、基础治理和 MIT 许可证。Package 仍保持 `private: true`：这不是 npm 发布，也不承诺稳定 Library API。
 
-已提交的 [G3 机器报告](fixtures/reports/g3-reference-report.json)与[派生摘要](fixtures/reports/g3-reference-summary.txt)使用确定性 fixture actor 和内存 primitives。报告中的 `eligible` 只证明具名 fixture 控制链路，不证明生产隔离、Coding Benchmark 或真实 Agent 性能提升。解释证据前请阅读[限制与非声明](docs/limitations.md)。
+已提交的 [G3 机器报告](fixtures/reports/g3-reference-report.json)与[派生摘要](fixtures/reports/g3-reference-summary.txt)保留原有“只返回值”的管线证据；新增的 [L1 编码报告](fixtures/reports/l1-coding-reference-report.json)与[编码摘要](fixtures/reports/l1-coding-reference-summary.txt)会真实修改内存中的 TypeScript 元数据文件，并由受保护的不变量 grader 验收。在该具名确定性 Suite 中，baseline 与 candidate 均成功 2 次；两者的模型可见调用分别为 3/2，primitive dispatch 均为 3。这关闭了 L1 代码层实现标准，但不构成真实模型 Coding Benchmark、生产隔离结果或通用性能提升证据。解释前请阅读[限制与非声明](docs/limitations.md)。
 
 G1 已在 Node.js `24.19.0` 上针对已发布的 DeepSeek Harness `0.1.0-rc.6` package family 通过；Runtime 由精确版本和 lockfile integrity 共同固定。本地 `rc.5` 源码 commit `47f943859bef60e4160492346772ded9b24f765a` 仍只作为 API 设计参照，不代表已测试的 Runtime artifact 身份。精确范围与源码/package 身份差异见[上游集成](docs/upstream.md)。
 
@@ -27,7 +27,7 @@ pnpm install --frozen-lockfile
 pnpm demo
 ```
 
-依赖安装完成后，演示不需要模型凭证、网络访问或单独的 DSH 源码目录。它会重建已接受候选、执行完整确定性配对 Suite，并在已提交报告或摘要过期时失败。
+依赖安装完成后，演示不需要模型凭证、网络访问或单独的 DSH 源码目录。它会重建已接受候选、执行 G3 与编码参考 Suite，并在任一已提交报告或摘要格式错误或过期时失败。
 
 运行全部发布控制：
 
@@ -125,7 +125,7 @@ primitive dispatch
 eligible / rejected / inconclusive
 ```
 
-README 中任何结果数字都必须指向并匹配已提交的可复现报告。当前 G3 fixture 报告仍只是管线证据，不是 Benchmark 声明。
+README 中任何结果数字都必须指向并匹配已提交的可复现报告。当前两份报告仍只属于 fixture 范围的管线证据，不是真实模型 Benchmark 声明。
 
 ## v0 明确不做
 
@@ -156,6 +156,7 @@ Proposer 和 candidate 都不可信。Primitive Catalog、validator/compiler、T
 3. **Observer-to-candidate 垂直切片——已完成**——授权重复静态模式、结构化提案、可信校验、不可变候选。
 4. **配对评测——已完成**——等价 fixture 环境、确定性 graders、不公平比较拒绝、报告完整性、人工晋升与回滚。
 5. **公开源码参考 MVP——已完成**——clean-clone 安装、只读演示、可复现证据检查、兼容/安全/限制文档、基础治理、MIT 许可证与声明审查。
+6. **L1 编码控制链路闭环——已完成**——版本化 TypeScript 维护 Capsule、可信但不进入 Catalog 的精确编辑、受保护不变量 grading、可复现报告与边界负向测试。
 
 如果无凭证集成必须修改 DSH core、找不到有用的静态模式，或候选无法证明预先声明的收益，项目应该停止或转向轨迹/评测工具，而不是扩大变异面来强行完成 Demo。
 
@@ -176,6 +177,7 @@ Proposer 和 candidate 都不可信。Primitive Catalog、validator/compiler、T
 - [L1 MVP Spec](docs/specs/0001-l1-composite-tool-evolution.md)
 - [G3 配对评测 Spec](docs/specs/0002-g3-paired-evaluation-and-lineage.md)
 - [G4 公开参考 MVP Spec](docs/specs/0003-g4-public-reference-mvp.md)
+- [L1 编码 Capsule 闭环 Spec](docs/specs/0004-l1-coding-capsule-closure.md)
 - [贡献指南](CONTRIBUTING.md)和[安全策略](SECURITY.md)
 - [Agent Notes](.agents/notes/README.md)
 
@@ -183,7 +185,7 @@ Proposer 和 candidate 都不可信。Primitive Catalog、validator/compiler、T
 
 在一组可复现 Coding Suite 上，EvoDSH 必须从真实或已获授权的轨迹中发现至少一个重复静态模式，在不修改 DSH core 的情况下生成受约束候选，与 baseline 公平对照，拒绝一个不安全或无效比较，并产出可审查的 accept/reject 结果、谱系和回滚元数据。
 
-在 Evaluation Artifact 证明它之前，这只是目标，不是完成声明。
+具名确定性 [L1 编码报告](fixtures/reports/l1-coding-reference-report.json)已经满足这项代码层实现标准。它的证据范围仅是一项维护者编写的内存任务和确定性 actor；真实模型有效性与泛化能力仍未验证。
 
 ## 许可证
 

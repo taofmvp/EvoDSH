@@ -10,11 +10,11 @@ EvoDSH does not fine-tune model weights and is not a DeepSeek Harness source for
 
 ## Project status
 
-**G4 public source reference MVP is complete. No real-model or production benchmark result exists yet.**
+**The G4 public source reference MVP and L1 code-level control path are complete. No real-model or production benchmark result exists yet.**
 
 The `0.1.0` source milestone covers the bounded path from consented DSH trajectories through candidate materialization, fresh-workspace paired execution, deterministic grading, fairness-checked reporting, manual promotion, and exact parent rollback. It adds a supported source setup, a read-only one-command demo, evidence-freshness and release checks, governance basics, and an MIT license. The package remains `private: true`: this is not an npm release or stable library API.
 
-The committed [G3 machine report](fixtures/reports/g3-reference-report.json) and [derived summary](fixtures/reports/g3-reference-summary.txt) use a deterministic fixture actor and in-memory primitives. Their `eligible` decision proves the named fixture control path only—not production isolation, a coding benchmark, or real-agent performance improvement. Read [the limitations](docs/limitations.md) before interpreting the evidence.
+The committed [G3 machine report](fixtures/reports/g3-reference-report.json) and [derived summary](fixtures/reports/g3-reference-summary.txt) preserve the original value-returning pipeline evidence. The additional [L1 coding report](fixtures/reports/l1-coding-reference-report.json) and [coding summary](fixtures/reports/l1-coding-reference-summary.txt) exercise an actual in-memory TypeScript metadata edit with a protected invariant grader. On that named deterministic suite, both arms passed twice; the baseline/candidate used 3/2 model-visible calls and both dispatched 3 primitives. This closes the code-level L1 implementation criterion, but it is not a real-model coding benchmark, a production-isolation result, or evidence of general improvement. Read [the limitations](docs/limitations.md) before interpreting it.
 
 G1 passed against the published DeepSeek Harness `0.1.0-rc.6` package family, pinned by exact versions and lockfile integrity, on Node.js `24.19.0`. The local `rc.5` source commit `47f943859bef60e4160492346772ded9b24f765a` remains an API design reference, not the identity of the tested runtime artifact. See [DSH integration](docs/upstream.md) for the exact scope and source/package identity gap.
 
@@ -27,7 +27,7 @@ pnpm install --frozen-lockfile
 pnpm demo
 ```
 
-After dependency installation, the demo needs no model credentials, network access, or separate DSH source checkout. It reconstructs the accepted candidate, executes the complete deterministic paired suite, and fails if the committed report or summary is stale.
+After dependency installation, the demo needs no model credentials, network access, or separate DSH source checkout. It reconstructs the accepted candidate, executes the G3 and coding reference suites, and fails if any committed report or summary is malformed or stale.
 
 Run all release controls with:
 
@@ -125,7 +125,7 @@ Decision
 eligible / rejected / inconclusive
 ```
 
-Any result number published here must name and match a committed reproducible report. The current G3 fixture report remains pipeline evidence rather than a benchmark claim.
+Any result number published here must name and match a committed reproducible report. Both current reports remain fixture-scoped pipeline evidence rather than a real-model benchmark claim.
 
 ## v0 non-goals
 
@@ -156,6 +156,7 @@ Read the [Safety contract](docs/safety.md) and [Evaluation contract](docs/evalua
 3. **Observer-to-candidate slice — complete** — consented repeated static pattern, structured proposal, trusted validation, immutable candidate.
 4. **Paired evaluation — complete** — equivalent fixture environments, deterministic graders, unfair-comparison rejection, report integrity, manual promotion, and rollback.
 5. **Public source reference MVP — complete** — clean-clone setup, read-only demo, reproducible evidence checks, compatibility/security/limitation docs, governance, MIT license, and claim review.
+6. **L1 coding control-path closure — complete** — versioned TypeScript maintenance capsule, trusted non-cataloged exact edit, protected invariant grading, reproducible report, and negative boundary tests.
 
 The project should stop or pivot rather than widen the mutation surface if the keyless integration requires a core patch, no useful static pattern exists, or candidates cannot demonstrate a predeclared benefit.
 
@@ -176,6 +177,7 @@ Start at [docs/README.md](docs/README.md). AI coding agents must also read [AGEN
 - [L1 MVP specification](docs/specs/0001-l1-composite-tool-evolution.md)
 - [G3 paired-evaluation specification](docs/specs/0002-g3-paired-evaluation-and-lineage.md)
 - [G4 public reference MVP specification](docs/specs/0003-g4-public-reference-mvp.md)
+- [L1 coding capsule closure specification](docs/specs/0004-l1-coding-capsule-closure.md)
 - [Contributing](CONTRIBUTING.md) and [security policy](SECURITY.md)
 - [Agent Notes](.agents/notes/README.md)
 
@@ -183,7 +185,7 @@ Start at [docs/README.md](docs/README.md). AI coding agents must also read [AGEN
 
 On a reproducible coding suite, EvoDSH must discover at least one repeated static pattern from real or consented trajectories, materialize a bounded candidate without modifying DSH core, compare it fairly with the baseline, reject an unsafe or invalid comparison, and produce a reviewable accept/reject result with lineage and rollback metadata.
 
-This criterion is a target until an evaluation artifact proves it.
+The named deterministic [L1 coding report](fixtures/reports/l1-coding-reference-report.json) satisfies this code-level implementation criterion. Its scope is one maintainer-authored in-memory task with a deterministic actor; broader real-model usefulness and generalization remain unvalidated.
 
 ## License
 
