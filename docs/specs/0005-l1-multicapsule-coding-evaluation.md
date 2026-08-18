@@ -2,7 +2,7 @@
 
 Status: Accepted
 
-Implementation: Not started
+Implementation: In progress
 
 Owners: EvoDSH maintainers
 
@@ -135,13 +135,13 @@ No serialized schema migration is introduced. The supported dependency family re
 
 ## Acceptance criteria
 
-- [ ] Three content-bound fixtures/capsules match the declared 1/3/5 line-count matrix and contain no trailing newline.
-- [ ] The suite records two validation capsules, one post-candidate holdout capsule, and exactly 12 alternating expected runs.
-- [ ] All six baseline and six candidate runs pass protected grading in distinct fresh workspaces with clean disposal.
-- [ ] Every baseline/candidate run records 3/2 model-visible calls respectively and both record 3 primitive dispatches.
-- [ ] The report manifest contains all capsule/workspace identities and both declared splits without exposing split or expected values to the candidate task view.
-- [ ] A corrupted fixture mapping, missing capsule/run, wrong metadata/result, or attempted non-cataloged edit composition fails closed under focused tests.
-- [ ] The existing Spec 0004 report and summary remain byte-for-byte reproducible after any shared-code refactor.
+- [x] Three content-bound fixtures/capsules match the declared 1/3/5 line-count matrix and contain no trailing newline.
+- [x] The suite records two validation capsules, one post-candidate holdout capsule, and exactly 12 alternating expected runs.
+- [x] All six baseline and six candidate runs pass protected grading in distinct fresh workspaces with clean disposal.
+- [x] Every baseline/candidate run records 3/2 model-visible calls respectively and both record 3 primitive dispatches.
+- [x] The report manifest contains all capsule/workspace identities and both declared splits without exposing split or expected values to the candidate task view.
+- [x] A corrupted fixture mapping, missing capsule/run, wrong metadata/result, or attempted non-cataloged edit composition fails closed under focused tests.
+- [x] The existing Spec 0004 report and summary remain byte-for-byte reproducible after any shared-code refactor.
 - [ ] The new machine report and summary regenerate deterministically and stale/malformed copies fail the default demo/release check.
 - [ ] Full verification and a separate clean-clone `pnpm release:check` pass with no tracked changes.
 - [ ] Public docs state the exact three-capsule result and retain real-model, statistical-generalization, and production-sandbox non-claims.
